@@ -28,14 +28,29 @@
             if (parts.length === 3) dataIso = `${parts[2]}-${parts[1].padStart(2, '0')}-${parts[0].padStart(2, '0')}`;
         }
 
-        const gTotal = parseInt(String(r['Quantidade de Gemas Total'] || r.gemas_total || '0').replace(/\D/g, ''), 10) || 0;
-        const gViaveis = parseInt(String(r['Quantidade de Gemas Viáveis'] || r.gemas_viaveis || '0').replace(/\D/g, ''), 10) || 0;
-        const gInviaveis = parseInt(String(r['Quantidade de Gemas Inviáveis'] || r.gemas_inviaveis || '0').replace(/\D/g, ''), 10) || 0;
+        // Valores brutos (1 amostra = 3 metros lineares de coleta)
+        const gTotalBruto = parseInt(String(r['Quantidade de Gemas Total'] || r.gemas_total || '0').replace(/\D/g, ''), 10) || 0;
+        const gViaveisBruto = parseInt(String(r['Quantidade de Gemas Viáveis'] || r.gemas_viaveis || '0').replace(/\D/g, ''), 10) || 0;
+        const gInviaveisBruto = parseInt(String(r['Quantidade de Gemas Inviáveis'] || r.gemas_inviaveis || '0').replace(/\D/g, ''), 10) || 0;
 
-        const isConsistente = (gViaveis + gInviaveis) === gTotal && gTotal > 0;
-        const percViaveis = gTotal > 0 ? (gViaveis / gTotal) * 100 : 0;
-        const percInviaveis = gTotal > 0 ? (gInviaveis / gTotal) * 100 : 0;
+        // Consistência verificada sobre valores brutos (antes da divisão)
+        const isConsistente = (gViaveisBruto + gInviaveisBruto) === gTotalBruto && gTotalBruto > 0;
+
+        // Conversão para gemas/metro linear (base = 3m por amostra)
+        const BASE_METROS = 3;
+        const gTotal    = Number((gTotalBruto    / BASE_METROS).toFixed(2));
+        const gViaveis  = Number((gViaveisBruto  / BASE_METROS).toFixed(2));
+        const gInviaveis = Number((gInviaveisBruto / BASE_METROS).toFixed(2));
+
+        // % viabilidade calculada sobre brutos para manter precisão inteira
+        const percViaveis   = gTotalBruto > 0 ? (gViaveisBruto  / gTotalBruto) * 100 : 0;
+        const percInviaveis = gTotalBruto > 0 ? (gInviaveisBruto / gTotalBruto) * 100 : 0;
         const hasCoords = !isNaN(lat) && !isNaN(lon) && lat !== 0 && lon !== 0;
+
+        // Conformidade agronômica: viáveis/metro entre 16 e 20 → dentro da meta
+        const META_MIN_VM = 16;
+        const META_MAX_VM = 20;
+        const dentroMeta = gViaveis >= META_MIN_VM && gViaveis <= META_MAX_VM;
 
         return {
             id: String(r['ID'] || r.id || ''),
@@ -54,12 +69,18 @@
             os: String(r['OS'] || r.os || ''),
             frente: r['Frente'] || r.frente || '',
             responsavel: r['Responsável'] || r.responsavel || '',
+            // Valores em gemas/metro linear (÷3)
             gemas_total: gTotal,
             gemas_viaveis: gViaveis,
             gemas_inviaveis: gInviaveis,
+            // Valores brutos originais (preservados para auditoria)
+            gemas_total_bruto: gTotalBruto,
+            gemas_viaveis_bruto: gViaveisBruto,
+            gemas_inviaveis_bruto: gInviaveisBruto,
             is_consistente: isConsistente,
-            tem_inviaveis: gInviaveis > 0,
-            diferenca: Math.abs(gTotal - (gViaveis + gInviaveis)),
+            tem_inviaveis: gInviaveisBruto > 0,
+            dentro_meta: dentroMeta,
+            diferenca: Math.abs(gTotalBruto - (gViaveisBruto + gInviaveisBruto)),
             perc_viaveis: percViaveis,
             perc_inviaveis: percInviaveis,
             viabilidade_ind: Number(percViaveis.toFixed(1)),
@@ -438,16 +459,17 @@
     };
 
     /**
-     * Distribuição de Quantidade Total de Gemas por Amostra e Detecção de Outliers
+     * Distribuição de Quantidade Total de Gemas/metro por Amostra e Detecção de Outliers
+     * Faixas baseadas na meta técnica: 16-20 gemas viáveis/metro
      */
     ViabilidadeGemasEngine.calculateTotalGemasDistribution = function (records) {
         const buckets = {
-            '< 50 gemas': 0,
-            '50 a 54 gemas': 0,
-            '55 a 59 gemas': 0,
-            '60 a 64 gemas': 0,
-            '65 a 69 gemas': 0,
-            '≥ 70 gemas': 0
+            '< 10 g/m': 0,
+            '10 a 14 g/m': 0,
+            '14 a 16 g/m': 0,
+            '16 a 20 g/m ✓': 0,
+            '20 a 25 g/m': 0,
+            '> 25 g/m': 0
         };
 
         const totals = [];
@@ -455,17 +477,17 @@
 
         for (let i = 0; i < (records || []).length; i++) {
             const r = records[i];
-            const tot = r.gemas_total;
+            const tot = r.gemas_total; // já em gemas/m
             totals.push(tot);
 
             if (r.is_outlier) outliersCount++;
 
-            if (tot < 50) buckets['< 50 gemas']++;
-            else if (tot <= 54) buckets['50 a 54 gemas']++;
-            else if (tot <= 59) buckets['55 a 59 gemas']++;
-            else if (tot <= 64) buckets['60 a 64 gemas']++;
-            else if (tot <= 69) buckets['65 a 69 gemas']++;
-            else buckets['≥ 70 gemas']++;
+            if (tot < 10) buckets['< 10 g/m']++;
+            else if (tot < 14) buckets['10 a 14 g/m']++;
+            else if (tot < 16) buckets['14 a 16 g/m']++;
+            else if (tot <= 20) buckets['16 a 20 g/m ✓']++;
+            else if (tot <= 25) buckets['20 a 25 g/m']++;
+            else buckets['> 25 g/m']++;
         }
 
         totals.sort((a, b) => a - b);
@@ -490,6 +512,31 @@
                 outliersCount
             }
         };
+    };
+
+    /**
+     * Calcula Nota Agronômica de Deposição (regra técnica Pitangueiras)
+     * Meta: 16–20 gemas viáveis/metro
+     * ≥75% inspeções dentro da meta → Nota 3
+     * 50–75% → Nota 1,5
+     * <50% → Nota 0
+     */
+    ViabilidadeGemasEngine.calculateNotaDeposicao = function (records) {
+        if (!records || records.length === 0) return { nota: 0, percDentroMeta: 0, totalInspecoes: 0, dentroMeta: 0 };
+
+        const consistentes = records.filter(r => r.is_consistente);
+        const total = consistentes.length;
+        if (total === 0) return { nota: 0, percDentroMeta: 0, totalInspecoes: 0, dentroMeta: 0 };
+
+        const dentroMeta = consistentes.filter(r => r.dentro_meta).length;
+        const percDentroMeta = (dentroMeta / total) * 100;
+
+        let nota = 0;
+        if (percDentroMeta >= 75) nota = 3;
+        else if (percDentroMeta >= 50) nota = 1.5;
+        else nota = 0;
+
+        return { nota, percDentroMeta: Number(percDentroMeta.toFixed(1)), totalInspecoes: total, dentroMeta };
     };
 
     /**
