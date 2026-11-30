@@ -42,8 +42,8 @@
             const fl = Math.floor(v);
             return (v - fl) > 0.5 ? fl + 1 : fl;
         };
-        const gTotal    = Number((gTotalBruto    / BASE_METROS).toFixed(2));
-        const gViaveis  = Number((gViaveisBruto  / BASE_METROS).toFixed(2));
+        const gTotal    = roundHalfDown(gTotalBruto    / BASE_METROS);
+        const gViaveis  = roundHalfDown(gViaveisBruto  / BASE_METROS);
         const gInviaveis = roundHalfDown(gInviaveisBruto / BASE_METROS);
 
         // % viabilidade calculada sobre brutos para manter precisão inteira
