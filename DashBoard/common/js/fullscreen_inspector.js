@@ -43,6 +43,7 @@
         try { setupUniversalItemInfoSystem(); } catch (e) { console.warn('[Pitangueiras] setupUniversalItemInfoSystem error:', e); }
         try { setupAutoDismissNoticeBanners(); } catch (e) { console.warn('[Pitangueiras] setupAutoDismissNoticeBanners error:', e); }
         try { setupUniversalMobileFilters(); } catch (e) { console.warn('[Pitangueiras] setupUniversalMobileFilters error:', e); }
+        try { setupUniversalPDFExport(); } catch (e) { console.warn('[Pitangueiras] setupUniversalPDFExport error:', e); }
         try { setupUniversalPWAInstaller(); } catch (e) {}
         try { setupPwaSupport(); } catch (e) {}
         try {
@@ -87,6 +88,7 @@
         try { setupChartsFullscreen(); } catch (e) { console.warn(e); }
         try { setupRaioXFullscreen(); } catch (e) { console.warn(e); }
         try { triggerChartsUpdate(); } catch (e) { console.warn(e); }
+        try { setupUniversalPDFExport(); } catch (e) { console.warn(e); }
     }
 
     function setupMutationObserver() {
@@ -2414,6 +2416,198 @@
         setInterval(updateSummary, 2000);
         filterSection.addEventListener('change', () => setTimeout(updateSummary, 200));
         filterSection.addEventListener('input', () => setTimeout(updateSummary, 200));
+    }
+
+    // =========================================================================
+    // 11. EXPORTAÇÃO UNIVERSAL DE PDF ULTRA-HD (PÁGINA COMPLETA EM TODAS AS ABAS)
+    // =========================================================================
+    function loadExternalScriptOnce(src, checkFn) {
+        if (checkFn()) return Promise.resolve();
+        window.__mapfyScriptPromises = window.__mapfyScriptPromises || {};
+        if (window.__mapfyScriptPromises[src]) return window.__mapfyScriptPromises[src];
+        window.__mapfyScriptPromises[src] = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = true;
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('Falha ao carregar ' + src));
+            document.head.appendChild(s);
+        });
+        return window.__mapfyScriptPromises[src];
+    }
+
+    function showUniversalPdfToast(msg, isError) {
+        let toast = document.getElementById('universalPdfToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'universalPdfToast';
+            toast.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:999999;padding:12px 18px;border-radius:12px;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,0.35);transition:opacity 0.25s ease;pointer-events:none;';
+            document.body.appendChild(toast);
+        }
+        toast.style.background = isError ? '#991b1b' : '#0f172a';
+        toast.style.color = '#f8fafc';
+        toast.style.border = isError ? '1px solid #ef4444' : '1px solid rgba(16,185,129,0.45)';
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        clearTimeout(toast._hideTimer);
+        if (!msg.includes('Aguarde')) {
+            toast._hideTimer = setTimeout(() => { toast.style.opacity = '0'; }, 4000);
+        }
+    }
+
+    async function exportFullPageUltraHDPDF() {
+        if (window.__mapfyPdfBusy) return;
+        window.__mapfyPdfBusy = true;
+        const origScrollX = window.scrollX || 0;
+        const origScrollY = window.scrollY || 0;
+        const hiddenEls = [];
+
+        try {
+            showUniversalPdfToast('Preparando PDF Ultra-HD da página completa... Aguarde.');
+
+            await loadExternalScriptOnce(
+                'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+                () => typeof window.html2canvas === 'function'
+            );
+            await loadExternalScriptOnce(
+                'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+                () => !!(window.jspdf && window.jspdf.jsPDF)
+            );
+
+            showUniversalPdfToast('Renderizando gráficos, mapas e tabelas em Ultra-Resolução... Aguarde.');
+
+            ['universalPdfToast', 'pwaInstallToast', 'floatingFilterBtn', 'mapFullscreenOverlay'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.style.display !== 'none') {
+                    hiddenEls.push([el, el.style.display]);
+                    el.style.display = 'none';
+                }
+            });
+
+            window.scrollTo(0, 0);
+            await new Promise(r => setTimeout(r, 150));
+
+            const targetEl = document.body;
+            const fullW = Math.max(document.documentElement.scrollWidth, targetEl.scrollWidth);
+            const fullH = Math.max(document.documentElement.scrollHeight, targetEl.scrollHeight);
+            // Escala Ultra-HD (até 3x), respeitando o limite seguro de altura do canvas (~14.500px) para nunca gerar PDF em branco
+            const scale = Math.min(3, Math.max(1.5, 14500 / Math.max(1, fullH)));
+            const computedBg = window.getComputedStyle(document.body).backgroundColor;
+            const bgColor = (computedBg && computedBg !== 'rgba(0, 0, 0, 0)' && computedBg !== 'transparent') ? computedBg : '#ffffff';
+
+            const canvas = await window.html2canvas(targetEl, {
+                scale,
+                useCORS: true,
+                allowTaint: true,
+                logging: false,
+                backgroundColor: bgColor,
+                scrollX: 0,
+                scrollY: 0,
+                x: 0,
+                y: 0,
+                width: fullW,
+                height: fullH,
+                windowWidth: fullW,
+                windowHeight: fullH
+            });
+
+            if (!canvas || canvas.width === 0 || canvas.height === 0) {
+                throw new Error('Canvas vazio gerado pelo navegador.');
+            }
+
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+            const pageW = pdf.internal.pageSize.getWidth();
+            const pageH = pdf.internal.pageSize.getHeight();
+            const margin = 5;
+            const usableW = pageW - margin * 2;
+            const usableH = pageH - margin * 2;
+
+            const pxPerMm = canvas.width / usableW;
+            const sliceMaxPxH = Math.max(100, Math.floor(usableH * pxPerMm));
+
+            let offsetY = 0;
+            let pageIndex = 0;
+            while (offsetY < canvas.height) {
+                const sliceH = Math.min(sliceMaxPxH, canvas.height - offsetY);
+                const pageCanvas = document.createElement('canvas');
+                pageCanvas.width = canvas.width;
+                pageCanvas.height = sliceH;
+                const ctx = pageCanvas.getContext('2d');
+                ctx.fillStyle = bgColor;
+                ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+                ctx.drawImage(canvas, 0, offsetY, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+                if (pageIndex > 0) pdf.addPage();
+                const sliceMmH = sliceH / pxPerMm;
+                const imgData = pageCanvas.toDataURL('image/png');
+                pdf.addImage(imgData, 'PNG', margin, margin, usableW, sliceMmH, undefined, 'FAST');
+
+                offsetY += sliceH;
+                pageIndex++;
+            }
+
+            const pathParts = window.location.pathname.split('/').filter(Boolean);
+            const slug = pathParts.length >= 2 ? pathParts[pathParts.length - 2] : 'relatorio';
+            const filename = `Mapfy_${slug}_UltraHD_${new Date().toISOString().slice(0, 10)}.pdf`;
+            pdf.save(filename);
+
+            showUniversalPdfToast(`PDF Ultra-HD salvo (${pageIndex} ${pageIndex === 1 ? 'página' : 'páginas'})!`);
+        } catch (err) {
+            console.error('[Pitangueiras] Erro ao gerar PDF Ultra-HD:', err);
+            showUniversalPdfToast('Erro ao gerar PDF direto. Abrindo impressão do navegador...', true);
+            setTimeout(() => window.print(), 400);
+        } finally {
+            hiddenEls.forEach(([el, prev]) => { el.style.display = prev; });
+            window.scrollTo(origScrollX, origScrollY);
+            window.__mapfyPdfBusy = false;
+        }
+    }
+
+    window.MapfyUniversalPDF = { exportFullPage: exportFullPageUltraHDPDF };
+
+    function setupUniversalPDFExport() {
+        const existingSubsolagemBtn = document.getElementById('btnDownloadPDF');
+        if (existingSubsolagemBtn) {
+            if (!existingSubsolagemBtn._universalPdfBound) {
+                existingSubsolagemBtn._universalPdfBound = true;
+                existingSubsolagemBtn.title = 'Baixar página completa em PDF Ultra-HD';
+                existingSubsolagemBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    exportFullPageUltraHDPDF();
+                }, true);
+            }
+            return;
+        }
+
+        if (document.getElementById('btnUniversalPDF')) return;
+
+        const anchorBtn = document.getElementById('btnPrintReport') ||
+                          document.getElementById('btnExportCSV') ||
+                          document.getElementById('btnResetFilters');
+        if (!anchorBtn || !anchorBtn.parentElement) return;
+
+        const pdfBtn = document.createElement('button');
+        pdfBtn.id = 'btnUniversalPDF';
+        pdfBtn.type = 'button';
+        pdfBtn.title = 'Baixar página completa em PDF Ultra-HD (todos os gráficos e números em alta resolução)';
+        pdfBtn.className = anchorBtn.className || 'px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer';
+        pdfBtn.innerHTML = '<span>📄</span> <span class="hidden sm:inline">PDF</span>';
+        pdfBtn.style.display = 'inline-flex';
+        pdfBtn.style.alignItems = 'center';
+        pdfBtn.style.gap = '4px';
+        pdfBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            exportFullPageUltraHDPDF();
+        });
+
+        const printBtn = document.getElementById('btnPrintReport');
+        if (printBtn && printBtn.parentElement === anchorBtn.parentElement) {
+            anchorBtn.parentElement.insertBefore(pdfBtn, printBtn);
+        } else {
+            anchorBtn.insertAdjacentElement('afterend', pdfBtn);
+        }
     }
 
 })();
