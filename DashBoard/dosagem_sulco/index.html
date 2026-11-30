@@ -586,14 +586,24 @@
                                     <span>📈</span>
                                     <span>Evolução Temporal da Dosagem Média</span>
                                 </h2>
+                                <style>
+                                    @keyframes evoRadarSlow {
+                                        0% { transform: scale(1); opacity: 0.45; }
+                                        70% { transform: scale(1.45); opacity: 0; }
+                                        100% { transform: scale(1.45); opacity: 0; }
+                                    }
+                                    .evo-radar-slow {
+                                        animation: evoRadarSlow 4.5s ease-out infinite;
+                                    }
+                                </style>
                                 <div class="inline-flex items-center gap-1.5 ml-1" title="Clique para filtrar apenas um produto por vez e sair de Todos">
                                     <button type="button" id="btnEvoProdAdubo" onclick="setProductFilter('Adubo')" class="relative inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white text-[11px] font-bold transition-all cursor-pointer" title="Filtrar somente Adubo (kg/m)">
-                                        <span class="evo-radar-ping absolute inset-0 rounded-full bg-emerald-400/45 animate-ping pointer-events-none"></span>
+                                        <span class="evo-radar-ping evo-radar-slow absolute inset-0 rounded-full bg-emerald-400/45 pointer-events-none"></span>
                                         <span class="relative z-10">✨</span>
                                         <span class="relative z-10 hidden sm:inline">Adubo</span>
                                     </button>
                                     <button type="button" id="btnEvoProdTorta" onclick="setProductFilter('Torta')" class="relative inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white text-[11px] font-bold transition-all cursor-pointer" title="Filtrar somente Torta (t/ha)">
-                                        <span class="evo-radar-ping absolute inset-0 rounded-full bg-amber-400/45 animate-ping pointer-events-none"></span>
+                                        <span class="evo-radar-ping evo-radar-slow absolute inset-0 rounded-full bg-amber-400/45 pointer-events-none"></span>
                                         <span class="relative z-10">🗻</span>
                                         <span class="relative z-10 hidden sm:inline">Torta</span>
                                     </button>
