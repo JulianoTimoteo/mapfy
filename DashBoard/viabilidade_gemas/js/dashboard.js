@@ -1074,7 +1074,7 @@
             }),
             datasets: [{
                 label: '% Viabilidade Ponderada',
-                data: items.map(it => it.viabilidadePonderada),
+                data: items.map(it => Number((it.viabilidadePonderada || 0).toFixed(2))),
                 backgroundColor: '#10b981',
                 borderRadius: 4
             }]
