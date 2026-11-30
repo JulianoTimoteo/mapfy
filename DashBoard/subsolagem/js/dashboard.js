@@ -2273,7 +2273,11 @@
         if (btnPDF) {
             btnPDF.addEventListener('click', async (e) => {
                 e.preventDefault();
-                await generateDirectPDFReport();
+                if (window.MapfyUniversalPDF && typeof window.MapfyUniversalPDF.exportFullPage === 'function') {
+                    await window.MapfyUniversalPDF.exportFullPage();
+                } else {
+                    await generateDirectPDFReport();
+                }
             });
         }
     }
