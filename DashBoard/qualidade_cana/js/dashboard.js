@@ -1339,12 +1339,12 @@ const records = mapRecords;
         }
 
         const modal = document.getElementById('recordModal');
-        if (modal) modal.classList.remove('hidden');
+        if (modal) modal.classList.remove('hidden'); modal.style.display = 'flex';
     };
 
     window.closeRecordModal = function () {
         const modal = document.getElementById('recordModal');
-        if (modal) modal.classList.add('hidden');
+        if (modal) modal.classList.add('hidden'); modal.style.display = 'none';
     };
 
     // 18. Exportações (Excel e CSV)
