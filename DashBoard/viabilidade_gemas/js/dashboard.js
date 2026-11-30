@@ -959,17 +959,20 @@
         state.charts.donut.update();
 
         // CENTRO DO DONUT: SEMPRE EXIBE O QUE ESTÁ NA META!
-        setElText('donutCenterPerc', `${m.viabilidadePonderada.toFixed(1)}%`);
-        setElText('donutCenterCount', `${m.viaveisConsistente.toLocaleString('pt-BR')} de ${m.totalGemasConsistente.toLocaleString('pt-BR')} gemas`);
+        const viaveisCons = Number(m.viaveisConsistente ?? 0);
+        const inviaveisCons = Number(m.inviaveisConsistente ?? 0);
+        const totalCons = Number(m.totalGemasConsistente ?? 0);
+        setElText('donutCenterPerc', `${Number(m.viabilidadePonderada ?? 0).toFixed(1)}%`);
+        setElText('donutCenterCount', `${viaveisCons.toLocaleString('pt-BR')} de ${totalCons.toLocaleString('pt-BR')} gemas`);
 
         // DISCRIMINAÇÃO DOS VALORES E BARRAS ABAIXO DO DONUT
-        setElText('donutValViaveis', `${m.viaveisConsistente.toLocaleString('pt-BR')} (${m.viabilidadePonderada.toFixed(1)}%)`);
+        setElText('donutValViaveis', `${viaveisCons.toLocaleString('pt-BR')} (${Number(m.viabilidadePonderada ?? 0).toFixed(1)}%)`);
         const barViaveis = document.getElementById('donutBarViaveis');
-        if (barViaveis) barViaveis.style.width = `${m.viabilidadePonderada}%`;
+        if (barViaveis) barViaveis.style.width = `${Number(m.viabilidadePonderada ?? 0)}%`;
 
-        setElText('donutValInviaveis', `${m.inviaveisConsistente.toLocaleString('pt-BR')} (${m.inviabilidadePonderada.toFixed(1)}%)`);
+        setElText('donutValInviaveis', `${inviaveisCons.toLocaleString('pt-BR')} (${Number(m.inviabilidadePonderada ?? 0).toFixed(1)}%)`);
         const barInviaveis = document.getElementById('donutBarInviaveis');
-        if (barInviaveis) barInviaveis.style.width = `${Math.min(100, m.inviabilidadePonderada * 8)}%`;
+        if (barInviaveis) barInviaveis.style.width = `${Math.min(100, Number(m.inviabilidadePonderada ?? 0) * 8)}%`;
 
         setElText('donutValInconsistentes', `${m.inconsistentesCount} reg. (${m.percInconsistentes.toFixed(1)}%)`);
         const barIncons = document.getElementById('donutBarInconsistentes');
@@ -983,19 +986,19 @@
         let evo = window.ViabilidadeGemasEngine.calculateTemporalEvolution(state.filteredRecords);
         if (state.evolutionRange === '7D' && evo.dates.length > 7) {
             evo = {
-                dates: evo.dates.slice(-7),
-                viaveis: evo.viaveis.slice(-7),
-                inviaveis: evo.inviaveis.slice(-7),
-                percViaveis: evo.percViaveis.slice(-7),
-                totalGemas: evo.totalGemas.slice(-7)
+                dates: (evo.dates || []).slice(-7),
+                viaveis: (evo.viaveis || []).slice(-7),
+                inviaveis: (evo.inviaveis || []).slice(-7),
+                viabilidadePonderada: (evo.viabilidadePonderada || []).slice(-7),
+                totalGemas: (evo.totalGemas || []).slice(-7)
             };
         } else if (state.evolutionRange === '15D' && evo.dates.length > 15) {
             evo = {
-                dates: evo.dates.slice(-15),
-                viaveis: evo.viaveis.slice(-15),
-                inviaveis: evo.inviaveis.slice(-15),
-                percViaveis: evo.percViaveis.slice(-15),
-                totalGemas: evo.totalGemas.slice(-15)
+                dates: (evo.dates || []).slice(-15),
+                viaveis: (evo.viaveis || []).slice(-15),
+                inviaveis: (evo.inviaveis || []).slice(-15),
+                viabilidadePonderada: (evo.viabilidadePonderada || []).slice(-15),
+                totalGemas: (evo.totalGemas || []).slice(-15)
             };
         }
         const isDark = document.documentElement.classList.contains('dark');
