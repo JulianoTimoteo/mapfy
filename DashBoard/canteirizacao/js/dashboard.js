@@ -950,12 +950,49 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
         else if (sortMode === 'media_desc') osList.sort((a, b) => b.media - a.media);
         else if (sortMode === 'conformidade') osList.sort((a, b) => a.percConforme - b.percConforme);
 
+        if (!state.osPagination) state.osPagination = { currentPage: 1, pageSize: 10, totalPages: 1 };
+        const osTotal = osList.length;
+        state.osPagination.totalPages = Math.max(1, Math.ceil(osTotal / state.osPagination.pageSize));
+        if (state.osPagination.currentPage > state.osPagination.totalPages) state.osPagination.currentPage = 1;
+        const osStart = (state.osPagination.currentPage - 1) * state.osPagination.pageSize;
+        const osPageList = osList.slice(osStart, osStart + state.osPagination.pageSize);
+
+        let osPagBar = document.getElementById('osAutoPaginationBar');
+        const tableWrap = tbody.closest('table')?.parentElement;
+        if (!osPagBar && tableWrap && tableWrap.parentElement) {
+            osPagBar = document.createElement('div');
+            osPagBar.id = 'osAutoPaginationBar';
+            osPagBar.className = 'mt-3 pt-3 border-t flex items-center justify-between text-xs text-[var(--text-secondary)]';
+            osPagBar.style.borderColor = 'var(--border-color)';
+            osPagBar.innerHTML = `
+                <span id="osAutoPagInfo" class="font-mono text-[11px]"></span>
+                <div class="inline-flex items-center gap-2">
+                    <button type="button" id="btnOsAutoPrev" class="px-2.5 py-1 rounded-lg border text-xs font-bold hover:bg-emerald-500 hover:text-white transition-colors cursor-pointer">◀</button>
+                    <span id="osAutoPagInd" class="font-mono font-bold text-xs">1 / 1</span>
+                    <button type="button" id="btnOsAutoNext" class="px-2.5 py-1 rounded-lg border text-xs font-bold hover:bg-emerald-500 hover:text-white transition-colors cursor-pointer">▶</button>
+                </div>
+            `;
+            tableWrap.insertAdjacentElement('afterend', osPagBar);
+            document.getElementById('btnOsAutoPrev').addEventListener('click', () => {
+                if (state.osPagination.currentPage > 1) { state.osPagination.currentPage--; renderOSTable(); }
+            });
+            document.getElementById('btnOsAutoNext').addEventListener('click', () => {
+                if (state.osPagination.currentPage < state.osPagination.totalPages) { state.osPagination.currentPage++; renderOSTable(); }
+            });
+        }
+        if (osPagBar) {
+            const infoEl = document.getElementById('osAutoPagInfo');
+            const indEl = document.getElementById('osAutoPagInd');
+            if (infoEl) infoEl.innerText = osTotal === 0 ? 'Nenhuma OS' : `Mostrando ${osStart + 1} a ${Math.min(osStart + state.osPagination.pageSize, osTotal)} de ${osTotal} OS`;
+            if (indEl) indEl.innerText = `${state.osPagination.currentPage} / ${state.osPagination.totalPages}`;
+        }
+
         if (osList.length === 0) {
             tbody.innerHTML = `<tr><td colspan="10" class="p-6 text-center text-slate-400">Nenhuma Ordem de Serviço encontrada com os filtros atuais.</td></tr>`;
             return;
         }
 
-        tbody.innerHTML = osList.map(item => {
+        tbody.innerHTML = osPageList.map(item => {
             const badgeColor = item.percConforme >= 80 ? 'text-emerald-500 bg-emerald-500/10 border-emerald-500/30' :
                                item.percConforme >= 60 ? 'text-amber-500 bg-amber-500/10 border-amber-500/30' :
                                'text-rose-500 bg-rose-500/10 border-rose-500/30';
