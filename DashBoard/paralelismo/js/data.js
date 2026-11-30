@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - paralelismo
  * Total: 2510 registros
- * Atualizado em: 30/11/2026 09:11
+ * Atualizado em: 30/11/2026 09:30
  */
 window.PARALELISMO_RAW_DATA = [
   {
