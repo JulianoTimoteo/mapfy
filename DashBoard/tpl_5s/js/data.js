@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - tpl_5s
- * Total: 92 registros
- * Atualizado em: 30/11/2026 15:00
+ * Total: 93 registros
+ * Atualizado em: 30/11/2026 15:19
  */
 window.TPL_5S_DATA = [
   {
@@ -2367,6 +2367,32 @@ window.TPL_5S_DATA = [
     "07 - Extintor está válido e carregado?": "NOK",
     "Observação": null,
     "Fazenda.1": "53501",
+    "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
+    "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
+  },
+  {
+    "ID": "4081897",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "30/11/2026 15:04",
+    "Latitude": "-20.81290000000000",
+    "Longitude": "-48.59884000000000",
+    "Data início": "30/11/2026 15:01",
+    "Data Fim": "30/11/2026 15:04",
+    "Status": "Open",
+    "Score": "0.00",
+    "Setor": "VINHAÇA",
+    "Fazenda": "34702",
+    "Frente": "57-FRENTE VINHAÇA",
+    "Responsável Vistoria": "REGINALDO DA SILVA GOMES ",
+    "Operação": "1092-APLIC. VINHAÇA C/ FERTILIZANTE",
+    "01-Área de vivência está em boas condições de organização e limpeza?": "OK",
+    "03 - Não há itens faltando, quebrados ou com sinais de mal uso?": null,
+    "04 - A sinalização está adequada e o acesso ao local é seguro?": "OK",
+    "05 - Boas condições de organização, limpeza e conservação dos equipamentos?": null,
+    "06 - Os colaboradores estão utilizando os EPIs adequados?": "OK",
+    "07 - Extintor está válido e carregado?": "OK",
+    "Observação": "Frente 3 ",
+    "Fazenda.1": "34702",
     "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
     "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
   },
