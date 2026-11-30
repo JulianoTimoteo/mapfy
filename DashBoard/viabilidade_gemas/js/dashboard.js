@@ -28,6 +28,9 @@
 
                         ctx.save();
                         ctx.font = 'bold 11px Inter, sans-serif';
+                        const fmtNum = Number.isInteger(numVal)
+                            ? numVal.toLocaleString('pt-BR')
+                            : Number(numVal.toFixed(2)).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 
                         if (chartType === 'pie' || chartType === 'doughnut') {
                             const pos = element.tooltipPosition ? element.tooltipPosition() : null;
@@ -37,7 +40,7 @@
                                 ctx.textBaseline = 'middle';
                                 ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
                                 ctx.shadowBlur = 4;
-                                ctx.fillText(String(rawVal), pos.x, pos.y);
+                                ctx.fillText(fmtNum, pos.x, pos.y);
                             }
                         } else if (chartType === 'bar' && chart.options && chart.options.indexAxis === 'y') {
                             const fmtVal = (typeof numVal === 'number' && !isNaN(numVal)) ? numVal.toFixed(2) + '%' : String(rawVal);
@@ -56,19 +59,33 @@
                                 ctx.fillText(fmtVal, element.x - 6, element.y);
                             }
                         } else if (chartType === 'bar') {
-                            const fitsOutside = (element.y - 14 >= chartArea.top);
-                            if (fitsOutside) {
-                                ctx.fillStyle = defaultTextColor;
-                                ctx.textAlign = 'center';
-                                ctx.textBaseline = 'bottom';
-                                ctx.fillText(String(rawVal), element.x, element.y - 3);
+                            const isStackedBase = chart.data.datasets.length > 1 && datasetIdx === 0;
+                            const barHeight = Math.abs((element.base ?? chartArea.bottom) - element.y);
+                            if (isStackedBase) {
+                                // Barra base empilhada: desenha dentro da barra para não colidir com o topo
+                                if (barHeight >= 18) {
+                                    ctx.fillStyle = '#FFFFFF';
+                                    ctx.textAlign = 'center';
+                                    ctx.textBaseline = 'middle';
+                                    ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+                                    ctx.shadowBlur = 3;
+                                    ctx.fillText(fmtNum, element.x, element.y + barHeight / 2);
+                                }
                             } else {
-                                ctx.fillStyle = '#FFFFFF';
-                                ctx.textAlign = 'center';
-                                ctx.textBaseline = 'top';
-                                ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
-                                ctx.shadowBlur = 3;
-                                ctx.fillText(String(rawVal), element.x, element.y + 4);
+                                const fitsOutside = (element.y - 14 >= chartArea.top);
+                                if (fitsOutside) {
+                                    ctx.fillStyle = defaultTextColor;
+                                    ctx.textAlign = 'center';
+                                    ctx.textBaseline = 'bottom';
+                                    ctx.fillText(fmtNum, element.x, element.y - 3);
+                                } else {
+                                    ctx.fillStyle = '#FFFFFF';
+                                    ctx.textAlign = 'center';
+                                    ctx.textBaseline = 'top';
+                                    ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+                                    ctx.shadowBlur = 3;
+                                    ctx.fillText(fmtNum, element.x, element.y + 4);
+                                }
                             }
                         }
                         ctx.restore();
