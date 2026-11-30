@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - herbicida
  * Total: 36 registros
- * Atualizado em: 30/11/2026 10:08
+ * Atualizado em: 30/11/2026 10:26
  */
 window.HERBICIDA_DATA = [
   {
@@ -923,33 +923,6 @@ window.HERBICIDA_DATA = [
     "Fazenda.1": "41601"
   },
   {
-    "ID": "4081323",
-    "Usuário": "qualidade9@usinapitangueiras.com.br",
-    "Data": "30/11/2026 09:55",
-    "Latitude": "-20.89115000000000",
-    "Longitude": "-48.44500000000000",
-    "Data início": "30/11/2026 09:51",
-    "Data Fim": "30/11/2026 09:55",
-    "Status": "Open",
-    "Score": "0.00",
-    "Fazenda": "250703",
-    "Ordem de Serviço": "3917",
-    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
-    "Planta ou Soca": "Soca",
-    "O responsável realizou a avaliação de qualidade antes de iniciar a operação?": "OK",
-    "O responsável possui a Ordem de Serviço e o Mapa da Área disponíveis na frente?": "OK",
-    "Vento": "0",
-    "Umidade Relativa": "65",
-    "Temperatura": "30.2",
-    "Espaçamento de Bico": "1.4",
-    "Abertura do leque": "OK",
-    "Limpeza de filtros da bomba do implemento": "OK",
-    "Limpeza de bicos": "OK",
-    "Vazão": "150",
-    "Observações": "Equipamento 70122\n\nNa verificação foi identificado que o registro do filtro esta com defeito e não está fechando totalmente, sendo assim quando é tirado o filtro fica com vazamento de produto. ",
-    "Fazenda.1": "250703"
-  },
-  {
     "ID": "4067810",
     "Usuário": "qualidade9@usinapitangueiras.com.br",
     "Data": "23/11/2026 09:34",
@@ -975,5 +948,32 @@ window.HERBICIDA_DATA = [
     "Vazão": "250",
     "Observações": "Equipamento 70122",
     "Fazenda.1": "36807"
+  },
+  {
+    "ID": "4081323",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "30/11/2026 09:55",
+    "Latitude": "-20.89115000000000",
+    "Longitude": "-48.44500000000000",
+    "Data início": "30/11/2026 09:51",
+    "Data Fim": "30/11/2026 09:55",
+    "Status": "Open",
+    "Score": "0.00",
+    "Fazenda": "250703",
+    "Ordem de Serviço": "3917",
+    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
+    "Planta ou Soca": "Soca",
+    "O responsável realizou a avaliação de qualidade antes de iniciar a operação?": "OK",
+    "O responsável possui a Ordem de Serviço e o Mapa da Área disponíveis na frente?": "OK",
+    "Vento": "0",
+    "Umidade Relativa": "65",
+    "Temperatura": "30.2",
+    "Espaçamento de Bico": "1.4",
+    "Abertura do leque": "OK",
+    "Limpeza de filtros da bomba do implemento": "OK",
+    "Limpeza de bicos": "OK",
+    "Vazão": "150",
+    "Observações": "Equipamento 70122\n\nNa verificação foi identificado que o registro do filtro esta com defeito e não está fechando totalmente, sendo assim quando é tirado o filtro fica com vazamento de produto. ",
+    "Fazenda.1": "250703"
   }
 ];

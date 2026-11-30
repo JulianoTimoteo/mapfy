@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - tpl_5s
  * Total: 92 registros
- * Atualizado em: 30/11/2026 10:08
+ * Atualizado em: 30/11/2026 10:26
  */
 window.TPL_5S_DATA = [
   {
@@ -2345,32 +2345,6 @@ window.TPL_5S_DATA = [
     "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
   },
   {
-    "ID": "4081322",
-    "Usuário": "qualidade9@usinapitangueiras.com.br",
-    "Data": "30/11/2026 09:51",
-    "Latitude": "-20.89114000000000",
-    "Longitude": "-48.44501000000000",
-    "Data início": "30/11/2026 09:44",
-    "Data Fim": "30/11/2026 09:51",
-    "Status": "Open",
-    "Score": "0.00",
-    "Setor": "TRATOS",
-    "Fazenda": "250703",
-    "Frente": "52-FRENTE HERBICIDA / DEFENSIVOS",
-    "Responsável Vistoria": "REGINALDO DA SILVA GOMES ",
-    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
-    "01-Área de vivência está em boas condições de organização e limpeza?": "N / A",
-    "03 - Não há itens faltando, quebrados ou com sinais de mal uso?": null,
-    "04 - A sinalização está adequada e o acesso ao local é seguro?": "OK",
-    "05 - Boas condições de organização, limpeza e conservação dos equipamentos?": null,
-    "06 - Os colaboradores estão utilizando os EPIs adequados?": "OK",
-    "07 - Extintor está válido e carregado?": "OK",
-    "Observação": "Banco do motorista do caminhão 31715 que estava rasgado foi arrumado. ",
-    "Fazenda.1": "250703",
-    "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
-    "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
-  },
-  {
     "ID": "4077260",
     "Usuário": "qualidade9@usinapitangueiras.com.br",
     "Data": "27/11/2026 10:44",
@@ -2393,6 +2367,32 @@ window.TPL_5S_DATA = [
     "07 - Extintor está válido e carregado?": "NOK",
     "Observação": null,
     "Fazenda.1": "53501",
+    "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
+    "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
+  },
+  {
+    "ID": "4081322",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "30/11/2026 09:51",
+    "Latitude": "-20.89114000000000",
+    "Longitude": "-48.44501000000000",
+    "Data início": "30/11/2026 09:44",
+    "Data Fim": "30/11/2026 09:51",
+    "Status": "Open",
+    "Score": "0.00",
+    "Setor": "TRATOS",
+    "Fazenda": "250703",
+    "Frente": "52-FRENTE HERBICIDA / DEFENSIVOS",
+    "Responsável Vistoria": "REGINALDO DA SILVA GOMES ",
+    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
+    "01-Área de vivência está em boas condições de organização e limpeza?": "N / A",
+    "03 - Não há itens faltando, quebrados ou com sinais de mal uso?": null,
+    "04 - A sinalização está adequada e o acesso ao local é seguro?": "OK",
+    "05 - Boas condições de organização, limpeza e conservação dos equipamentos?": null,
+    "06 - Os colaboradores estão utilizando os EPIs adequados?": "OK",
+    "07 - Extintor está válido e carregado?": "OK",
+    "Observação": "Banco do motorista do caminhão 31715 que estava rasgado foi arrumado. ",
+    "Fazenda.1": "250703",
     "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
     "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
   }
