@@ -968,34 +968,7 @@
                             callbacks: {
                                 label: ctx => {
                                     const p = ctx.raw;
-                                    return  # | Total:  g/m, Viáveis:  g/m (%) | Dif: ;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-        }
-                    },
-                    scales: {
-                        x: {
-                            title: { display: true, text: 'Total de Gemas', color: textColor, font: { size: 10 } },
-                            grid: { color: gridColor },
-                            ticks: { color: textColor, font: { size: 9, family: 'JetBrains Mono' } }
-                        },
-                        y: {
-                            title: { display: true, text: 'Gemas Viáveis', color: textColor, font: { size: 10 } },
-                            grid: { color: gridColor },
-                            ticks: { color: textColor, font: { size: 9, family: 'JetBrains Mono' } }
-                        }
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: ctx => {
-                                    const p = ctx.raw;
-                                    return ` #${p.id} | Total: ${p.x}, Viáveis: ${p.y} (${p.viab}%) | Dif: ${p.diff}`;
+                                    return ` #${p.id} | Total: ${p.x} g/m, Viáveis: ${p.y} g/m (${p.viab}%) | Dif: ${p.diff}`;
                                 }
                             }
                         }
