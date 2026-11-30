@@ -1179,7 +1179,7 @@ const records = mapRecords;
                     <div><strong>Local:</strong> ${r.local}</div>
                     <div><strong>Responsável:</strong> ${r.responsavel}</div>
                     ${r.observacoes_raw ? `<div class="italic text-sky-500"><strong>Obs:</strong> "${r.observacoes_raw}"</div>` : ''}
-                    ${r.score_divergente ? '<div class="text-amber-500 font-bold">⚠️ Score Divergente: 0,00 (Baixo)</div>' : '<div class="text-emerald-500 font-semibold">✓ Score 1,00 (Bom)</div>'}
+                    ${r.score_divergente ? '' : '<div class="text-emerald-500 font-semibold">✓ Score 1,00 (Bom)</div>'}
                     <div class="pt-1">
                         <button onclick="openRecordModal(${r.id})" class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">
                             Ver Detalhes
@@ -1300,7 +1300,7 @@ const records = mapRecords;
 
     // 17. Modal de Detalhes
     window.openRecordModal = function (id) {
-        const r = state.allRecords.find(item => item.id === id);
+        const r = state.allRecords.find(item => String(item.id) === String(id));
         if (!r) return;
 
         setElText('modalRecordTitle', `Avaliação #${r.id}`);
@@ -1315,7 +1315,7 @@ const records = mapRecords;
         setElText('modalResp', r.responsavel || '--');
         setElText('modalDuracao', `${r.duracao_min} min`);
         setElText('modalUser', r.usuario || '--');
-        setElText('modalCoords', `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}`);
+        setElText('modalCoords', (r.lat != null && r.lon != null) ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : 'Sem GPS');
 
         const cBadge = document.getElementById('modalClassBadge');
         if (cBadge) {
