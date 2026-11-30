@@ -273,7 +273,7 @@
          style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25);">
         <div class="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 text-[var(--text-primary)]">
-                <span class="text-emerald-500 font-bold">ℹ️ï¸</span>
+                <span class="text-emerald-500 font-bold">ℹ️</span>
                 <span>
                     Painel inicializado na data mais recente disponível: <strong id="bannerDateStr">28/10/2026</strong> (<span id="bannerCountStr">11 inspeções</span>).
                     Para consultar todo o histórico da safra (2.708 registros), clique em:
@@ -308,7 +308,7 @@
                     <button id="btnInconsistencias" onclick="toggleInconsistenciasFilter()"
                             class="px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-amber-500 flex items-center gap-1"
                             title="Filtrar apenas registros com soma divergente">
-                        <span>⚠️ï¸</span>
+                        <span>⚠️</span>
                         <span>Inconsistências (<span id="lblInconsistenciasCount">49</span>)</span>
                     </button>
                     <button id="btnInviaveis" onclick="toggleInviaveisFilter()"
@@ -445,7 +445,7 @@
                             class="w-full px-2 py-1.5 rounded-lg border text-xs bg-[var(--bg-card)] border-[var(--border-color)] text-[var(--text-primary)] focus:outline-none focus:border-emerald-500 font-bold">
                         <option value="TODOS">Todas</option>
                         <option value="CONSISTENTE" class="text-emerald-500">Consistente (✓)</option>
-                        <option value="INCONSISTENTE" class="text-amber-500">Inconsistente (⚠️ï¸)</option>
+                        <option value="INCONSISTENTE" class="text-amber-500">Inconsistente (⚠️)</option>
                     </select>
                 </div>
 
@@ -534,7 +534,7 @@
         <div class="p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-4 transition-colors"
              style="background: var(--bg-card); border-color: rgba(245, 158, 11, 0.35);">
             <div class="flex items-start gap-3">
-                <span class="text-xl">⚠️ï¸</span>
+                <span class="text-xl">⚠️</span>
                 <div>
                     <div class="flex items-center gap-2">
                         <h4 class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400">
@@ -638,7 +638,7 @@
                  title="Clique para filtrar amostras que possuem pelo menos 1 gema inviável">
                 <div class="flex items-center justify-between text-[11px] text-rose-600 dark:text-rose-400 font-bold">
                     <span>Com Inviáveis</span>
-                    <span>⚠️ï¸</span>
+                    <span>⚠️</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-rose-600 dark:text-rose-400 my-1" id="kpiAmostrasInviaveis">0</div>
                 <div class="text-[10px] font-mono text-rose-600 dark:text-rose-400" id="kpiPercAmostrasInviaveis">0.0% das amostras</div>
@@ -651,7 +651,7 @@
                  title="Clique para filtrar apenas registros com inconsistência matemática de contagem">
                 <div class="flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400 font-bold">
                     <span>Inconsistências</span>
-                    <span>⚠️ï¸</span>
+                    <span>⚠️</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400 my-1" id="kpiInconsistentes">0</div>
                 <div class="text-[10px] font-mono text-amber-600 dark:text-amber-400 font-bold" id="kpiPercInconsistentes">0.0%</div>
@@ -662,7 +662,7 @@
                  style="background: var(--bg-card); border-color: var(--border-color);">
                 <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                     <span class="font-bold">Média Gemas</span>
-                    <span>ðŸ”¢</span>
+                    <span>🔢</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-[var(--text-primary)] my-1" id="kpiMediaGemas">0.0</div>
                 <div class="text-[10px] text-[var(--text-secondary)] font-mono" id="kpiMedianaGemas">mediana: 0</div>
@@ -695,7 +695,7 @@
                  style="background: var(--bg-card); border-color: var(--border-color);">
                 <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                     <span class="font-bold">GPS Válido</span>
-                    <span>ðŸ›°ï¸</span>
+                    <span>🛰️</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="kpiGeorefPerc">100%</div>
                 <div class="text-[10px] text-[var(--text-secondary)] font-mono" id="kpiGeorefCount">0 de 0</div>
@@ -953,7 +953,7 @@
                 <div class="p-3 rounded-xl border bg-amber-500/10 border-amber-500/30 cursor-pointer hover:scale-105 transition-transform"
                      onclick="toggleInconsistenciasFilter()"
                      title="Clique para filtrar apenas registros com contagem divergente">
-                    <span class="text-[10px] text-amber-600 dark:text-amber-400 uppercase block font-bold">Inconsistências (⚠️ï¸)</span>
+                    <span class="text-[10px] text-amber-600 dark:text-amber-400 uppercase block font-bold">Inconsistências (⚠️)</span>
                     <span class="text-lg font-bold font-mono text-amber-600 dark:text-amber-400 mt-1 block" id="qaInconsistentes">49</span>
                     <span class="text-[10px] text-amber-600 dark:text-amber-400 underline">filtrar tabela</span>
                 </div>
@@ -1006,7 +1006,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
                     <h3 class="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                        <span>ðŸ›°ï¸</span>
+                        <span>🛰️</span>
                         <span>Mapeamento Georreferenciado das Inspeções</span>
                     </h3>
                     <p class="text-xs text-[var(--text-secondary)]">Distribuição espacial da viabilidade e localização de inconsistências (OpenStreetMap)</p>
