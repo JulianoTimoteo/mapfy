@@ -40,19 +40,20 @@
                                 ctx.fillText(String(rawVal), pos.x, pos.y);
                             }
                         } else if (chartType === 'bar' && chart.options && chart.options.indexAxis === 'y') {
+                            const fmtVal = (typeof numVal === 'number' && !isNaN(numVal)) ? numVal.toFixed(2) + '%' : String(rawVal);
                             const fitsOutside = (element.x + 28 <= chartArea.right);
                             if (fitsOutside) {
                                 ctx.fillStyle = defaultTextColor;
                                 ctx.textAlign = 'left';
                                 ctx.textBaseline = 'middle';
-                                ctx.fillText(String(rawVal), element.x + 6, element.y);
+                                ctx.fillText(fmtVal, element.x + 6, element.y);
                             } else {
                                 ctx.fillStyle = '#FFFFFF';
                                 ctx.textAlign = 'right';
                                 ctx.textBaseline = 'middle';
                                 ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
                                 ctx.shadowBlur = 3;
-                                ctx.fillText(String(rawVal), element.x - 6, element.y);
+                                ctx.fillText(fmtVal, element.x - 6, element.y);
                             }
                         } else if (chartType === 'bar') {
                             const fitsOutside = (element.y - 14 >= chartArea.top);
