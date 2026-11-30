@@ -395,9 +395,9 @@
         const btn = document.getElementById('btnInconsistencias');
         if (btn) {
             if (state.filters.onlyInconsistencias) {
-                btn.className = "px-3 py-1.5 rounded-lg transition-all text-white bg-amber-600 font-bold shadow-sm flex items-center gap-1";
+                btn.className = "px-3 py-1.5 rounded-lg transition-all text-white bg-amber-600 ring-2 ring-amber-300 font-bold shadow-md flex items-center gap-1";
             } else {
-                btn.className = "px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-amber-500 flex items-center gap-1";
+                btn.className = "px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-amber-500 flex items-center gap-1 opacity-80 hover:opacity-100";
             }
         }
         state.pagination.currentPage = 1;
@@ -416,9 +416,9 @@
         const btn = document.getElementById('btnInviaveis');
         if (btn) {
             if (state.filters.inviaveisFilter === 'COM_INVIAVEIS') {
-                btn.className = "px-3 py-1.5 rounded-lg transition-all text-white bg-rose-600 font-bold shadow-sm flex items-center gap-1";
+                btn.className = "px-3 py-1.5 rounded-lg transition-all text-white bg-rose-600 ring-2 ring-rose-300 font-bold shadow-md flex items-center gap-1";
             } else {
-                btn.className = "px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-rose-500 flex items-center gap-1";
+                btn.className = "px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-rose-500 flex items-center gap-1 opacity-80 hover:opacity-100";
             }
         }
         state.pagination.currentPage = 1;
@@ -1566,5 +1566,24 @@ const records = mapRecords;
     /* old getRecordsForDateRange removed */
 
     /* old initEvolutionFilter removed */
+
+
+    // Garante que a tecla ESC saia do modo tela cheia do mapa/cards
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            const fsEl = document.querySelector('.fullscreen-active, .is-fullscreen, [data-fullscreen="true"]');
+            if (fsEl) {
+                const closeBtn = fsEl.querySelector('.btn-fullscreen-close, .fullscreen-close, [title*="Fechar"], [title*="Sair"]');
+                if (closeBtn) closeBtn.click();
+                else fsEl.classList.remove('fullscreen-active', 'is-fullscreen');
+            }
+            if (state.map && typeof state.map.invalidateSize === 'function') {
+                setTimeout(() => state.map.invalidateSize(), 150);
+            }
+        }
+    });
 
 })();
