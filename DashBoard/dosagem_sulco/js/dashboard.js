@@ -323,10 +323,20 @@
         updateTargetBanner();
     }
 
+    function getActiveTarget() {
+        if (!state.targetConfig) return { min: 3.0, alvo: 3.4, max: 3.8, unidade: 'kg/m' };
+        const prod = (state.filters.produto || 'ALL').toLowerCase();
+        if (prod === 'torta' && state.targetConfig.torta) return state.targetConfig.torta;
+        return state.targetConfig.adubo || state.targetConfig;
+    }
+
     function updateTargetBanner() {
-        const b = document.getElementById('bannerTargetRange');
-        if (b && state.targetConfig) {
-            b.innerText = `${state.targetConfig.min} ${state.targetConfig.unidade} a ${state.targetConfig.max} ${state.targetConfig.unidade}`;
+        const b = document.getElementById('bannerTargetText');
+        if (b && state.targetConfig && state.targetConfig.adubo && state.targetConfig.torta) {
+            const a = state.targetConfig.adubo;
+            const t = state.targetConfig.torta;
+            const fmt = (n) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            b.innerHTML = `Adubo: <strong class="text-emerald-500 font-mono">${fmt(a.min)} a ${fmt(a.max)} ${a.unidade}</strong> (Alvo: ${fmt(a.alvo)}) • Torta: <strong class="text-amber-500 font-mono">${fmt(t.min)} a ${fmt(t.max)} ${t.unidade}</strong> (Alvo: ${fmt(t.alvo)}). Parâmetros agronômicos auditáveis e editáveis em tempo real.`;
         }
     }
 
@@ -469,7 +479,7 @@
         // Filtro Faixa Técnica
         if (state.filters.statusTecnico !== 'ALL') {
             list = list.filter(r => {
-                const cls = window.DosagemEngine.classifyRecord((r.dosagem ?? r.profundidade), state.targetConfig);
+                const cls = window.DosagemEngine.classifyRecord(r, state.targetConfig);
                 return cls.status === state.filters.statusTecnico;
             });
         }
@@ -520,12 +530,13 @@
     // 6. Cards Executivos (KPIs)
     function renderKPICards() {
         const m = window.DosagemEngine.calculateMetrics(state.filteredRecords, state.targetConfig);
+        const tgt = getActiveTarget();
 
         setElText('cardTotalMedicoes', m.totalMedicoes.toLocaleString('pt-BR'));
-        setElText('cardProfMedia', `${m.media.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} ${state.targetConfig.unidade}`);
-        setElText('cardProfMediana', `${m.mediana.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} ${state.targetConfig.unidade}`);
-        setElText('cardProfMin', m.min.toLocaleString('pt-BR', { minimumFractionDigits: 1 }));
-        setElText('cardProfMax', `${m.max.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} ${state.targetConfig.unidade}`);
+        setElText('cardProfMedia', `${m.media.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ${tgt.unidade}`);
+        setElText('cardProfMediana', `${m.mediana.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ${tgt.unidade}`);
+        setElText('cardProfMin', m.min.toLocaleString('pt-BR', { minimumFractionDigits: 2 }));
+        setElText('cardProfMax', `${m.max.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} ${tgt.unidade}`);
         setElText('cardStdDev', `±${m.desvioPadrao.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`);
         setElText('cardCVPerc', `CV: ${m.cvPerc.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}%`);
 
@@ -596,7 +607,7 @@
                     labels: [],
                     datasets: [
                         {
-                            label: 'Média Medida (cm)',
+                            label: 'Dosagem Média',
                             data: [],
                             borderColor: '#10b981',
                             backgroundColor: 'rgba(16, 185, 129, 0.1)',
@@ -606,26 +617,27 @@
                             pointRadius: 4,
                             pointBackgroundColor: (ctx) => {
                                 const v = ctx.parsed?.y;
+                                const tgt = getActiveTarget();
                                 if (v == null) return '#10b981';
-                                return (v < state.targetConfig.min || v > state.targetConfig.max) ? '#ef4444' : '#10b981';
+                                return (v < tgt.min || v > tgt.max) ? '#ef4444' : '#10b981';
                             },
                             pointBorderColor: (ctx) => {
                                 const v = ctx.parsed?.y;
+                                const tgt = getActiveTarget();
                                 if (v == null) return '#10b981';
-                                return (v < state.targetConfig.min || v > state.targetConfig.max) ? '#ef4444' : '#10b981';
+                                return (v < tgt.min || v > tgt.max) ? '#ef4444' : '#10b981';
                             },
                             segment: {
                                 borderColor: (ctx) => {
                                     const y0 = ctx.p0?.parsed?.y;
                                     const y1 = ctx.p1?.parsed?.y;
-                                    const mn = state.targetConfig.min;
-                                    const mx = state.targetConfig.max;
-                                    return (y0 < mn || y0 > mx || y1 < mn || y1 > mx) ? '#ef4444' : '#10b981';
+                                    const tgt = getActiveTarget();
+                                    return (y0 < tgt.min || y0 > tgt.max || y1 < tgt.min || y1 > tgt.max) ? '#ef4444' : '#10b981';
                                 }
                             }
                         },
                         {
-                            label: `Meta Mínima (${state.targetConfig.min} cm)`,
+                            label: `Meta Mínima (${getActiveTarget().min} ${getActiveTarget().unidade})`,
                             data: [],
                             borderColor: '#f59e0b',
                             borderWidth: 2,
@@ -634,7 +646,7 @@
                             fill: false
                         },
                         {
-                            label: `Meta Máxima (${state.targetConfig.max} cm)`,
+                            label: `Meta Máxima (${getActiveTarget().max} ${getActiveTarget().unidade})`,
                             data: [],
                             borderColor: '#a855f7',
                             borderWidth: 2,
@@ -740,12 +752,13 @@
         setElText('donutCenterCount', `${m.dentroFaixa} de ${m.totalMedicoes}`);
 
         // Detalhamento Numérico Explícito e Barras de Progresso
+        const tgt = getActiveTarget();
         const lblDentro = document.getElementById('labelRangeDentro');
         const lblAbaixo = document.getElementById('labelRangeAbaixo');
         const lblAcima = document.getElementById('labelRangeAcima');
-        if (lblDentro) lblDentro.innerText = `${state.targetConfig.min} a ${state.targetConfig.max} ${state.targetConfig.unidade}`;
-        if (lblAbaixo) lblAbaixo.innerText = `< ${state.targetConfig.min} ${state.targetConfig.unidade}`;
-        if (lblAcima) lblAcima.innerText = `> ${state.targetConfig.max} ${state.targetConfig.unidade}`;
+        if (lblDentro) lblDentro.innerText = `${tgt.min} a ${tgt.max} ${tgt.unidade}`;
+        if (lblAbaixo) lblAbaixo.innerText = `< ${tgt.min} ${tgt.unidade}`;
+        if (lblAcima) lblAcima.innerText = `> ${tgt.max} ${tgt.unidade}`;
 
         setElText('donutValDentro', `${m.dentroFaixa} (${m.percDentro.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}%)`);
         const barDentro = document.getElementById('donutBarDentro');
@@ -774,8 +787,10 @@
 
             state.charts.evolution.data.labels = labels;
             state.charts.evolution.data.datasets[0].data = medias;
-            state.charts.evolution.data.datasets[1].data = new Array(labels.length).fill(state.targetConfig.min);
-            state.charts.evolution.data.datasets[2].data = new Array(labels.length).fill(state.targetConfig.max);
+            state.charts.evolution.data.datasets[1].label = `Meta Mínima (${tgt.min} ${tgt.unidade})`;
+            state.charts.evolution.data.datasets[1].data = new Array(labels.length).fill(tgt.min);
+            state.charts.evolution.data.datasets[2].label = `Meta Máxima (${tgt.max} ${tgt.unidade})`;
+            state.charts.evolution.data.datasets[2].data = new Array(labels.length).fill(tgt.max);
             state.charts.evolution.update();
         }
         setElText('evolutionDaysCount', timeSeries.labels.length === 1 ? '1 dia avaliado' : `${timeSeries.labels.length} dias avaliados`);
@@ -869,7 +884,10 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
 
         const bounds = [];
         validCoords.forEach(r => {
-            const cls = window.DosagemEngine.classifyRecord((r.dosagem ?? r.profundidade), state.targetConfig);
+            const cls = window.DosagemEngine.classifyRecord(r, state.targetConfig);
+            const recUnit = (r.produto || '').toLowerCase().includes('torta')
+                ? (state.targetConfig.torta?.unidade || 't/ha')
+                : (state.targetConfig.adubo?.unidade || 'kg/m');
             const marker = L.circleMarker([r.lat, r.lng], {
                 radius: 6,
                 fillColor: cls.color,
@@ -886,7 +904,7 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
                     <div >Inspetor: ${r.responsavel}</div>
                     <div >Data: ${r.dataStr}</div>
                     <div class="pt-1 mt-1 border-t text-sm font-bold" style="color: ${cls.color};">
-                        Medição: ${(r.dosagem ?? r.profundidade)} ${state.targetConfig.unidade} (${cls.status})
+                        Medição: ${(r.dosagem ?? r.profundidade)} ${recUnit} (${cls.status})
                     </div>
                 </div>
             `);
@@ -1004,7 +1022,7 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
         setElText('paginationInfo', `Mostrando ${startIdx + 1} a ${Math.min(startIdx + state.pagination.pageSize, total)} de ${total.toLocaleString('pt-BR')} registros`);
 
         tbody.innerHTML = pageRecords.map(r => {
-            const cls = window.DosagemEngine.classifyRecord((r.dosagem ?? r.profundidade), state.targetConfig);
+            const cls = window.DosagemEngine.classifyRecord(r, state.targetConfig);
             return `
                 <tr class="hover:bg-slate-500/5 transition-colors">
                     <td class="p-3 font-mono font-bold text-emerald-500">#${r.id}</td>
@@ -1132,24 +1150,39 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
         }
     }
 
-    // 11. Modal de Ajuste de Faixa Técnica
+    // 11. Modal de Ajuste de Faixa Técnica (Adubo e Torta)
     function initTargetModal() {
         const modal = document.getElementById('targetModal');
         const btnOpen = document.getElementById('btnOpenTargetModal');
         const btnClose = document.getElementById('btnCloseTargetModal');
         const btnSave = document.getElementById('btnSaveTargets');
         const btnReset = document.getElementById('btnResetDefaultTargets');
-        const inMin = document.getElementById('inputTargetMin');
-        const inMax = document.getElementById('inputTargetMax');
+
+        const inAduboMin = document.getElementById('targetAduboMin');
+        const inAduboAlvo = document.getElementById('targetAduboAlvo');
+        const inAduboMax = document.getElementById('targetAduboMax');
+        const inTortaMin = document.getElementById('targetTortaMin');
+        const inTortaAlvo = document.getElementById('targetTortaAlvo');
+        const inTortaMax = document.getElementById('targetTortaMax');
+
+        function populateModalInputs() {
+            const a = state.targetConfig?.adubo || {};
+            const t = state.targetConfig?.torta || {};
+            if (inAduboMin) inAduboMin.value = a.min ?? 3.00;
+            if (inAduboAlvo) inAduboAlvo.value = a.alvo ?? 3.40;
+            if (inAduboMax) inAduboMax.value = a.max ?? 3.80;
+            if (inTortaMin) inTortaMin.value = t.min ?? 5.20;
+            if (inTortaAlvo) inTortaAlvo.value = t.alvo ?? 5.60;
+            if (inTortaMax) inTortaMax.value = t.max ?? 6.00;
+        }
 
         function openModal() {
-            inMin.value = state.targetConfig.min;
-            inMax.value = state.targetConfig.max;
-            modal.classList.remove('hidden');
+            populateModalInputs();
+            if (modal) modal.classList.remove('hidden');
         }
 
         function closeModal() {
-            modal.classList.add('hidden');
+            if (modal) modal.classList.add('hidden');
         }
 
         if (btnOpen) btnOpen.addEventListener('click', openModal);
@@ -1157,13 +1190,24 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
 
         if (btnSave) {
             btnSave.addEventListener('click', () => {
-                const newMin = parseFloat(inMin.value);
-                const newMax = parseFloat(inMax.value);
-                if (isNaN(newMin) || isNaN(newMax) || newMin >= newMax) {
-                    alert('Por favor insira limites válidos (Mínimo deve ser menor que o Máximo).');
+                const aMin = parseFloat(inAduboMin?.value);
+                const aAlvo = parseFloat(inAduboAlvo?.value);
+                const aMax = parseFloat(inAduboMax?.value);
+                const tMin = parseFloat(inTortaMin?.value);
+                const tAlvo = parseFloat(inTortaAlvo?.value);
+                const tMax = parseFloat(inTortaMax?.value);
+
+                if ([aMin, aAlvo, aMax, tMin, tAlvo, tMax].some(isNaN) || aMin >= aMax || tMin >= tMax) {
+                    alert('Por favor insira limites válidos (Mínimo deve ser menor que o Máximo para Adubo e Torta).');
                     return;
                 }
-                state.targetConfig = window.DosagemEngine.saveTargetConfig({ min: newMin, max: newMax });
+
+                const nextCfg = {
+                    ...state.targetConfig,
+                    adubo: { ...state.targetConfig.adubo, min: aMin, alvo: aAlvo, max: aMax },
+                    torta: { ...state.targetConfig.torta, min: tMin, alvo: tAlvo, max: tMax }
+                };
+                state.targetConfig = window.DosagemEngine.saveTargetConfig(nextCfg);
                 updateTargetBanner();
                 closeModal();
                 applyFiltersAndRender();
@@ -1172,10 +1216,9 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
 
         if (btnReset) {
             btnReset.addEventListener('click', () => {
-                localStorage.removeItem('mapfy_dosagem_sulco_targets');
+                localStorage.removeItem('mapfy_dosagem_targets_v1');
                 state.targetConfig = window.DosagemEngine.getTargetConfig();
-                inMin.value = state.targetConfig.min;
-                inMax.value = state.targetConfig.max;
+                populateModalInputs();
                 updateTargetBanner();
                 closeModal();
                 applyFiltersAndRender();
@@ -1335,7 +1378,10 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
         const modal = document.getElementById('recordModal');
         if (!modal) return;
 
-        const cls = window.DosagemEngine.classifyRecord((r.dosagem ?? r.profundidade), state.targetConfig);
+        const cls = window.DosagemEngine.classifyRecord(r, state.targetConfig);
+        const recTgt = (r.produto || '').toLowerCase().includes('torta')
+            ? (state.targetConfig?.torta || getActiveTarget())
+            : (state.targetConfig?.adubo || getActiveTarget());
         setElText('modalRecordId', r.id);
         setElText('modalRecordSubtitle', `${r.frente} • OS ${r.os} • Talhão ${r.local}`);
 
@@ -1351,11 +1397,11 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl border bg-slate-500/5">
                     <div>
                         <span class="text-[10px] text-[var(--text-muted)] block uppercase font-bold">Medição</span>
-                        <strong class="text-xl font-mono" style="color: ${cls.color};">${(r.dosagem ?? r.profundidade) != null ? (r.dosagem ?? r.profundidade).toLocaleString('pt-BR', { minimumFractionDigits: 1 }) : '-'} ${state.targetConfig.unidade}</strong>
+                        <strong class="text-xl font-mono" style="color: ${cls.color};">${(r.dosagem ?? r.profundidade) != null ? (r.dosagem ?? r.profundidade).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '-'} ${recTgt.unidade}</strong>
                     </div>
                     <div>
                         <span class="text-[10px] text-[var(--text-muted)] block uppercase font-bold">Faixa Técnica</span>
-                        <strong class="font-mono text-emerald-500">${state.targetConfig.min} a ${state.targetConfig.max} ${state.targetConfig.unidade}</strong>
+                        <strong class="font-mono text-emerald-500">${recTgt.min} a ${recTgt.max} ${recTgt.unidade}</strong>
                     </div>
                     <div>
                         <span class="text-[10px] text-[var(--text-muted)] block uppercase font-bold">Data / Hora</span>
@@ -1401,7 +1447,7 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
     function exportFilteredCSV() {
         const headers = ['ID', 'Data', 'Frente', 'OS', 'Local', 'Responsavel', 'Medicao_cm', 'Status_Tecnico', 'Latitude', 'Longitude'];
         const rows = state.filteredRecords.map(r => {
-            const cls = window.DosagemEngine.classifyRecord((r.dosagem ?? r.profundidade), state.targetConfig);
+            const cls = window.DosagemEngine.classifyRecord(r, state.targetConfig);
             return [
                 r.id,
                 `"${r.dataStr}"`,
