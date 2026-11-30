@@ -273,7 +273,7 @@
          style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25);">
         <div class="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 text-[var(--text-primary)]">
-                <span class="text-emerald-500 font-bold">ℹ️ï¸</span>
+                <span class="text-emerald-500 font-bold">ℹ️</span>
                 <span>
                     Painel inicializado na data mais recente disponível: <strong id="bannerDateStr">28/10/2026</strong> (<span id="bannerCountStr">11 inspeções</span>).
                     Para consultar todo o histórico da safra (2.579 registros), clique em:
@@ -308,13 +308,13 @@
                     <button id="btnDivergentes" onclick="toggleScoreDivergenteFilter()"
                             class="px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-amber-500 flex items-center gap-1"
                             title="Filtrar 23 inspeções com Score = 0,00 e Baixo">
-                        <span>⚠️ï¸</span>
+                        <span>⚠️</span>
                         <span>Score Divergente (<span id="lblScoreDivergenteCount">23</span>)</span>
                     </button>
                     <button id="btnObsRelevantes" onclick="toggleObsRelevantesFilter()"
                             class="px-3 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-sky-500 flex items-center gap-1"
                             title="Filtrar amostras com observações descritivas relevantes">
-                        <span>ðŸ“</span>
+                        <span>📝</span>
                         <span>Obs. Relevantes (<span id="lblObsRelevantesCount">20</span>)</span>
                     </button>
                 </div>
@@ -447,8 +447,8 @@
                     <select id="filterObs"
                             class="w-full px-2 py-1.5 rounded-lg border text-xs bg-[var(--bg-card)] border-[var(--border-color)] text-[var(--text-primary)] focus:outline-none focus:border-emerald-500">
                         <option value="TODOS">Todas</option>
-                        <option value="DESCRITIVO">ðŸ“ Descritiva (20)</option>
-                        <option value="PONTO">⚠️ï¸ Ponto "." (15)</option>
+                        <option value="DESCRITIVO">📝 Descritiva (20)</option>
+                        <option value="PONTO">⚠️ Ponto "." (15)</option>
                         <option value="PADRAO">Padrão "Bom" (139)</option>
                         <option value="VAZIO">Sem Observação</option>
                     </select>
@@ -600,7 +600,7 @@
                  title="Registros vazios, incompletos ou não reconhecidos pelas regras de análise.">
                 <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)] font-bold">
                     <span>Sem Classif.</span>
-                    <span>âšª</span>
+                    <span>⚪</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="kpiSemClass">0</div>
                 <div class="text-[10px] font-mono text-emerald-500">100% preenchidos</div>
@@ -613,7 +613,7 @@
                  title="Registros com conteúdo textual descritivo relevante que merece leitura (clique para filtrar).">
                 <div class="flex items-center justify-between text-[11px] text-sky-600 dark:text-sky-400 font-bold">
                     <span>Obs. Relevantes</span>
-                    <span>ðŸ“</span>
+                    <span>📝</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-sky-600 dark:text-sky-400 my-1" id="kpiObsRelevantes">0</div>
                 <div class="text-[10px] font-mono text-sky-600 dark:text-sky-400">textos descritivos</div>
@@ -626,7 +626,7 @@
                  title="Inspeções em que Score = 0,00 e Baixo mesmo com Cana classificada como BOM (clique para filtrar).">
                 <div class="flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400 font-bold">
                     <span>Score Divergente</span>
-                    <span>⚠️ï¸</span>
+                    <span>⚠️</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400 my-1" id="kpiScoreDivergente">0</div>
                 <div class="text-[10px] font-mono text-amber-600 dark:text-amber-400" id="kpiPercScoreDivergente">auditar 19/05</div>
@@ -650,7 +650,7 @@
                  title="Percentual de avaliações com coordenadas geográficas válidas para plotagem cartográfica.">
                 <div class="flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
                     <span class="font-bold">GPS Válido</span>
-                    <span>ðŸ›°ï¸</span>
+                    <span>🛰️</span>
                 </div>
                 <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="kpiGeorefPerc">100%</div>
                 <div class="text-[10px] text-[var(--text-secondary)] font-mono" id="kpiGeorefCount">0 de 0</div>
@@ -841,7 +841,7 @@
                 <div class="flex items-center justify-between mb-1">
                     <div>
                         <h3 class="text-sm font-bold text-[var(--text-primary)] flex items-center gap-1.5">
-                            <span>ðŸ“</span>
+                            <span>📝</span>
                             <span>Categorias de Observação</span>
                         </h3>
                         <p class="text-xs text-[var(--text-secondary)]">Auditoria de conteúdo dos textos de campo</p>
@@ -976,7 +976,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
                     <h3 class="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                        <span>ðŸ›°ï¸</span>
+                        <span>🛰️</span>
                         <span>Mapeamento Georreferenciado das Avaliações</span>
                     </h3>
                     <p class="text-xs text-[var(--text-secondary)]">Distribuição espacial da qualidade da cana no sulco (OpenStreetMap Livre)</p>
