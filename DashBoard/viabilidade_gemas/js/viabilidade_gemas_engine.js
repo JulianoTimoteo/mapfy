@@ -38,9 +38,13 @@
 
         // Conversão para gemas/metro linear (base = 3m por amostra)
         const BASE_METROS = 3;
+        const roundHalfDown = (v) => {
+            const fl = Math.floor(v);
+            return (v - fl) > 0.5 ? fl + 1 : fl;
+        };
         const gTotal    = Number((gTotalBruto    / BASE_METROS).toFixed(2));
         const gViaveis  = Number((gViaveisBruto  / BASE_METROS).toFixed(2));
-        const gInviaveis = Number((gInviaveisBruto / BASE_METROS).toFixed(2));
+        const gInviaveis = roundHalfDown(gInviaveisBruto / BASE_METROS);
 
         // % viabilidade calculada sobre brutos para manter precisão inteira
         const percViaveis   = gTotalBruto > 0 ? (gViaveisBruto  / gTotalBruto) * 100 : 0;
