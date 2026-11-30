@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - abertura_asa
  * Total: 985 registros
- * Atualizado em: 30/11/2026 07:34
+ * Atualizado em: 30/11/2026 07:54
  */
 window.ABERTURA_ASA_RAW_DATA = [
   {
