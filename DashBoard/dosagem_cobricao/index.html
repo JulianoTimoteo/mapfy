@@ -22,7 +22,7 @@
     <!-- Estilos Customizados -->
     <link rel="stylesheet" href="css/styles.css">
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
-    <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.11.16">
+    <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.1130.8">
     
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -33,8 +33,8 @@
     
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.11.14_v5">
-    <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.13_v7">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1130.8">
+    <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.1130.8">
     <!-- FontAwesome 6.4.0 Oficial -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Tailwind CSS Oficial & Configuração Dark Mode -->
@@ -218,7 +218,18 @@
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
 }
-</style>
+
+        html:not(.dark) body,
+        html:not(.dark) .text-slate-400,
+        html:not(.dark) .text-slate-500,
+        html:not(.dark) [class*="text-[var(--text-secondary)]"] {
+            color: #0f172a !important;
+        }
+        html.dark body {
+            color: #f8fafc !important;
+        }
+
+    </style>
 </head>
 <body>
     <!-- Cabeçalho Oficial com Navegação Estrita -->
@@ -286,7 +297,7 @@
             <div class="notice-content">
                 <div class="notice-title">Nota Técnica Operacional: Parâmetros, Unidades e Metodologia Estatística</div>
                 <div>
-                    Conforme auditoria do formulário de campo, as dosagens registradas concentram-se na faixa de <strong>1,00 a 1,16</strong>. Os valores são apresentados sob a chancela <strong>â€œDosagem registradaâ€</strong> (unidade de medida técnica a validar: L/ha, kg/ha ou vazão específica pela área técnica agronômica). Para assegurar rigor científico e integridade operacional, <strong>não foram inventados limites arbitrários de aprovação/reprovação</strong>. Variações estatísticas são identificadas pelo método do <strong>Intervalo Interquartil (IQR 1,5x)</strong> como <em>â€œValores Atípicos para Investigaçãoâ€</em>, mantendo a rastreabilidade total de cada amostra sem rotulação prematura de erro.
+                    Conforme auditoria do formulário de campo, as dosagens registradas concentram-se na faixa de <strong>1,00 a 1,16</strong>. Os valores são apresentados sob a chancela <strong>“Dosagem registrada”</strong> (unidade de medida técnica a validar: L/ha, kg/ha ou vazão específica pela área técnica agronômica). Para assegurar rigor científico e integridade operacional, <strong>não foram inventados limites arbitrários de aprovação/reprovação</strong>. Variações estatísticas são identificadas pelo método do <strong>Intervalo Interquartil (IQR 1,5x)</strong> como <em>“Valores Atípicos para Investigação”</em>, mantendo a rastreabilidade total de cada amostra sem rotulação prematura de erro.
                 </div>
             </div>
         </div>
@@ -922,14 +933,14 @@
     </footer>
 
     <!-- Scripts de Dados, Motor Analítico e Controlador -->
-    <script src="js/data.js?v=2026.5"></script>
+    <script src="js/data.js?v=2026.1130.8"></script>
     <script src="js/dosagem_cobricao_engine.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
-    <script src="../Maps/pitangueiras_map_core.js?v=2026.11.16"></script>
+    <script src="../Maps/pitangueiras_map_core.js?v=2026.1130.8"></script>
     <script src="js/dashboard.js"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
-    <script src="../common/js/map_shapes_layer.js?v=2026.11.30"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.11.30c"></script>
+    <script src="../common/js/map_shapes_layer.js?v=2026.1130.8"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1130.8"></script>
 </body>
 </html>
 
