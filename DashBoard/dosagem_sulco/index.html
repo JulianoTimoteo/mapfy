@@ -581,10 +581,24 @@
                     <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b"
                          style="border-color: var(--border-color);">
                         <div>
-                            <h2 class="text-sm font-bold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
-                                <span>📈</span>
-                                <span>Evolução Temporal da Dosagem Média</span>
-                            </h2>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-sm font-bold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                                    <span>📈</span>
+                                    <span>Evolução Temporal da Dosagem Média</span>
+                                </h2>
+                                <div class="inline-flex items-center gap-1.5 ml-1" title="Clique para filtrar apenas um produto por vez e sair de Todos">
+                                    <button type="button" id="btnEvoProdAdubo" onclick="setProductFilter('Adubo')" class="relative inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white text-[11px] font-bold transition-all cursor-pointer" title="Filtrar somente Adubo (kg/m)">
+                                        <span class="evo-radar-ping absolute inset-0 rounded-full bg-emerald-400/45 animate-ping pointer-events-none"></span>
+                                        <span class="relative z-10">✨</span>
+                                        <span class="relative z-10 hidden sm:inline">Adubo</span>
+                                    </button>
+                                    <button type="button" id="btnEvoProdTorta" onclick="setProductFilter('Torta')" class="relative inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-amber-500/40 bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white text-[11px] font-bold transition-all cursor-pointer" title="Filtrar somente Torta (t/ha)">
+                                        <span class="evo-radar-ping absolute inset-0 rounded-full bg-amber-400/45 animate-ping pointer-events-none"></span>
+                                        <span class="relative z-10">🗻</span>
+                                        <span class="relative z-10 hidden sm:inline">Torta</span>
+                                    </button>
+                                </div>
+                            </div>
                             <p class="text-[11px] text-[var(--text-secondary)] mt-0.5" id="evolutionSubtitle">
                                 Médias diárias registradas ao longo da safra
                             </p>
@@ -1027,7 +1041,7 @@
     <script src="js/dosagem_engine.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <script src="../Maps/pitangueiras_map_core.js?v=2026.11.16"></script>
-    <script src="js/dashboard.js?v=2026.1130"></script>
+    <script src="js/dashboard.js?v=2026.1130b"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.11.14_v5"></script>
     <script src="../common/js/fullscreen_inspector.js?v=2026.11.30"></script>
