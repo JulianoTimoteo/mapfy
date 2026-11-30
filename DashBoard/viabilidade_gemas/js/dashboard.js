@@ -1368,7 +1368,7 @@ const records = mapRecords;
 
     // 16. Modal de Detalhes
     window.openRecordModal = function (id) {
-        const r = state.allRecords.find(item => item.id === id);
+        const r = state.allRecords.find(item => String(item.id) === String(id));
         if (!r) return;
 
         setElText('modalRecordTitle', `Inspeção #${r.id}`);
