@@ -944,10 +944,16 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
                         </span>
                     </td>
                     <td class="p-3 text-center">
-                        <button class="btn-filter-os px-2.5 py-1 rounded bg-[var(--bg-page)] hover:bg-emerald-500 hover:text-white border text-[10px] font-semibold transition-colors"
-                                data-os="${item.os}">
-                            Filtrar
-                        </button>
+                        <div class="inline-flex items-center justify-center gap-1">
+                            <button class="btn-filter-os px-2.5 py-1 rounded bg-[var(--bg-page)] hover:bg-emerald-500 hover:text-white border text-[10px] font-semibold transition-colors cursor-pointer"
+                                    data-os="${item.os}">
+                                Filtrar
+                            </button>
+                            <button type="button" class="btn-clear-os px-2 py-1 rounded bg-[var(--bg-page)] hover:bg-amber-500 hover:text-white border text-[10px] font-semibold transition-colors cursor-pointer ${state.filters.os === item.os ? 'border-amber-500/60 text-amber-500' : 'opacity-65 hover:opacity-100'}"
+                                    title="Limpar filtro de OS">
+                                ↩️
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `;
@@ -958,6 +964,16 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
                 const osVal = btn.getAttribute('data-os');
                 document.getElementById('filterOS').value = osVal;
                 state.filters.os = osVal;
+                state.pagination.currentPage = 1;
+                applyFiltersAndRender();
+            });
+        });
+
+        tbody.querySelectorAll('.btn-clear-os').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sel = document.getElementById('filterOS');
+                if (sel) sel.value = 'ALL';
+                state.filters.os = 'ALL';
                 state.pagination.currentPage = 1;
                 applyFiltersAndRender();
             });
