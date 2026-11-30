@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - herbicida
- * Total: 35 registros
- * Atualizado em: 30/11/2026 09:49
+ * Total: 36 registros
+ * Atualizado em: 30/11/2026 10:08
  */
 window.HERBICIDA_DATA = [
   {
@@ -921,6 +921,33 @@ window.HERBICIDA_DATA = [
     "Vazão": "200",
     "Observações": "Trator 11125 e 11225  \nNo dia 09/11 foi feito uma verificação no 11125 e constatado que o acelerador de pé não estava  funcionando devido a falta do cabo, operador estava usando somente o acelerador de mão, hoje dia 18/11 em uma nova verificação foi constatado que o problema continua, e somente o acelerador de mão funciona. ",
     "Fazenda.1": "41601"
+  },
+  {
+    "ID": "4081323",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "30/11/2026 09:55",
+    "Latitude": "-20.89115000000000",
+    "Longitude": "-48.44500000000000",
+    "Data início": "30/11/2026 09:51",
+    "Data Fim": "30/11/2026 09:55",
+    "Status": "Open",
+    "Score": "0.00",
+    "Fazenda": "250703",
+    "Ordem de Serviço": "3917",
+    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
+    "Planta ou Soca": "Soca",
+    "O responsável realizou a avaliação de qualidade antes de iniciar a operação?": "OK",
+    "O responsável possui a Ordem de Serviço e o Mapa da Área disponíveis na frente?": "OK",
+    "Vento": "0",
+    "Umidade Relativa": "65",
+    "Temperatura": "30.2",
+    "Espaçamento de Bico": "1.4",
+    "Abertura do leque": "OK",
+    "Limpeza de filtros da bomba do implemento": "OK",
+    "Limpeza de bicos": "OK",
+    "Vazão": "150",
+    "Observações": "Equipamento 70122\n\nNa verificação foi identificado que o registro do filtro esta com defeito e não está fechando totalmente, sendo assim quando é tirado o filtro fica com vazamento de produto. ",
+    "Fazenda.1": "250703"
   },
   {
     "ID": "4067810",
