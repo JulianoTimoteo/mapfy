@@ -1420,9 +1420,6 @@
                                             <span>${frenteVal ? 'Frente: <b>' + frenteVal.split('-')[0].trim() + '</b>' : ''}</span>
                                         </div>
                                         ${dataVal ? `<div style="margin-top: 1px; color: #64748b; font-size: 9.5px;">Última medição: <b>${dataVal}</b></div>` : ''}
-                                        <div style="margin-top: 4px; padding-top: 3px; border-top: 1px solid #e2e8f0; color: #0284c7; font-size: 9px; font-weight: 700; text-align: center;">
-                                            👆 Clique para abrir o Raio-X do Talhão
-                                        </div>
                                     </div>
                                 `;
                             } else {
