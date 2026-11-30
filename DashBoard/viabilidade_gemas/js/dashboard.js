@@ -1049,6 +1049,10 @@
             state.charts.evolution.options.scales.y.max = 100;
         }
 
+        state.charts.evolution.options.layout = { padding: { top: 24, left: 6, right: 6 } };
+        if (state.charts.evolution.options.scales?.y) {
+            state.charts.evolution.options.scales.y.grace = '15%';
+        }
         state.charts.evolution.update();
     }
 
