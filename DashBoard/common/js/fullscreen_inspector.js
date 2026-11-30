@@ -1608,6 +1608,20 @@
             contains: 'Status oficial do aplicativo e auditoria de preenchimento.',
             howToRead: 'Garante que os dados analisados reflitam o campo com fidelidade, sem duplicidades ou dados corrompidos.'
         },
+        'evolucao_viabilidade': {
+            title: 'Evolução Temporal da Viabilidade',
+            whatIs: 'Acompanha dia a dia o volume de gemas avaliadas e a taxa de viabilidade ponderada ao longo da safra.',
+            metric: 'Modo Volume de Gemas: barras empilhadas/agrupadas de gemas Viáveis vs. Inviáveis por dia. Modo Viabilidade Ponderada (%): percentual real de gemas viáveis sobre o total consistente de cada dia.',
+            contains: 'Registros diários agrupados pela data da inspeção, respeitando os filtros ativos (ou os últimos 7D / 15D / Todos).',
+            howToRead: 'Observe se a linha/barra de Viabilidade Ponderada se mantém estável acima da meta (95%). Quedas bruscas em dias específicos indicam lotes ou frentes com maior índice de gemas inviáveis naquele dia.'
+        },
+        'dispersao_gemas': {
+            title: 'Dispersão: Total vs. Viáveis (Diagonal y = x)',
+            whatIs: 'Gráfico de dispersão onde cada ponto representa uma inspeção individual: o eixo horizontal (X) mostra o Total de Gemas e o eixo vertical (Y) mostra as Gemas Viáveis.',
+            metric: 'A linha tracejada diagonal (y = x) representa o cenário perfeito em que 100% das gemas avaliadas são viáveis (Viáveis = Total).',
+            contains: 'Todas as inspeções da base filtrada, coloridas por status: Verde (100% viável), Vermelho (com gemas inviáveis) e Âmbar (inconsistência de contagem).',
+            howToRead: '1) Pontos exatamente SOBRE a linha diagonal = 100% de viabilidade. 2) Pontos ABAIXO da linha = existem gemas inviáveis ou divergência na amostra (quanto mais distante para baixo, menor a viabilidade). 3) Clique em qualquer ponto para abrir os detalhes da inspeção.'
+        },
         'evolucao_temporal': {
             title: 'Evolução Temporal e Linha do Tempo',
             whatIs: 'Acompanha o comportamento diário e a evolução dos índices de qualidade agronômica ao longo dos dias e meses da safra.',
@@ -1887,6 +1901,12 @@
         }
         if (clean.includes('frente') || clean.includes('talh') || clean.includes('fazenda') || clean.includes('responsáv') || clean.includes('operador') || clean.includes('condutor') || clean.includes('gestor')) {
             return INFO_KNOWLEDGE_BASE['frentes_e_locais'];
+        }
+        if (clean.includes('evolu') && clean.includes('viabilidade')) {
+            return INFO_KNOWLEDGE_BASE['evolucao_viabilidade'];
+        }
+        if (clean.includes('dispers')) {
+            return INFO_KNOWLEDGE_BASE['dispersao_gemas'];
         }
         if (clean.includes('evolu') || clean.includes('tempo') || clean.includes('timeline') || clean.includes('diária') || clean.includes('linha do tempo') || clean.includes('acumulada')) {
             return INFO_KNOWLEDGE_BASE['evolucao_temporal'];
