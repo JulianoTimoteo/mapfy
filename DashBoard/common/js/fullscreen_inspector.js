@@ -2515,6 +2515,16 @@
                 }
             });
 
+            // Oculta o card do Mapa no PDF (não há necessidade no relatório impresso)
+            document.querySelectorAll('.leaflet-container, #map, #map-container, #mapa, #mapView').forEach(mapNode => {
+                if (mapNode.closest('header, .header-glass, .site-header, #detailModal, #recordModal, .modal')) return;
+                const mapCard = mapNode.closest('section, .app-card, .rounded-2xl, .map-section') || mapNode.parentElement;
+                if (mapCard && mapCard.style.display !== 'none') {
+                    hiddenEls.push([mapCard, mapCard.style.display]);
+                    mapCard.style.display = 'none';
+                }
+            });
+
             window.scrollTo(0, 0);
             await new Promise(r => setTimeout(r, 150));
 
@@ -2525,6 +2535,16 @@
             const scale = Math.min(3, Math.max(1.5, 14500 / Math.max(1, fullH)));
             const computedBg = window.getComputedStyle(document.body).backgroundColor;
             const bgColor = (computedBg && computedBg !== 'rgba(0, 0, 0, 0)' && computedBg !== 'transparent') ? computedBg : '#ffffff';
+
+            // Coleta limites de gráficos, cards e linhas de tabela para não cortar nenhum no meio da página
+            const breakAvoidBlocks = [];
+            document.querySelectorAll('canvas, table thead tr, table tbody tr, .rounded-2xl, .app-card').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.height < 12 || rect.height > 2000) return;
+                const topPx = Math.floor(rect.top * scale);
+                const bottomPx = Math.ceil(rect.bottom * scale);
+                breakAvoidBlocks.push({ top: topPx, bottom: bottomPx });
+            });
 
             const canvas = await window.html2canvas(targetEl, {
                 scale,
@@ -2560,7 +2580,17 @@
             let offsetY = 0;
             let pageIndex = 0;
             while (offsetY < canvas.height) {
-                const sliceH = Math.min(sliceMaxPxH, canvas.height - offsetY);
+                let targetEnd = Math.min(canvas.height, offsetY + sliceMaxPxH);
+                if (targetEnd < canvas.height) {
+                    let safeEnd = targetEnd;
+                    for (const blk of breakAvoidBlocks) {
+                        if (blk.top < safeEnd && blk.bottom > safeEnd && blk.top > offsetY + Math.floor(sliceMaxPxH * 0.25)) {
+                            safeEnd = Math.min(safeEnd, Math.max(offsetY + 50, blk.top - 4));
+                        }
+                    }
+                    targetEnd = safeEnd;
+                }
+                const sliceH = Math.max(50, targetEnd - offsetY);
                 const pageCanvas = document.createElement('canvas');
                 pageCanvas.width = canvas.width;
                 pageCanvas.height = sliceH;
