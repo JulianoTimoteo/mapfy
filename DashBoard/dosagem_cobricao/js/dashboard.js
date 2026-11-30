@@ -216,6 +216,8 @@
     function setTheme(theme) {
         state.theme = theme;
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.body.classList.toggle('dark-theme', theme === 'dark');
         localStorage.setItem('pitangueiras_theme', theme);
         const toggleBtn = document.getElementById('themeToggleBtn');
         if (toggleBtn) {
