@@ -80,7 +80,7 @@
             is_consistente: isConsistente,
             tem_inviaveis: gInviaveisBruto > 0,
             dentro_meta: dentroMeta,
-            diferenca: Math.abs(gTotalBruto - (gViaveisBruto + gInviaveisBruto)),
+            diferenca: Number((Math.abs(gTotalBruto - (gViaveisBruto + gInviaveisBruto)) / BASE_METROS).toFixed(2)),
             perc_viaveis: percViaveis,
             perc_inviaveis: percInviaveis,
             viabilidade_ind: Number(percViaveis.toFixed(1)),
