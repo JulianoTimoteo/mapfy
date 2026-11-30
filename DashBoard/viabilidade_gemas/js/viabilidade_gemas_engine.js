@@ -58,6 +58,7 @@
             gemas_viaveis: gViaveis,
             gemas_inviaveis: gInviaveis,
             is_consistente: isConsistente,
+            tem_inviaveis: gInviaveis > 0,
             diferenca: Math.abs(gTotal - (gViaveis + gInviaveis)),
             perc_viaveis: percViaveis,
             perc_inviaveis: percInviaveis,
