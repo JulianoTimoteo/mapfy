@@ -1111,7 +1111,7 @@
     function updateScatterChart() {
         if (!state.charts.scatter) return;
 
-        const pts = window.ViabilidadeGemasEngine.calculateScatterData(state.filteredRecords, 400);
+        const pts = window.ViabilidadeGemasEngine.calculateScatterData(state.filteredRecords, 3000);
 
         const datasetNormal = {
             label: 'Consistente',
