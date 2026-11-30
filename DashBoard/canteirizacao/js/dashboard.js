@@ -643,7 +643,25 @@
                             tension: 0.3,
                             borderWidth: 2.5,
                             pointRadius: 4,
-                            pointBackgroundColor: '#10b981'
+                            pointBackgroundColor: (ctx) => {
+                                const v = ctx.parsed?.y;
+                                if (v == null) return '#10b981';
+                                return (v < state.targetConfig.min || v > state.targetConfig.max) ? '#ef4444' : '#10b981';
+                            },
+                            pointBorderColor: (ctx) => {
+                                const v = ctx.parsed?.y;
+                                if (v == null) return '#10b981';
+                                return (v < state.targetConfig.min || v > state.targetConfig.max) ? '#ef4444' : '#10b981';
+                            },
+                            segment: {
+                                borderColor: (ctx) => {
+                                    const y0 = ctx.p0?.parsed?.y;
+                                    const y1 = ctx.p1?.parsed?.y;
+                                    const mn = state.targetConfig.min;
+                                    const mx = state.targetConfig.max;
+                                    return (y0 < mn || y0 > mx || y1 < mn || y1 > mx) ? '#ef4444' : '#10b981';
+                                }
+                            }
                         },
                         {
                             label: `Meta Mínima (${state.targetConfig.min} cm)`,
