@@ -424,6 +424,34 @@
         // Grupo Pill de Período [ Todos | 30D | 15D | 7D ] no cabeçalho do mapa normal
         const filterGroup = createMapPeriodFilterGroup(currentMapPeriodRange);
 
+        // Botão universal de Limpar Filtro do Mapa (↩️)
+        const clearMapBtn = document.createElement('button');
+        clearMapBtn.type = 'button';
+        clearMapBtn.className = 'btn-map-clear-filter px-2 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-500 border-amber-500/35';
+        clearMapBtn.title = 'Limpar todos os filtros ativos do mapa e relatório';
+        clearMapBtn.innerHTML = '<span>↩️</span><span class="hidden sm:inline">Limpar</span>';
+        clearMapBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (currentMapPeriodRange !== 'ALL') {
+                applyMapPeriodFilter('ALL');
+            }
+            const resetBtn = document.getElementById('btnResetFilters') || document.getElementById('btnClearFilters');
+            if (resetBtn) {
+                resetBtn.click();
+            } else {
+                document.querySelectorAll('select[id^="filter"], select[id^="select"]').forEach(sel => {
+                    if (sel.querySelector('option[value="ALL"]')) sel.value = 'ALL';
+                    else if (sel.querySelector('option[value="TODOS"]')) sel.value = 'TODOS';
+                    else if (sel.options.length > 0) sel.selectedIndex = 0;
+                    sel.dispatchEvent(new Event('change', { bubbles: true }));
+                });
+                if (typeof window.applyFilters === 'function') window.applyFilters();
+                else if (typeof window.filtrar === 'function') window.filtrar();
+                else if (typeof window.updateAllViews === 'function') window.updateAllViews();
+            }
+        });
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn-toggle-fullscreen btn-map-fullscreen btn-square-fullscreen';
@@ -438,13 +466,16 @@
         });
 
         if (toolsContainer) {
+            toolsContainer.appendChild(clearMapBtn);
             toolsContainer.appendChild(btn);
         } else if (headerEl) {
+            headerEl.appendChild(clearMapBtn);
             headerEl.appendChild(btn);
         } else {
             const wrapper = document.createElement('div');
             wrapper.className = 'flex items-center justify-end gap-2 mb-2';
             wrapper.appendChild(filterGroup);
+            wrapper.appendChild(clearMapBtn);
             wrapper.appendChild(btn);
             mapEl.parentElement.insertBefore(wrapper, mapEl);
         }
