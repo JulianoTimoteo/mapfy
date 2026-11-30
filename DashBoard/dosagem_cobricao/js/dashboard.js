@@ -1050,13 +1050,19 @@ updateMap(mapRecords); })();
                 },
                 scales: {
                     x: {
+                        min: 0,
+                        grace: '5%',
                         title: { display: true, text: 'Sequência Cronológica das Amostras', color: colors.textSecondary },
-                        ticks: { color: colors.textSecondary },
+                        ticks: { color: colors.textSecondary, precision: 0 },
                         grid: { color: colors.gridColor }
                     },
                     y: {
+                        grace: '12%',
                         title: { display: true, text: 'Dosagem Registrada', color: colors.textSecondary },
-                        ticks: { color: colors.textSecondary },
+                        ticks: {
+                            color: colors.textSecondary,
+                            callback: v => Number(v).toFixed(2)
+                        },
                         grid: { color: colors.gridColor }
                     }
                 }
