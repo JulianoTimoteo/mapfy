@@ -890,12 +890,49 @@
             });
         }
 
-        // E. Dispersão (Scatter Plot): Total de Gemas vs Viáveis (Seção 9.F)
+        // E. Dispersão (Scatter Plot): Total de Gemas/m vs Viáveis/m (Seção 9.F)
         const ctxScatter = document.getElementById('chartScatter');
         if (ctxScatter) {
+            const metaBandPlugin = {
+                id: 'metaBandScatter',
+                beforeDatasetsDraw(chart) {
+                    const { ctx, chartArea, scales } = chart;
+                    if (!chartArea || !scales || !scales.y) return;
+                    const y16 = scales.y.getPixelForValue(16);
+                    const y20 = scales.y.getPixelForValue(20);
+                    ctx.save();
+                    const topY = Math.max(chartArea.top, y20);
+                    const botY = Math.min(chartArea.bottom, y16);
+                    if (botY > topY) {
+                        ctx.fillStyle = 'rgba(16, 185, 129, 0.10)';
+                        ctx.fillRect(chartArea.left, topY, chartArea.right - chartArea.left, botY - topY);
+                    }
+                    ctx.strokeStyle = 'rgba(16, 185, 129, 0.65)';
+                    ctx.lineWidth = 1.2;
+                    ctx.setLineDash([5, 4]);
+                    [y16, y20].forEach(yPos => {
+                        if (yPos >= chartArea.top && yPos <= chartArea.bottom) {
+                            ctx.beginPath();
+                            ctx.moveTo(chartArea.left, yPos);
+                            ctx.lineTo(chartArea.right, yPos);
+                            ctx.stroke();
+                        }
+                    });
+                    if (y20 >= chartArea.top && y20 <= chartArea.bottom) {
+                        ctx.setLineDash([]);
+                        ctx.fillStyle = '#10b981';
+                        ctx.font = 'bold 10px Inter, sans-serif';
+                        ctx.textAlign = 'right';
+                        ctx.fillText('Meta: 16–20 viáveis/m', chartArea.right - 6, Math.max(chartArea.top + 12, y20 - 4));
+                    }
+                    ctx.restore();
+                }
+            };
+
             state.charts.scatter = new Chart(ctxScatter, {
                 type: 'scatter',
                 data: { datasets: [] },
+                plugins: [metaBandPlugin],
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
@@ -908,6 +945,37 @@
                                 openRecordModal(raw.id);
                             }
                         }
+                    },
+                    scales: {
+                        x: {
+                            min: 0,
+                            suggestedMax: 30,
+                            title: { display: true, text: 'Total de Gemas / m (base 3m)', color: textColor, font: { size: 10 } },
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, font: { size: 9, family: 'JetBrains Mono' } }
+                        },
+                        y: {
+                            min: 0,
+                            suggestedMax: 30,
+                            title: { display: true, text: 'Gemas Viáveis / m (Meta: 16–20)', color: textColor, font: { size: 10 } },
+                            grid: { color: gridColor },
+                            ticks: { color: textColor, font: { size: 9, family: 'JetBrains Mono' } }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => {
+                                    const p = ctx.raw;
+                                    return  # | Total:  g/m, Viáveis:  g/m (%) | Dif: ;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
                     },
                     scales: {
                         x: {
