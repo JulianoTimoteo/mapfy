@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - canteirizacao
  * Total: 455 registros
- * Atualizado em: 30/11/2026 16:37
+ * Atualizado em: 30/11/2026 18:30
  */
 window.CANTEIRIZACAO_RAW_DATA = [
   {
