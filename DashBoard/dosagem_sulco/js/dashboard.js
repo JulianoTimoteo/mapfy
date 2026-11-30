@@ -1106,6 +1106,24 @@ const validCoords = mapRecords.filter(r => r.hasValidCoords);
                 ? `px-4 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${activeCls}`
                 : 'px-4 py-1.5 rounded-lg transition-all text-[var(--text-secondary)] hover:text-emerald-500 flex items-center gap-1.5 cursor-pointer';
         });
+
+        // Sincroniza botões de exceção (✨ Adubo / 🗻 Torta) no cabeçalho da Evolução Temporal e pulso de radar
+        const evoBtns = [
+            { id: 'btnEvoProdAdubo', key: 'adubo', activeCls: 'bg-emerald-600 text-white border-emerald-500 shadow-sm', idleCls: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/40 hover:bg-emerald-500 hover:text-white' },
+            { id: 'btnEvoProdTorta', key: 'torta', activeCls: 'bg-amber-600 text-white border-amber-500 shadow-sm', idleCls: 'bg-amber-500/10 text-amber-500 border-amber-500/40 hover:bg-amber-500 hover:text-white' },
+        ];
+        const curProd = state.filters.produto.toLowerCase();
+        evoBtns.forEach(({ id, key, activeCls, idleCls }) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const isActive = curProd === key;
+            el.className = `relative inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-bold transition-all cursor-pointer ${isActive ? activeCls : idleCls}`;
+            const ping = el.querySelector('.evo-radar-ping');
+            if (ping) {
+                // Pulsa em ambos quando em ALL, ou no botão alternativo para indicar troca rápida
+                ping.style.display = isActive ? 'none' : '';
+            }
+        });
         state.pagination.currentPage = 1;
         state.osPagination.currentPage = 1;
         applyFiltersAndRender();
