@@ -223,6 +223,8 @@
         }
     
         #recordModal.hidden { display: none !important; }
+    
+        #recordDetailModal.hidden { display: none !important; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
@@ -991,7 +993,7 @@
     </footer>
 
     <!-- MODAL DE DETALHAMENTO COMPLETO DA INSPEÇÃO (22 CAMPOS) -->
-    <div id="recordDetailModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="recordDetailModal" style="display: none;" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
         <div class="app-card w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl animate-in fade-in zoom-in-95 duration-150 border border-[var(--border-color)] overflow-hidden">
             <!-- Topo Modal -->
             <div class="p-5 border-b border-[var(--border-color)] flex items-center justify-between bg-[var(--kpi-bg)]">
