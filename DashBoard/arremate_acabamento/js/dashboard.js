@@ -1251,7 +1251,7 @@ updateMap(mapRecords); })();
      * Modal de Detalhes
      */
     window.viewDetails = function (id) {
-        const item = state.rawData.find(r => r.id === id);
+        const item = state.rawData.find(r => String(r.id) === String(id));
         if (!item) return;
 
         setText('modalTitle', `Avaliação #${item.id} • Arremate e Acabamento`);
