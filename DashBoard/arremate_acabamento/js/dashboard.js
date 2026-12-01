@@ -1536,4 +1536,20 @@ updateMap(mapRecords); })();
         });
     }
 
+
+    // Garante que a tecla ESC saia do modo tela cheia do mapa/cards
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            const fsEl = document.querySelector('.fullscreen-active, .is-fullscreen, [data-fullscreen="true"]');
+            if (fsEl) {
+                const closeBtn = fsEl.querySelector('.btn-fullscreen-close, .fullscreen-close, [title*="Fechar"], [title*="Sair"]');
+                if (closeBtn) closeBtn.click();
+                else fsEl.classList.remove('fullscreen-active', 'is-fullscreen');
+            }
+        }
+    });
+
 })();
