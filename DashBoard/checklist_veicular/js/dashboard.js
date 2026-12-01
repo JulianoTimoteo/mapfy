@@ -57,7 +57,7 @@
             });
 
             // Totalizador no Centro de Gráficos Doughnut
-            if (chartType === 'doughnut') {
+            if (false && chartType === 'doughnut') {
                 const pluginsList = chart.config?.plugins || [];
                 const hasCustomCenter = pluginsList.some(p => p && (p.id === 'centerText' || p.id === 'donutCenterText' || (typeof p.id === 'string' && p.id.toLowerCase().includes('center'))));
                 if (hasCustomCenter || chart.options?.plugins?.centerTotal === false || chart.options?.centerTotal === false) return;
