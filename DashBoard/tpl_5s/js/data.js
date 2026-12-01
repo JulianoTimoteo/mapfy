@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - tpl_5s
- * Total: 93 registros
- * Atualizado em: 01/12/2026 14:53
+ * Total: 94 registros
+ * Atualizado em: 01/12/2026 15:29
  */
 window.TPL_5S_DATA = [
   {
@@ -2369,6 +2369,32 @@ window.TPL_5S_DATA = [
     "Fazenda.1": "53501",
     "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
     "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
+  },
+  {
+    "ID": "4083870",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "01/12/2026 14:54",
+    "Latitude": "-21.07949000000000",
+    "Longitude": "-48.30998000000000",
+    "Data início": "01/12/2026 14:49",
+    "Data Fim": "01/12/2026 14:54",
+    "Status": "Open",
+    "Score": "0.00",
+    "Setor": "VINHAÇA",
+    "Fazenda": "51701",
+    "Frente": "57-FRENTE VINHAÇA",
+    "Responsável Vistoria": "REGINALDO DA SILVA GOMES ",
+    "Operação": "1036-APLICAÇÃO DE VINHAÇA VIA CANAL",
+    "01-Área de vivência está em boas condições de organização e limpeza?": "OK",
+    "03 - Não há itens faltando, quebrados ou com sinais de mal uso?": null,
+    "04 - A sinalização está adequada e o acesso ao local é seguro?": "OK",
+    "05 - Boas condições de organização, limpeza e conservação dos equipamentos?": null,
+    "06 - Os colaboradores estão utilizando os EPIs adequados?": "OK",
+    "07 - Extintor está válido e carregado?": "OK",
+    "Observação": "Frente motobomba 91 e 435 ",
+    "Fazenda.1": "51701",
+    "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
+    "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "NOK"
   },
   {
     "ID": "4081897",
