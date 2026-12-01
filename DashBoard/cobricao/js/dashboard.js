@@ -1621,4 +1621,34 @@ updateMap(mapRecords); })();
         }
     });
 
+
+    // Configuração de Meta Mínima e Máxima (localStorage)
+    try {
+        const savedTargets = JSON.parse(localStorage.getItem('pitangueiras_cobricao_targets') || '{}');
+        if (typeof savedTargets.min === 'number') state.targetMin = savedTargets.min;
+        if (typeof savedTargets.max === 'number') state.targetMax = savedTargets.max;
+    } catch (e) {}
+
+    window.openCobricaoTargetModal = function () {
+        const m = document.getElementById('cobricaoTargetModal');
+        const inMin = document.getElementById('cobricaoTargetMin');
+        const inMax = document.getElementById('cobricaoTargetMax');
+        if (inMin) inMin.value = (typeof state.targetMin === 'number') ? state.targetMin : 6;
+        if (inMax) inMax.value = (typeof state.targetMax === 'number') ? state.targetMax : 10;
+        if (m) m.style.display = 'flex';
+    };
+
+    window.saveCobricaoTargetModal = function () {
+        const minV = parseFloat(document.getElementById('cobricaoTargetMin')?.value || '6');
+        const maxV = parseFloat(document.getElementById('cobricaoTargetMax')?.value || '10');
+        if (!isNaN(minV)) state.targetMin = minV;
+        if (!isNaN(maxV)) state.targetMax = maxV;
+        try {
+            localStorage.setItem('pitangueiras_cobricao_targets', JSON.stringify({ min: state.targetMin, max: state.targetMax }));
+        } catch (e) {}
+        const m = document.getElementById('cobricaoTargetModal');
+        if (m) m.style.display = 'none';
+        if (typeof renderTimelineChart === 'function') renderTimelineChart();
+    };
+
 })();
