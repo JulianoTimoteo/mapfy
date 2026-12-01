@@ -44,9 +44,9 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css">
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
-    <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.11.16">
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.11.14_v5">
-    <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.13_v7">
+    <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.1201.3">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1201.3">
+    <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.1201.3">
     <!-- PWA e Metatags Mobile Executivas -->
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#047857">
@@ -223,6 +223,8 @@
                 z-index: 35 !important;
             }
         }
+    
+        @media (min-width: 1024px) { section:has(#filterCollapsibleBody), section:has(.fa-filter) { position: sticky !important; top: 64px !important; z-index: 35 !important; } }
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
@@ -746,7 +748,7 @@
                             <i class="fa-solid fa-shield-check text-blue-500 mr-1"></i> Auditoria de Conformidade Climática
                         </h4>
                         <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Trilha A Ã— Trilha B</span>
+                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Trilha A × Trilha B</span>
                             <button type="button" class="btn-toggle-fullscreen btn-chart-fullscreen" title="Visualizar Gráfico em Tela Cheia" onclick="window.toggleCardFullscreen(this)">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                             </button>
@@ -1354,7 +1356,7 @@
                                 <i class="fa-solid fa-calendar-check text-emerald-500 mr-1.5"></i><span id="modalDataRealizacao">--/--/---- --:--</span>
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="modalSubtitle">Auditoria comparativa: Trilha A (Apontamento MapFy) Ã— Trilha B (Reanálise Open-Meteo ERA5)</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="modalSubtitle">Auditoria comparativa: Trilha A (Apontamento MapFy) × Trilha B (Reanálise Open-Meteo ERA5)</p>
                     </div>
                 </div>
                 <button id="modalCloseBtn" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
@@ -1385,16 +1387,16 @@
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    <script src="js/data.js?v=2026.5"></script>
+    <script src="js/data.js?v=2026.1201.3"></script>
     <script src="js/herbicida_engine.js"></script>
     <script src="js/weather_cache_data.js"></script>
     <script src="js/weather_service.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
-    <script src="../Maps/pitangueiras_map_core.js?v=2026.11.16"></script>
+    <script src="../Maps/pitangueiras_map_core.js?v=2026.1201.3"></script>
     <script src="js/dashboard.js"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
-    <script src="../common/js/map_shapes_layer.js?v=2026.11.30"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.11.30c"></script>
+    <script src="../common/js/map_shapes_layer.js?v=2026.1201.3"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1201.3"></script>
 </body>
 </html>
 
