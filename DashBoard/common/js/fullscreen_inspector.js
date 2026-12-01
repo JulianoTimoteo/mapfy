@@ -2773,8 +2773,7 @@
         });
 
         const btnGroup = Array.from(filterContainer.querySelectorAll('button')).find(b => /Limpar|Histórico/i.test(b.textContent))?.parentElement;
-        const hasExportInGroup = btnGroup && /Excel|CSV|PDF/i.test(btnGroup.textContent);
-        if (btnGroup && !hasExportInGroup) {
+        if (btnGroup) {
             btnGroup.appendChild(btnPin);
         } else {
             btnPin.style.position = 'absolute';
