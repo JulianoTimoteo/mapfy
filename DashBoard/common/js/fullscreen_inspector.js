@@ -2716,7 +2716,7 @@
         btnPin.type = 'button';
         btnPin.id = 'btnPinFilterBar';
         btnPin.title = 'Travar / Destravar filtros no topo ao rolar';
-        btnPin.style.cssText = 'position:absolute;top:10px;right:12px;z-index:50;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid rgba(148,163,184,0.4);transition:all .15s;';
+        btnPin.style.cssText = 'padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(148,163,184,0.4);transition:all .15s;display:inline-flex;align-items:center;gap:4px;';
 
         let isPinned = localStorage.getItem('mapfy_filter_pinned') === 'true';
         const spacer = document.createElement('div');
@@ -2736,7 +2736,7 @@
                 filterContainer.style.maxHeight = 'calc(100vh - 76px)';
                 filterContainer.style.overflowY = 'auto';
                 filterContainer.style.boxShadow = '0 10px 25px rgba(0,0,0,0.22)';
-                btnPin.textContent = '📌 Travado';
+                btnPin.textContent = '📌';
                 btnPin.style.background = '#059669';
                 btnPin.style.color = '#ffffff';
             } else {
@@ -2749,7 +2749,7 @@
                 filterContainer.style.maxHeight = '';
                 filterContainer.style.overflowY = '';
                 filterContainer.style.boxShadow = '';
-                btnPin.textContent = '📌 Travar';
+                btnPin.textContent = '📌';
                 btnPin.style.background = 'rgba(148,163,184,0.18)';
                 btnPin.style.color = 'inherit';
             }
@@ -2770,7 +2770,16 @@
             }
         });
 
-        filterContainer.appendChild(btnPin);
+        const btnGroup = Array.from(filterContainer.querySelectorAll('button')).find(b => /Limpar|Histórico|Excel|CSV/i.test(b.textContent))?.parentElement;
+        if (btnGroup) {
+            btnGroup.appendChild(btnPin);
+        } else {
+            btnPin.style.position = 'absolute';
+            btnPin.style.top = '10px';
+            btnPin.style.right = '12px';
+            btnPin.style.zIndex = '50';
+            filterContainer.appendChild(btnPin);
+        }
         applyPinState();
     }
 
