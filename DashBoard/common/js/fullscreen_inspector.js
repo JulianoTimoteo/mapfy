@@ -2701,7 +2701,7 @@
             ? (filterBody.closest('section, .app-card, .rounded-2xl, .rounded-xl') || filterBody.parentElement)
             : Array.from(document.querySelectorAll('section, div')).find(el => {
                 const h = el.querySelector('h2, h3, h4');
-                return h && /Filtros Dinâmicos|Filtros Operacionais/i.test(h.textContent) && el.querySelector('select, input');
+                return h && /Filtros Dinâmicos|Filtros Operacionais|Filtros Globais/i.test(h.textContent) && el.querySelector('select, input');
             });
 
         if (!filterContainer || filterContainer.dataset.pinFilterInit === '1') return;
