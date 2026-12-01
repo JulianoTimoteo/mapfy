@@ -2729,7 +2729,9 @@
                 spacer.style.height = filterContainer.offsetHeight + 'px';
                 spacer.style.display = 'block';
                 filterContainer.style.position = 'fixed';
-                filterContainer.style.top = '64px';
+                const hdr = document.querySelector('header, .header-glass');
+                const hdrBottom = hdr ? Math.ceil(hdr.getBoundingClientRect().bottom) : 64;
+                filterContainer.style.top = (hdrBottom + 4) + 'px';
                 filterContainer.style.left = rect.left + 'px';
                 filterContainer.style.width = rect.width + 'px';
                 filterContainer.style.zIndex = '45';
