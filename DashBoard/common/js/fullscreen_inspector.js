@@ -2772,16 +2772,13 @@
             }
         });
 
-        const btnGroup = Array.from(filterContainer.querySelectorAll('button')).find(b => /Limpar|Histórico/i.test(b.textContent))?.parentElement;
-        if (btnGroup) {
-            btnGroup.appendChild(btnPin);
-        } else {
-            btnPin.style.position = 'absolute';
-            btnPin.style.top = '10px';
-            btnPin.style.right = '12px';
-            btnPin.style.zIndex = '50';
-            filterContainer.appendChild(btnPin);
-        }
+        btnPin.style.position = 'absolute';
+        btnPin.style.top = '10px';
+        btnPin.style.right = '12px';
+        btnPin.style.zIndex = '50';
+        const headerRow = filterContainer.firstElementChild;
+        if (headerRow) headerRow.style.paddingRight = '44px';
+        filterContainer.appendChild(btnPin);
         applyPinState();
     }
 
