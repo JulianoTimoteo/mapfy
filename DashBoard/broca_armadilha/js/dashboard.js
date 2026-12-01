@@ -1064,7 +1064,9 @@ if (!state.map || !state.markersLayer) return;
                 ? `<span class="badge badge-emerald">Instalação</span>`
                 : `<span class="badge badge-blue">Recolhimento</span>`;
 
-            let gravidadeBadge = `<span class="badge" style="background-color: ${r.cor_marcador}20; color: ${r.cor_marcador};">${r.faixa_captura}</span>`;
+            const faixaTxt = r.faixa_captura || (r.machos > 25 ? "Crítico (>25)" : (r.machos > 10 ? "Alerta (11-25)" : (r.machos > 0 ? "Baixo (1-10)" : "Zerado (0)")));
+            const corFaixa = r.cor_marcador || (r.machos > 25 ? "#e11d48" : (r.machos > 10 ? "#d97706" : (r.machos > 0 ? "#059669" : "#64748b")));
+            let gravidadeBadge = `<span class="badge px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background-color: ${corFaixa}20; color: ${corFaixa};">${faixaTxt}</span>`;
 
             return `
                 <tr class="cursor-pointer" onclick="window.abrirModalInspecao('${r.id}')">
@@ -1077,7 +1079,6 @@ if (!state.map || !state.markersLayer) return;
                     <td class="font-bold text-center text-sm ${r.machos > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400'}">${r.machos}</td>
                     <td>${gravidadeBadge}</td>
                     <td class="max-w-[150px] truncate" title="${r.responsavel_display}">${r.responsavel_nome}</td>
-                    <td><span class="badge badge-slate">${r.status}</span></td>
                     <td>
                         <button class="px-2 py-1 rounded bg-slate-100 dark:bg-slate-700 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-slate-700 dark:text-slate-200 transition">
                             <i class="fa-solid fa-eye"></i>
