@@ -375,7 +375,7 @@
             });
 
             const diffText = r.diff_mediana !== null
-                ? (r.diff_mediana >= 0 ? `+${r.diff_mediana}` : `${r.diff_mediana}`)
+                ? (r.diff_mediana >= 0 ? `+${(r.diff_mediana !== undefined ? r.diff_mediana : Number((r.profundidade || 0) - 8).toFixed(1))}` : `${(r.diff_mediana !== undefined ? r.diff_mediana : Number((r.profundidade || 0) - 8).toFixed(1))}`)
                 : '-';
 
             const popupContent = `
@@ -1303,7 +1303,7 @@ updateMap(mapRecords); })();
      * Modal de Detalhes
      */
     window.viewDetails = function (id) {
-        const item = state.rawData.find(r => r.id === id);
+        const item = state.rawData.find(r => String(r.id) === String(id));
         if (!item) return;
 
         setText('modalTitle', `Medição #${item.id} • Profundidade de Cobrição`);
@@ -1604,5 +1604,21 @@ updateMap(mapRecords); })();
             });
         });
     }
+
+
+    // Garante que a tecla ESC saia do modo tela cheia do mapa/cards
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+            const fsEl = document.querySelector('.fullscreen-active, .is-fullscreen, [data-fullscreen="true"]');
+            if (fsEl) {
+                const closeBtn = fsEl.querySelector('.btn-fullscreen-close, .fullscreen-close, [title*="Fechar"], [title*="Sair"]');
+                if (closeBtn) closeBtn.click();
+                else fsEl.classList.remove('fullscreen-active', 'is-fullscreen');
+            }
+        }
+    });
 
 })();
