@@ -326,7 +326,7 @@ if (!state.map || !state.markersLayer) return;
                     ctx.save();
                     ctx.font = 'bold 11px Inter, sans-serif';
 
-                    if (chartType === 'pie' || chartType === 'doughnut') {
+                    if (false && (chartType === 'pie' || chartType === 'doughnut')) {
                         const angleSpan = element.endAngle - element.startAngle;
                         if (angleSpan >= 0.18) {
                             const pos = element.tooltipPosition ? element.tooltipPosition() : null;
