@@ -785,20 +785,49 @@ updateMap(mapRecords); })();
 
         if (state.charts.timeline) state.charts.timeline.destroy();
 
+        const isVolume = state.timeMetricMode === 'volume';
+        const metaMin = (typeof state.targetMin === 'number' && !isNaN(state.targetMin)) ? state.targetMin : 6;
+        const metaMax = (typeof state.targetMax === 'number' && !isNaN(state.targetMax)) ? state.targetMax : 10;
+
+        const datasets = [{
+            label: datasetLabel,
+            data: datasetData,
+            borderColor: lineColor,
+            backgroundColor: isVolume ? lineColor : 'transparent',
+            borderWidth: 2,
+            pointRadius: timeline.length > 30 ? 2 : 4,
+            pointHoverRadius: 6,
+            pointBackgroundColor: isVolume ? lineColor : datasetData.map(v => (v < metaMin || v > metaMax) ? '#ef4444' : lineColor),
+            pointBorderColor: isVolume ? lineColor : datasetData.map(v => (v < metaMin || v > metaMax) ? '#ef4444' : lineColor),
+            tension: 0.2
+        }];
+
+        if (!isVolume && timeline.length > 0) {
+            datasets.push({
+                label: `Meta Mínima (${metaMin})`,
+                data: timeline.map(() => metaMin),
+                borderColor: '#f59e0b',
+                borderWidth: 1.5,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                fill: false
+            });
+            datasets.push({
+                label: `Meta Máxima (${metaMax})`,
+                data: timeline.map(() => metaMax),
+                borderColor: '#10b981',
+                borderWidth: 1.5,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                fill: false
+            });
+        }
+
         state.charts.timeline = new Chart(ctx, {
-            type: state.timeMetricMode === 'volume' ? 'bar' : 'line',
+            type: isVolume ? 'bar' : 'line',
             data: {
                 labels: timeline.map(t => t.label),
-                datasets: [{
-                    label: datasetLabel,
-                    data: datasetData,
-                    borderColor: lineColor,
-                    backgroundColor: state.timeMetricMode === 'volume' ? lineColor : 'transparent',
-                    borderWidth: 2,
-                    pointRadius: timeline.length > 30 ? 2 : 4,
-                    pointHoverRadius: 6,
-                    tension: 0.2
-                }]
+                datasets
             },
             options: {
                 responsive: true,
