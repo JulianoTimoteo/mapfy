@@ -229,6 +229,14 @@
             color: #f8fafc !important;
         }
 
+    
+        @media (min-width: 1024px) {
+            section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+                position: sticky !important;
+                top: 64px !important;
+                z-index: 35 !important;
+            }
+        }
     </style>
 </head>
 <body>
