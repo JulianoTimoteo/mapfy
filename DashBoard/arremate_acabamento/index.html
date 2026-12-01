@@ -226,7 +226,9 @@
         .table-responsive, .overflow-x-auto { overflow-x: visible !important; max-height: none !important; }
     
         @media (min-width: 1024px) {
-            section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            
+        html, body, main { overflow-x: clip !important; }
+        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
                 position: sticky !important;
                 top: 64px !important;
                 z-index: 35 !important;
