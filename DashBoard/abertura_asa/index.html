@@ -195,7 +195,15 @@
     from { opacity: 0; transform: translateY(-8px); }
     to { opacity: 1; transform: translateY(0); }
 }
-</style>
+
+        @media (min-width: 1024px) {
+            section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+                position: sticky !important;
+                top: 64px !important;
+                z-index: 35 !important;
+            }
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
 
