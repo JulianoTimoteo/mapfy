@@ -2770,8 +2770,9 @@
             }
         });
 
-        const btnGroup = Array.from(filterContainer.querySelectorAll('button')).find(b => /Limpar|Histórico|Excel|CSV/i.test(b.textContent))?.parentElement;
-        if (btnGroup) {
+        const btnGroup = Array.from(filterContainer.querySelectorAll('button')).find(b => /Limpar|Histórico/i.test(b.textContent))?.parentElement;
+        const hasExportInGroup = btnGroup && /Excel|CSV|PDF/i.test(btnGroup.textContent);
+        if (btnGroup && !hasExportInGroup) {
             btnGroup.appendChild(btnPin);
         } else {
             btnPin.style.position = 'absolute';
