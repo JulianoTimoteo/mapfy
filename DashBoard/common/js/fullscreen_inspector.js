@@ -2691,4 +2691,93 @@
         }
     }
 
+
+    // =========================================================================
+    // BOTÃO 📌 TRAVAR / DESTRAVAR FILTROS NO TOPO (UNIVERSAL - TODOS OS RELATÓRIOS)
+    // =========================================================================
+    function setupPinFilterBar() {
+        const filterBody = document.getElementById('filterCollapsibleBody');
+        const filterContainer = filterBody
+            ? (filterBody.closest('section, .app-card, .rounded-2xl, .rounded-xl') || filterBody.parentElement)
+            : Array.from(document.querySelectorAll('section, div')).find(el => {
+                const h = el.querySelector('h2, h3, h4');
+                return h && /Filtros Dinâmicos|Filtros Operacionais/i.test(h.textContent) && el.querySelector('select, input');
+            });
+
+        if (!filterContainer || filterContainer.dataset.pinFilterInit === '1') return;
+        filterContainer.dataset.pinFilterInit = '1';
+
+        // Garante posicionamento relativo para o botão no canto direito
+        if (getComputedStyle(filterContainer).position === 'static') {
+            filterContainer.style.position = 'relative';
+        }
+
+        const btnPin = document.createElement('button');
+        btnPin.type = 'button';
+        btnPin.id = 'btnPinFilterBar';
+        btnPin.title = 'Travar / Destravar filtros no topo ao rolar';
+        btnPin.style.cssText = 'position:absolute;top:10px;right:12px;z-index:50;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid rgba(148,163,184,0.4);transition:all .15s;';
+
+        let isPinned = localStorage.getItem('mapfy_filter_pinned') === 'true';
+        const spacer = document.createElement('div');
+        spacer.style.display = 'none';
+        filterContainer.parentNode.insertBefore(spacer, filterContainer.nextSibling);
+
+        function applyPinState() {
+            if (isPinned) {
+                const rect = filterContainer.getBoundingClientRect();
+                spacer.style.height = filterContainer.offsetHeight + 'px';
+                spacer.style.display = 'block';
+                filterContainer.style.position = 'fixed';
+                filterContainer.style.top = '64px';
+                filterContainer.style.left = rect.left + 'px';
+                filterContainer.style.width = rect.width + 'px';
+                filterContainer.style.zIndex = '45';
+                filterContainer.style.maxHeight = 'calc(100vh - 76px)';
+                filterContainer.style.overflowY = 'auto';
+                filterContainer.style.boxShadow = '0 10px 25px rgba(0,0,0,0.22)';
+                btnPin.textContent = '📌 Travado';
+                btnPin.style.background = '#059669';
+                btnPin.style.color = '#ffffff';
+            } else {
+                spacer.style.display = 'none';
+                filterContainer.style.position = 'relative';
+                filterContainer.style.top = '';
+                filterContainer.style.left = '';
+                filterContainer.style.width = '';
+                filterContainer.style.zIndex = '';
+                filterContainer.style.maxHeight = '';
+                filterContainer.style.overflowY = '';
+                filterContainer.style.boxShadow = '';
+                btnPin.textContent = '📌 Travar';
+                btnPin.style.background = 'rgba(148,163,184,0.18)';
+                btnPin.style.color = 'inherit';
+            }
+        }
+
+        btnPin.addEventListener('click', () => {
+            isPinned = !isPinned;
+            localStorage.setItem('mapfy_filter_pinned', String(isPinned));
+            applyPinState();
+        });
+
+        window.addEventListener('resize', () => {
+            if (isPinned) {
+                isPinned = false;
+                applyPinState();
+                isPinned = true;
+                applyPinState();
+            }
+        });
+
+        filterContainer.appendChild(btnPin);
+        applyPinState();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(setupPinFilterBar, 300));
+    } else {
+        setTimeout(setupPinFilterBar, 300);
+    }
+
 })();
