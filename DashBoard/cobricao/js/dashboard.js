@@ -219,6 +219,8 @@
     function setTheme(theme) {
         state.theme = theme;
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.body.classList.toggle('dark-theme', theme === 'dark');
         localStorage.setItem('pitangueiras_theme', theme);
         const toggleBtn = document.getElementById('themeToggleBtn');
         if (toggleBtn) {
@@ -1048,11 +1050,13 @@ updateMap(mapRecords); })();
         const ctx = document.getElementById('chartScatter');
         if (!ctx) return;
 
-        const scatterData = CobricaoEngine.calculateScatterData(state.filteredData);
+        const scatterAll = CobricaoEngine.calculateScatterData(state.filteredData);
         const colors = getThemeColors();
 
-        const typicalPoints = scatterData.filter(d => !d.is_outlier);
-        const outlierPoints = scatterData.filter(d => d.is_outlier);
+        const outlierPoints = scatterAll.filter(d => d.is_outlier);
+        const typicalAll = scatterAll.filter(d => !d.is_outlier);
+        // Limita a 300 pontos típicos mais recentes para evitar poluição visual com 2.020+ amostras
+        const typicalPoints = typicalAll.length > 300 ? typicalAll.slice(-300) : typicalAll;
 
         if (state.charts.scatter) state.charts.scatter.destroy();
 
