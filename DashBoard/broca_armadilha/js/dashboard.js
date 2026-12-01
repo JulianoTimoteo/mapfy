@@ -923,14 +923,20 @@ if (!state.map || !state.markersLayer) return;
         const tbody = document.getElementById('rankingTalhoesBody');
         if (!tbody) return;
 
-        tbody.innerHTML = talhoes.slice(0, 10).map(t => `
+        tbody.innerHTML = talhoes.slice(0, 10).map(t => {
+            const mediaVal = t.mediaRecolh !== undefined
+                ? t.mediaRecolh
+                : (t.media !== undefined ? Number(t.media).toFixed(1) : (t.recolhimentos > 0 ? (t.totalMachos / t.recolhimentos).toFixed(1) : '--'));
+            const nivel = t.nivelRisco || (t.totalMachos > 25 ? 'Crítico' : (t.totalMachos > 10 ? 'Alerta' : (t.totalMachos > 0 ? 'Moderado' : 'Zerado')));
+            const bClass = t.badgeClass || (t.totalMachos > 25 ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400' : (t.totalMachos > 10 ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'));
+            return `
             <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                 <td class="py-2 font-semibold text-slate-800 dark:text-slate-200">${t.local}</td>
                 <td class="py-2 text-center font-bold text-rose-600 dark:text-rose-400">${t.totalMachos}</td>
-                <td class="py-2 text-center text-slate-600 dark:text-slate-400">${t.mediaRecolh}</td>
-                <td class="py-2 text-right"><span class="badge ${t.badgeClass} text-[10px]">${t.nivelRisco}</span></td>
-            </tr>
-        `).join('');
+                <td class="py-2 text-center text-slate-600 dark:text-slate-400">${mediaVal}</td>
+                <td class="py-2 text-right"><span class="badge ${bClass} px-2 py-0.5 rounded-full text-[10px] font-bold">${nivel}</span></td>
+            </tr>`;
+        }).join('');
     }
 
     function renderResponsibleCards(responsaveis) {
