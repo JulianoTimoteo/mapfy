@@ -2718,7 +2718,7 @@
         btnPin.title = 'Travar / Destravar filtros no topo ao rolar';
         btnPin.style.cssText = 'padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid rgba(148,163,184,0.4);transition:all .15s;display:inline-flex;align-items:center;gap:4px;';
 
-        let isPinned = localStorage.getItem('mapfy_filter_pinned') === 'true';
+        let isPinned = false;
         const spacer = document.createElement('div');
         spacer.style.display = 'none';
         filterContainer.parentNode.insertBefore(spacer, filterContainer.nextSibling);
