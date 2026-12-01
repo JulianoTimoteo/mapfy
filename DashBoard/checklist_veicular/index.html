@@ -212,18 +212,6 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-        @media (min-width: 1024px) {
-            
-        html, body, main { overflow-x: clip !important; }
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
-                position: sticky !important;
-                top: 64px !important;
-                z-index: 35 !important;
-            }
-        }
-    
-        #recordModal.hidden { display: none !important; }
-    
         #recordDetailModal.hidden { display: none !important; }
     </style>
 </head>
@@ -232,7 +220,82 @@
     <!-- HEADER SUPERIOR EXECUTIVO (COM RETORNO ESTRITO AO MANDALA HUB) -->
         <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO MANDALA HUB) -->
     <header class="header-glass sticky top-0 z-40 px-3 sm:px-4 md:px-6 lg:px-8 py-3.5 shadow-sm">
-        
+        <div class="w-full max-w-[1920px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto justify-between md:justify-start">
+                <!-- Widget 24/7 Circular no Cantinho Esquerdo (Ciclo de 1h) -->
+                <div id="badgeStatus247" class="badge-247-container" title="Sincronismo Contínuo 24/7 • Próxima atualização ao fechar o ciclo de 1h">
+                    <div class="badge-247-ring-wrap">
+                        <svg class="badge-247-svg" width="22" height="22" viewBox="0 0 36 36">
+                            <path class="badge-247-bg"
+                                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="badge247ProgressRing" class="badge-247-progress"
+                                  stroke-dasharray="0, 100"
+                                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span id="badge247Dot" class="badge-247-dot"></span>
+                    </div>
+                    <span class="badge-247-label">24/7</span>
+                </div>
+
+                <!-- Retorno Exclusivo ao Mandala Hub Central -->
+                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à Mandala Hub Principal">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Mandala Hub</span>
+                </a>
+
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full md:w-auto mt-1 md:mt-0">
+                    <img src="assets/logo_pitangueiras.png" alt="Usina Pitangueiras 51 Anos" class="header-logo h-10 w-auto object-contain">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Frotas & Logística • Manutenção Automotiva</span>
+                        </div>
+                        <h1 class="text-sm sm:text-base md:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words leading-snug">
+                            Central de Inteligência — Check-List Veicular
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                <span class="badge badge-emerald text-xs">
+                    <i class="fa-solid fa-truck-pickup mr-1"></i> Safra 2026
+                </span>
+                <span class="badge badge-slate text-xs" id="kpiHeaderBadge">
+                    <i class="fa-solid fa-database mr-1"></i> 1.238 Registros de Frota
+                </span>
+
+                <!-- Alternador de Tema Claro / Escuro -->
+                <button id="themeToggleBtn" type="button" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition" title="Alternar Tema Claro / Escuro">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICAÇÃO E CONTEXTO OPERACIONAL -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-4">
+        <div class="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <i class="fa-solid fa-truck-pickup text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-[var(--text-primary)]">Central de Inteligência Operacional de Frota</h2>
+                    <p class="text-xs text-[var(--text-secondary)] mt-0.5">
+                        Painel gerencial consolidando <strong id="contextTotalInspecoes">1.238 inspeções veiculares</strong>, <strong id="contextTotalVeiculos">84 veículos</strong>, <strong id="contextTotalCondutores">271 condutores</strong> e <strong id="contextTotalGestores">24 gestores</strong>. Rastreabilidade integrada de criticidade oficial, avarias por componente, videotelemetria e ordens de serviço.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end md:self-auto shrink-0 text-xs font-mono text-[var(--text-secondary)]">
+                <span class="px-3 py-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)]">
+                    Pátio Operacional • Pitangueiras
+                </span>
+            </div>
+        </div>
+    </div>
 
     <!-- PAINEL DE FILTROS GLOBAIS REATIVOS -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 mt-4">
