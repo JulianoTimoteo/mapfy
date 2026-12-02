@@ -33,7 +33,7 @@
     
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1201.1">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
     <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.1201.1">
     <!-- FontAwesome 6.4.0 Oficial -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -200,8 +200,6 @@
         overflow: visible !important;
         visibility: visible !important;
         pointer-events: auto !important;
-        margin: inherit !important;
-        padding: inherit !important;
     }
     #btnToggleFilterMobile,
     .btn-toggle-filters-mobile,
@@ -222,24 +220,28 @@
         .leaflet-container img, .leaflet-tile { max-width: none !important; max-height: none !important; }
     
         #mapContainer { min-height: 480px !important; height: 480px !important; width: 100% !important; }
-    
-        @media (min-width: 1024px) {
-            
+
+        /* Hierarquia unica e fluxo natural (sem deslocamento top:64px ou sobreposicao) */
         html, body, main { overflow-x: clip !important; }
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
-                position: static;
-                top: 64px !important;
-                z-index: 35 !important;
-            }
-        }
-    
-        /* Correcao cirurgica de fluxo vertical e altura dos filtros */
-        #filterCollapsibleBody, #filterCollapsibleBody.is-expanded,
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+        header, header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        main { margin-top: 0 !important; padding-top: 8px !important; }
+        #filterSection, section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            position: relative;
+            z-index: 10;
             height: auto !important;
             max-height: none !important;
-            overflow: visible !important;
+            margin-top: 0 !important;
             margin-bottom: 12px !important;
+            overflow: visible !important;
+        }
+        @media (min-width: 1025px) {
+            #filterCollapsibleBody, #filterCollapsibleBody.is-expanded, .filter-collapsible-body {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
         }
     </style>
 </head>
@@ -979,7 +981,7 @@
     <script src="js/dashboard.js?v=2026.1201.2"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.1201.1"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.1201.1"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
 
     <div id="cobricaoTargetModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:16px;">
         <div style="background:var(--bg-card,#fff);color:var(--text-primary,#0f172a);border:1px solid var(--border-color,#cbd5e1);border-radius:16px;padding:24px;max-width:380px;width:100%;">
