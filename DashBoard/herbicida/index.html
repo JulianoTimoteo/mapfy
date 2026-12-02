@@ -731,8 +731,8 @@
             </div>
 
             <!-- GRÁFICOS METEOROLÓGICOS E AUDITORIA CLIMÁTICA -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
-                <!-- Gráfico A: Gráfico Técnico Agronômico de Zonas de Delta T (Campo vs Modelo ERA5) -->
+            <div class="mt-5">
+                <!-- Gráfico A: Gráfico Técnico Agronômico de Zonas de Delta T (Campo vs Modelo ERA5) - Largura Total -->
                 <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
@@ -787,64 +787,68 @@
                         <p class="text-[11px] opacity-80 mt-1">Os registros filtrados não possuem Temperatura (°C) e Umidade Relativa (%) para plotar as curvas científicas de Delta T.</p>
                     </div>
 
-                    <div id="confrontoChartContainer" class="h-72 flex-1 min-h-0 chart-container-inner">
-                        <canvas id="chartAuditComparison"></canvas>
-                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1 min-h-0 items-stretch">
+                        <div id="confrontoChartContainer" class="lg:col-span-8 h-80 lg:h-auto min-h-[20rem] chart-container-inner">
+                            <canvas id="chartAuditComparison"></canvas>
+                        </div>
 
-                    <!-- Tabela de Referência: Delta T para Pulverização Agrícola -->
-                    <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">
-                        <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1 flex items-center justify-between">
-                            <span><i class="fa-solid fa-table-list text-emerald-500 mr-1"></i> Tabela de Delta T para Pulverização Agrícola</span>
-                            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Referência Agronômica</span>
+                        <!-- Tabela de Referência: Delta T para Pulverização Agrícola -->
+                        <div class="lg:col-span-4 flex flex-col justify-center lg:pl-3 lg:border-l border-slate-200 dark:border-slate-700">
+                            <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1.5 flex items-center justify-between">
+                                <span><i class="fa-solid fa-table-list text-emerald-500 mr-1"></i> Tabela de Delta T para Pulverização Agrícola</span>
+                            </div>
+                            <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+                                <table class="w-full text-[11px] text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-blue-600 text-white">
+                                            <th class="px-2.5 py-1.5 font-bold">Delta T (°C)</th>
+                                            <th class="px-2.5 py-1.5 font-bold">Condição</th>
+                                            <th class="px-2.5 py-1.5 font-bold">Recomendação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700 font-medium">
+                                        <tr class="bg-emerald-200/70 dark:bg-emerald-900/40 text-slate-900 dark:text-emerald-100">
+                                            <td class="px-2.5 py-1 font-bold">0–2</td>
+                                            <td class="px-2.5 py-1">Excelente</td>
+                                            <td class="px-2.5 py-1">Pulverização ideal.</td>
+                                        </tr>
+                                        <tr class="bg-emerald-100/80 dark:bg-emerald-900/25 text-slate-900 dark:text-emerald-100">
+                                            <td class="px-2.5 py-1 font-bold">2–4</td>
+                                            <td class="px-2.5 py-1">Muito boa</td>
+                                            <td class="px-2.5 py-1">Condições favoráveis.</td>
+                                        </tr>
+                                        <tr class="bg-lime-50 dark:bg-lime-900/20 text-slate-900 dark:text-lime-100">
+                                            <td class="px-2.5 py-1 font-bold">4–6</td>
+                                            <td class="px-2.5 py-1">Boa</td>
+                                            <td class="px-2.5 py-1">Aplicação possível.</td>
+                                        </tr>
+                                        <tr class="bg-yellow-200/80 dark:bg-yellow-900/35 text-slate-900 dark:text-yellow-100">
+                                            <td class="px-2.5 py-1 font-bold">6–8</td>
+                                            <td class="px-2.5 py-1">Atenção</td>
+                                            <td class="px-2.5 py-1">Usar gotas médias a grossas.</td>
+                                        </tr>
+                                        <tr class="bg-amber-300/80 dark:bg-amber-900/45 text-slate-900 dark:text-amber-100">
+                                            <td class="px-2.5 py-1 font-bold">8–10</td>
+                                            <td class="px-2.5 py-1">Crítica</td>
+                                            <td class="px-2.5 py-1">Aplicar somente se necessário.</td>
+                                        </tr>
+                                        <tr class="bg-rose-200/80 dark:bg-rose-900/40 text-slate-900 dark:text-rose-100">
+                                            <td class="px-2.5 py-1 font-bold">&gt;10</td>
+                                            <td class="px-2.5 py-1">Inadequada</td>
+                                            <td class="px-2.5 py-1">Não aplicar.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-[10px] text-slate-600 dark:text-slate-300 mt-1.5 font-medium">
+                                Faixa ideal: Delta T 2–8 °C; Umidade &gt;55%; Temperatura &lt;30 °C; Vento 3–10 km/h.
+                            </p>
                         </div>
-                        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
-                            <table class="w-full text-[10px] text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-blue-600 text-white">
-                                        <th class="px-2 py-1 font-bold">Delta T (°C)</th>
-                                        <th class="px-2 py-1 font-bold">Condição</th>
-                                        <th class="px-2 py-1 font-bold">Recomendação</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-200 dark:divide-slate-700 font-medium">
-                                    <tr class="bg-emerald-200/70 dark:bg-emerald-900/40 text-slate-900 dark:text-emerald-100">
-                                        <td class="px-2 py-0.5 font-bold">0–2</td>
-                                        <td class="px-2 py-0.5">Excelente</td>
-                                        <td class="px-2 py-0.5">Pulverização ideal.</td>
-                                    </tr>
-                                    <tr class="bg-emerald-100/80 dark:bg-emerald-900/25 text-slate-900 dark:text-emerald-100">
-                                        <td class="px-2 py-0.5 font-bold">2–4</td>
-                                        <td class="px-2 py-0.5">Muito boa</td>
-                                        <td class="px-2 py-0.5">Condições favoráveis.</td>
-                                    </tr>
-                                    <tr class="bg-lime-50 dark:bg-lime-900/20 text-slate-900 dark:text-lime-100">
-                                        <td class="px-2 py-0.5 font-bold">4–6</td>
-                                        <td class="px-2 py-0.5">Boa</td>
-                                        <td class="px-2 py-0.5">Aplicação possível.</td>
-                                    </tr>
-                                    <tr class="bg-yellow-200/80 dark:bg-yellow-900/35 text-slate-900 dark:text-yellow-100">
-                                        <td class="px-2 py-0.5 font-bold">6–8</td>
-                                        <td class="px-2 py-0.5">Atenção</td>
-                                        <td class="px-2 py-0.5">Usar gotas médias a grossas.</td>
-                                    </tr>
-                                    <tr class="bg-amber-300/80 dark:bg-amber-900/45 text-slate-900 dark:text-amber-100">
-                                        <td class="px-2 py-0.5 font-bold">8–10</td>
-                                        <td class="px-2 py-0.5">Crítica</td>
-                                        <td class="px-2 py-0.5">Aplicar somente se necessário.</td>
-                                    </tr>
-                                    <tr class="bg-rose-200/80 dark:bg-rose-900/40 text-slate-900 dark:text-rose-100">
-                                        <td class="px-2 py-0.5 font-bold">&gt;10</td>
-                                        <td class="px-2 py-0.5">Inadequada</td>
-                                        <td class="px-2 py-0.5">Não aplicar.</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="text-[10px] text-slate-600 dark:text-slate-300 mt-1 font-medium">
-                            Faixa ideal: Delta T 2–8 °C; Umidade &gt;55%; Temperatura &lt;30 °C; Vento 3–10 km/h.
-                        </p>
                     </div>
                 </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
 
                 <!-- Gráfico B: Distribuição da Auditoria Climática (Donut) -->
                 <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
