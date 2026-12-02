@@ -487,7 +487,138 @@
         <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-10 xl:grid-cols-10 gap-2 sm:gap-2.5">
             
             <!-- Card 1: Total de Medições -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Total de registros de medição de profundidade considerados nos filtros.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">Medições</span>
+                <div class="text-2xl font-extrabold font-mono text-[var(--text-primary)] my-1" id="cardTotalMedicoes">0</div>
+                <span class="text-[9px] text-[var(--text-muted)] font-mono">Registros distintos</span>
+            </div>
+
+            <!-- Card 2: Profundidade Média -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Média aritmética das profundidades medidas válidas.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-500">Média</span>
+                <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="cardProfMedia">0,0 cm</div>
+                <span class="text-[9px] text-emerald-500/80 font-mono">Aritmética</span>
+            </div>
+
+            <!-- Card 3: Profundidade Mediana -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Mediana das medições válidas (valor central que reduz a influência de extremos).">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-teal-500">Mediana</span>
+                <div class="text-2xl font-extrabold font-mono text-teal-500 my-1" id="cardProfMediana">0,0 cm</div>
+                <span class="text-[9px] text-teal-500/80 font-mono">Valor central (50%)</span>
+            </div>
+
+            <!-- Card 4: Profundidade Mínima -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Menor valor de profundidade registrado.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-amber-500">Mínimo</span>
+                <div class="text-2xl font-extrabold font-mono text-amber-500 my-1" id="cardProfMin">0,0 cm</div>
+                <span class="text-[9px] text-amber-500/80 font-mono">Menor medição</span>
+            </div>
+
+            <!-- Card 5: Profundidade Máxima -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Maior valor de profundidade registrado.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-purple-500">Máximo</span>
+                <div class="text-2xl font-extrabold font-mono text-purple-500 my-1" id="cardProfMax">0,0 cm</div>
+                <span class="text-[9px] text-purple-500/80 font-mono">Maior medição</span>
+            </div>
+
+            <!-- Card 6: Variabilidade (Desvio-Padrão) -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Desvio-padrão amostral das medições (mede a dispersão dos valores ao redor da média).">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-sky-500">Desvio-Padrão</span>
+                <div class="text-2xl font-extrabold font-mono text-sky-500 my-1" id="cardProfStdDev">±0,00</div>
+                <span class="text-[9px] text-sky-500/80 font-mono">Dispersão amostral</span>
+            </div>
+
+            <!-- Card 7: OS Avaliadas -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Quantidade de Ordens de Serviço distintas presentes nos registros filtrados.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-indigo-500">OS Ativas</span>
+                <div class="text-2xl font-extrabold font-mono text-indigo-500 my-1" id="cardTotalOS">0</div>
+                <span class="text-[9px] text-indigo-500/80 font-mono">Frentes de serviço</span>
+            </div>
+
+            <!-- Card 8: Talhões / Locais Avaliados -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Quantidade de localidades ou talhões distintos identificados com segurança.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-cyan-500">Talhões</span>
+                <div class="text-2xl font-extrabold font-mono text-cyan-500 my-1" id="cardTotalLocais">0</div>
+                <span class="text-[9px] text-cyan-500/80 font-mono">Áreas mapeadas</span>
+            </div>
+
+            <!-- Card 9: Dentro da Faixa Técnica -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Percentual e quantidade de medições situadas dentro dos limites de meta técnica configurados.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-500">Na Meta</span>
+                <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="cardDentroFaixa">0%</div>
+                <span class="text-[9px] text-emerald-500/80 font-mono" id="cardDentroFaixaSub">0 medições</span>
+            </div>
+
+            <!-- Card 10: Auditoria de Dados / Pendências -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Registros com campos ausentes, coordenadas inválidas ou duração atípica.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-amber-500">Auditoria</span>
+                <div class="text-2xl font-extrabold font-mono text-amber-500 my-1" id="cardPendencias">0</div>
+                <span class="text-[9px] text-amber-500/80 font-mono">Pendências de dados</span>
+            </div>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- 4. AUDITORIA METODOLÓGICA E METAS TÉCNICAS (SEÇÃO 9)     -->
+        <!-- ======================================================== -->
+        <section class="p-4 rounded-2xl border bg-emerald-500/10 border-emerald-500/30 flex items-start justify-between gap-4 text-xs text-emerald-600 dark:text-emerald-400">
+            <div class="flex items-start gap-3">
+                <span class="text-xl">🎯</span>
+                <div>
+                    <strong class="font-bold">Diretriz Técnica Agronômica • Operação de Subsolagem:</strong>
+                    <p class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">
+                        Os dados registram medições numéricas de profundidade de escarificação. 
+                        A faixa técnica de conformidade está definida em 
+                        <strong class="text-emerald-500 font-mono" id="bannerTargetRange">45 cm a 55 cm</strong>.
+                        Medições abaixo de 45 cm são classificadas como descompactação insuficiente, e medições acima de 55 cm como consumo energético excedente.
+                    </p>
+                </div>
+            </div>
+            <button id="btnOpenTargetModal" class="px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold whitespace-nowrap text-xs hover:bg-emerald-500 hover:text-white transition-all shadow-sm">
+                ⚙️ Ajustar Faixa Técnica
+            </button>
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- 5. GRÁFICOS: DISTRIBUIÇÃO E SÉRIE TEMPORAL COM METAS     -->
+        <!-- ======================================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
+            <!-- Gráfico de Linha: Evolução Temporal com as 2 Linhas de Meta (Min e Max) -->
+            <div class="lg:col-span-2 p-5 rounded-2xl border shadow-sm transition-colors flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 id="chartEvolutionCard">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b"
+                         style="border-color: var(--border-color);">
+                        <div>
+                            <h2 class="text-sm font-bold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                                <span>📈</span>
+                                <span>Evolução Temporal da Profundidade Média</span>
+                            </h2>
+                            <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                                Médias diárias registradas com as linhas de referência de Meta Mínima e Meta Máxima
+                            </p>
+                        </div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <!-- Botão de Sincronização com Filtro Global do Topo -->
                             <button id="btnSyncGlobalFilter" type="button"
@@ -1084,9 +1215,6 @@
                 <button id="btnSaveTarget" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition-all">
                     Salvar Metas
                 </button>
-            </div>
-            <div class="mt-3 p-3 rounded-xl border text-[11px] leading-relaxed" style="background: var(--bg-kpi); border-color: var(--border-color); color: var(--text-secondary);">
-                <span class="font-bold text-emerald-600 dark:text-emerald-400">🎯 Diretriz Técnica:</span> Operação de Subsolagem: Os dados registram medições numéricas de profundidade de escarificação. A faixa técnica de conformidade está definida em 45 cm a 55 cm . Medições abaixo de 45 cm são classificadas como descompactação insuficiente, e medições acima de 55 cm como consumo energético excedente.
             </div>
         </div>
     </div>
