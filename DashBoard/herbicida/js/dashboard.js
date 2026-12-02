@@ -1829,7 +1829,14 @@ if (!state.map || !state.markersLayer) return;
         if (canvas && typeof Chart !== 'undefined' && typeof Chart.getChart === 'function') {
             const chart = Chart.getChart(canvas);
             if (chart) {
-                setTimeout(() => chart.resize(), 60);
+                if (!isFs) {
+                    canvas.style.width = '';
+                    canvas.style.height = '';
+                }
+                setTimeout(() => {
+                    chart.resize();
+                    chart.update('none');
+                }, 120);
             }
         }
     };
