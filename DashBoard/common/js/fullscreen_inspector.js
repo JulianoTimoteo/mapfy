@@ -1661,6 +1661,13 @@
             contains: 'Conjunto de tratores, implementos e operadores sob a mesma gestão de campo.',
             howToRead: 'Permite identificar frentes modelo para replicação de boas práticas e frentes que necessitam de apoio técnico preventivo.'
         },
+        'confronto_era5': {
+            title: 'Confronto ΔT: Campo vs Modelo ERA5 (Tolerância ±2,0°C)',
+            whatIs: 'Auditoria cruzada das condições climáticas (Delta T) no momento da aplicação de herbicida, comparando duas fontes independentes: Campo (Trilha A — Apontamento MapFy) e Modelo ERA5 (Trilha B — Reanálise Open-Meteo ERA5 para a mesma coordenada GPS, data e hora).',
+            metric: 'Diferença em °C entre o ΔT medido em campo e o ΔT estimado pelo satélite/modelo ERA5, com tolerância de ±2,0°C.',
+            contains: 'Comparativo direto dos valores de ΔT (Trilha A vs Trilha B) e classificação de compatibilidade climática por inspeção.',
+            interpret: 'Dentro de ±2,0°C (Compatível): o apontamento de campo bate com o clima real do modelo. Acima de ±2,0°C (Divergência Moderada/Elevada): indica possível erro de leitura do termo-higrômetro, apontamento fora do horário real ou atraso de sincronização. Janela ideal de pulverização: ΔT entre 2°C e 8°C.'
+        },
         'geolocalizacao': {
             title: 'Geolocalização das Medições no Mapa',
             whatIs: 'Apresentação espacial georreferenciada de todos os pontos de inspeção plotados sobre a cartografia agrícola dos talhões.',
