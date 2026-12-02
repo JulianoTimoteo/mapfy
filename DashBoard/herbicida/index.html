@@ -787,7 +787,7 @@
                         <p class="text-[11px] opacity-80 mt-1">Os registros filtrados não possuem Temperatura (°C) e Umidade Relativa (%) para plotar as curvas científicas de Delta T.</p>
                     </div>
 
-                    <div id="confrontoChartContainer" class="h-72 flex-1 min-h-0 chart-container-inner">
+                    <div id="confrontoChartContainer" class="h-56 chart-container-inner">
                         <canvas id="chartAuditComparison"></canvas>
                     </div>
 
@@ -1498,7 +1498,8 @@
     <script src="js/weather_service.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <script src="../Maps/pitangueiras_map_core.js?v=2026.1201.3"></script>
-    <script src="js/dashboard.js?v=20261202_dtzones6"></script>
+    <style>.chart-fullscreen-active #confrontoChartContainer{flex:1 1 0%;height:auto!important;min-height:0;}</style>
+<script src="js/dashboard.js?v=20261202_dtzones7"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.1201.3"></script>
     <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
