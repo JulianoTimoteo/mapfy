@@ -1888,7 +1888,7 @@
         document.getElementById('popoverWhatIs').textContent = info.whatIs;
         document.getElementById('popoverMetric').textContent = info.metric;
         document.getElementById('popoverContains').textContent = info.contains;
-        document.getElementById('popoverHowToRead').textContent = info.howToRead;
+        document.getElementById('popoverHowToRead').textContent = info.howToRead || info.interpret || '';
 
         overlay.classList.add('active');
     }
