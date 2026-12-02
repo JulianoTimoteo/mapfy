@@ -1817,6 +1817,7 @@ if (!state.map || !state.markersLayer) return;
         const canvas = card.querySelector ? card.querySelector('canvas') : null;
         const isFs = card.classList.toggle('chart-fullscreen-active');
         card.style.overflow = isFs ? 'hidden' : '';
+        if (document.documentElement) document.documentElement.style.overflow = isFs ? 'hidden' : '';
         if (document.body) document.body.style.overflow = isFs ? 'hidden' : '';
         const btn = card.querySelector ? card.querySelector('.btn-chart-fullscreen') : null;
         if (btn) {
