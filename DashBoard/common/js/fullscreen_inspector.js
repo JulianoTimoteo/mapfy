@@ -1557,186 +1557,186 @@
     // =========================================================================
     const INFO_KNOWLEDGE_BASE = {
         'conformidade': {
-            title: 'Taxa de Conformidade Agronômica',
-            whatIs: 'Indica a porcentagem de medições ou inspeções realizadas no campo que atenderam rigorosamente às metas técnicas e faixas agronômicas estabelecidas para a safra.',
-            metric: 'Cálculo percentual: (Medições Conformes / Total de Medições Válidas) × 100. Faixa ótima: superior a 90%.',
-            contains: 'Amostragens colhidas por georreferenciamento móvel nos talhões em atividade, auditadas contra a meta oficial da Usina Pitangueiras.',
-            howToRead: 'Percentuais em verde (≥90%) indicam excelente padrão operacional. Em amarelo (75%-89%) sinalizam alerta preventivo. Em vermelho (<75%) exigem intervenção imediata na regulagem do maquinário.'
+            title: 'Conformidade / Dentro do Padrão',
+            whatIs: 'Mostra quantas avaliações estão dentro da faixa esperada pela Usina.',
+            metric: 'Porcentagem (%) de acertos sobre o total de medições.',
+            contains: 'Quantidade e percentual de apontamentos aprovados.',
+            interpret: 'Quanto maior a porcentagem, melhor o trabalho no campo. Abaixo da meta indica necessidade de ajuste na operação.'
         },
         'nao_conformidade': {
-            title: 'Índice de Desvios e Não-Conformidade',
-            whatIs: 'Quantifica as medições que se situaram fora dos limites de tolerância técnica (abaixo ou acima da meta recomendada).',
-            metric: 'Percentual e contagem absoluta de amostras reprovadas na auditoria técnica.',
-            contains: 'Pontos com desvios dimensionais, falhas de regulagem ou anomalias operacionais registradas no campo.',
-            howToRead: 'Identifica a intensidade e a severidade dos desvios para direcionar treinamentos de operadores e ajustes de máquinas.'
+            title: 'Fora do Padrão / Não Conformidades',
+            whatIs: 'Mostra os apontamentos que ficaram abaixo ou acima do padrão combinado.',
+            metric: 'Quantidade e porcentagem (%) de registros fora da meta.',
+            contains: 'Total de ocorrências que precisam de atenção ou correção.',
+            interpret: 'Quanto mais próximo de 0%, melhor. Se esse número subir, vale verificar qual frente ou OS está gerando o desvio.'
         },
         'media': {
-            title: 'Média Operacional das Medições',
-            whatIs: 'Representa a tendência central e o valor médio ponderado de todas as medições físicas realizadas no talhão ou operação analisada.',
-            metric: 'Soma de todas as grandezas medidas (cm, kg/ha, metros, unidades) dividida pelo número total de amostras colhidas.',
-            contains: 'Todos os pontos georreferenciados válidos da safra ou do período filtrado.',
-            howToRead: 'Compare a média com a linha de meta técnica. Valores próximos à linha central confirmam precisão da frente de trabalho.'
+            title: 'Média Geral',
+            whatIs: 'É o valor médio de todas as medições filtradas.',
+            metric: 'Soma de todos os valores dividida pela quantidade de medições.',
+            contains: 'O resultado médio da operação no período selecionado.',
+            interpret: 'Compare esse número com a meta da operação para saber se, no geral, o trabalho está dentro do esperado.'
         },
         'mediana': {
-            title: 'Mediana Estatística dos Dados',
-            whatIs: 'Valor que divide exatamente ao meio o conjunto de medições ordenadas, mostrando a realidade central do canavial sem a distorção de anomalias pontuais.',
-            metric: 'Ponto percentil 50 (P50) da série histórica.',
-            contains: 'Distribuição ordenada de todas as amostragens do indicador.',
-            howToRead: 'Quando a mediana é muito próxima da média, a operação possui alta uniformidade e estabilidade agronômica.'
+            title: 'Mediana (Valor Central)',
+            whatIs: 'É o valor do meio quando colocamos todas as medições em ordem, da menor para a maior.',
+            metric: 'Metade das medições ficou abaixo desse valor e metade ficou acima.',
+            contains: 'O valor típico da operação, sem sofrer influência de números muito altos ou muito baixos.',
+            interpret: 'Se a mediana estiver dentro da meta, significa que a maior parte do trabalho está correta.'
         },
         'desvio': {
-            title: 'Desvio Padrão e Variabilidade',
-            whatIs: 'Mede o grau de dispersão e oscilação das medições ao longo dos talhões e das passadas do maquinário.',
-            metric: 'Raiz quadrada da variância amostral em relação à média ou Coeficiente de Variação (CV%).',
-            contains: 'Variação individual de cada amostragem no solo ou canavial.',
-            howToRead: 'Quanto menor o desvio padrão, mais homogênea e padronizada foi a execução da atividade agrícola.'
+            title: 'Variação / Desvio Padrão',
+            whatIs: 'Mostra o quanto as medições estão variando entre si.',
+            metric: 'Diferença média em relação ao valor central.',
+            contains: 'Medida de regularidade da operação.',
+            interpret: 'Número baixo significa trabalho uniforme e bem regulado. Número alto indica muita oscilação entre um ponto e outro.'
         },
         'minimo_maximo': {
-            title: 'Valores Mínimos e Máximos',
-            whatIs: 'Identifica os limites extremos absolutos (menor e maior valor) registrados pelos técnicos e sensores durante a safra.',
-            metric: 'Menor valor amostrado [Mín] e maior valor amostrado [Máx] da série.',
-            contains: 'Pontos limites encontrados em campo.',
-            howToRead: 'Permite identificar picos de desregulagem, áreas de cabeceira de carreador ou interferências topográficas atípicas.'
+            title: 'Menor e Maior Valor (Mínimo / Máximo)',
+            whatIs: 'Mostra os dois extremos encontrados: a menor e a maior medição.',
+            metric: 'Menor valor registrado e maior valor registrado.',
+            contains: 'Os limites reais do que foi medido no campo.',
+            interpret: 'Ajuda a identificar casos isolados muito fora do padrão para conferir se foi erro de digitação ou problema na máquina.'
         },
         'medicoes': {
-            title: 'Total de Medições e Amostragens',
-            whatIs: 'Volume consolidado de inspeções e pontos físicos amostrados pela equipe técnica de qualidade.',
-            metric: 'Contagem simples de lançamentos válidos e certificados na base MapFy.',
-            contains: 'Cada ponto inspecionado com data, hora, fazenda, talhão, frente e operador responsável.',
-            howToRead: 'Garante a representatividade estatística. Amostragens robustas conferem total segurança à tomada de decisão.'
+            title: 'Total de Medições / Registros',
+            whatIs: 'Quantidade total de apontamentos feitos no aplicativo MapFy para os filtros atuais.',
+            metric: 'Contagem simples de registros.',
+            contains: 'Volume total de amostras avaliadas.',
+            interpret: 'Mostra o tamanho da amostra. Quanto mais medições, mais confiável é a visão do resultado.'
         },
         'frentes_e_locais': {
-            title: 'Rastreabilidade de Frentes, Talhões e Responsáveis',
-            whatIs: 'Estrutura de agrupamento operacional que vincula cada trabalho à respectiva frente, talhão e colaborador encarregado.',
-            metric: 'Contagem distinta de frentes ativas, talhões monitorados e operadores identificados.',
-            contains: 'Cadastro operacional da Usina Pitangueiras.',
-            howToRead: 'Permite localizar exatamente onde e com quem ocorreram as melhores práticas ou os desvios de processo.'
+            title: 'Frentes, Ordens de Serviço e Talhões',
+            whatIs: 'Quantidade de frentes de trabalho, OSs e talhões diferentes que tiveram avaliação.',
+            metric: 'Contagem de frentes, OSs e locais distintos.',
+            contains: 'Abrangência da fiscalização no campo.',
+            interpret: 'Mostra se o acompanhamento está cobrindo todas as frentes e áreas em operação.'
         },
         'status_auditoria': {
-            title: 'Status e Auditoria de Registros',
-            whatIs: 'Informa a situação do sincronismo dos dados móveis, apontamentos em aberto e integridade dos registros da base MapFy.',
-            metric: 'Indicadores de sincronização e validação de consistência dos dados.',
-            contains: 'Status oficial do aplicativo e auditoria de preenchimento.',
-            howToRead: 'Garante que os dados analisados reflitam o campo com fidelidade, sem duplicidades ou dados corrompidos.'
+            title: 'Auditoria e Qualidade dos Dados',
+            whatIs: 'Verifica se os dados vieram completos, sem erros de preenchimento ou números repetidos.',
+            metric: 'Contagem de registros completos e eventuais falhas.',
+            contains: 'Resumo de integridade da base (GPS, datas, campos obrigatórios).',
+            interpret: 'Ajuda a garantir que os números do relatório são confiáveis.'
         },
         'evolucao_viabilidade': {
-            title: 'Evolução Temporal da Viabilidade',
-            whatIs: 'Acompanha dia a dia o volume de gemas avaliadas e a taxa de viabilidade ponderada ao longo da safra.',
-            metric: 'Modo Volume de Gemas: barras empilhadas/agrupadas de gemas Viáveis vs. Inviáveis por dia. Modo Viabilidade Ponderada (%): percentual real de gemas viáveis sobre o total consistente de cada dia.',
-            contains: 'Registros diários agrupados pela data da inspeção, respeitando os filtros ativos (ou os últimos 7D / 15D / Todos).',
-            howToRead: 'Observe se a linha/barra de Viabilidade Ponderada se mantém estável acima da meta (95%). Quedas bruscas em dias específicos indicam lotes ou frentes com maior índice de gemas inviáveis naquele dia.'
+            title: 'Evolução Diária da Viabilidade',
+            whatIs: 'Mostra dia a dia quantas gemas foram avaliadas e qual foi a porcentagem de gemas boas (viáveis).',
+            metric: 'Barras: quantidade de gemas por dia. Linha: % de gemas viáveis.',
+            contains: 'Histórico diário para acompanhar se a qualidade está melhorando ou caindo.',
+            interpret: 'Barras verdes altas com linha próxima de 100% indicam muda saudável e bem plantada.'
         },
         'dispersao_gemas': {
-            title: 'Dispersão: Total vs. Viáveis (Diagonal y = x)',
-            whatIs: 'Gráfico de dispersão onde cada ponto representa uma inspeção individual: o eixo horizontal (X) mostra o Total de Gemas e o eixo vertical (Y) mostra as Gemas Viáveis.',
-            metric: 'A linha tracejada diagonal (y = x) representa o cenário perfeito em que 100% das gemas avaliadas são viáveis (Viáveis = Total).',
-            contains: 'Todas as inspeções da base filtrada, coloridas por status: Verde (100% viável), Vermelho (com gemas inviáveis) e Âmbar (inconsistência de contagem).',
-            howToRead: '1) Pontos exatamente SOBRE a linha diagonal = 100% de viabilidade. 2) Pontos ABAIXO da linha = existem gemas inviáveis ou divergência na amostra (quanto mais distante para baixo, menor a viabilidade). 3) Clique em qualquer ponto para abrir os detalhes da inspeção.'
+            title: 'Dispersão: Total vs. Viáveis (por metro)',
+            whatIs: 'Cada ponto representa uma inspeção no campo (convertida para gemas por metro linear).',
+            metric: 'Eixo horizontal: total de gemas/m. Eixo vertical: gemas viáveis/m. Faixa verde: meta de 16 a 20 viáveis/m.',
+            contains: 'Pontos verdes (ok), vermelhos (com gemas inviáveis) e amarelos (diferença na contagem).',
+            interpret: 'O ideal é a maioria dos pontos concentrada dentro da faixa verde (16 a 20 gemas viáveis/m).'
         },
         'evolucao_temporal': {
-            title: 'Evolução Temporal e Linha do Tempo',
-            whatIs: 'Acompanha o comportamento diário e a evolução dos índices de qualidade agronômica ao longo dos dias e meses da safra.',
-            metric: 'Média diária ou contagem de eventos por data, com botões de filtro rápido para 7 dias, 15 dias, 30 dias ou toda a safra.',
-            contains: 'Histórico cronológico de inspeções e cumprimento das faixas técnicas.',
-            howToRead: 'Identifica tendências de melhora ou queda de rendimento, permitindo correlacionar oscilações com frentes de trabalho ou condições climáticas.'
+            title: 'Evolução ao Longo do Tempo',
+            whatIs: 'Mostra como os resultados da operação variaram dia a dia (ou mês a mês).',
+            metric: 'Média, mediana ou quantidade de medições por data.',
+            contains: 'Linha do tempo com metas mínima e máxima quando aplicável.',
+            interpret: 'Permite ver rapidamente em quais dias a operação ficou fora da meta (pontos em vermelho).'
         },
         'distribuicao': {
-            title: 'Distribuição de Conformidade (Gráfico de Rosca)',
-            whatIs: 'Segmenta visualmente as medições em faixas operacionais (Dentro da Meta, Abaixo da Meta ou Acima da Meta).',
-            metric: 'Contagem e percentual de cada faixa com exibição do total consolidado no centro do gráfico.',
-            contains: 'Totais agrupados por classificação agronômica.',
-            howToRead: 'A fatia verde (Dentro da Meta) deve predominar amplamente. As fatias vermelha e azul expõem a direção das desregulagens de campo.'
+            title: 'Distribuição dos Resultados',
+            whatIs: 'Divide todos os registros em grupos (ex: aprovado, atenção, fora do padrão).',
+            metric: 'Quantidade e porcentagem (%) de cada grupo.',
+            contains: 'Fatias coloridas mostrando o peso de cada resultado no total.',
+            interpret: 'Clicando em uma fatia colorida, você filtra o relatório para ver apenas aquele grupo.'
         },
         'histograma': {
-            title: 'Histograma de Distribuição e Frequência',
-            whatIs: 'Demonstra como as medições se agrupam em intervalos de valores contínuos, formando a curva de calibração operacional.',
-            metric: 'Frequência de ocorrências agrupadas por intervalos de tolerância.',
-            contains: 'Histograma de barras verticais com a contagem exata de pontos por classe.',
-            howToRead: 'Uma curva afunilada em torno da meta ideal indica excelência operacional. Curvas espalhadas apontam necessidade de retreinamento ou regulagem.'
+            title: 'Distribuição por Faixas (Histograma)',
+            whatIs: 'Agrupa as medições por faixas de valor para mostrar onde está a maior concentração.',
+            metric: 'Quantidade de amostras dentro de cada faixa.',
+            contains: 'Barras verticais separadas por intervalo de valores.',
+            interpret: 'As barras mais altas mostram o que mais se repete no campo. O ideal é o pico estar na faixa da meta.'
         },
         'frente': {
-            title: 'Desempenho por Frente Operacional',
-            whatIs: 'Compara a qualidade técnica e os índices de conformidade entre as diferentes frentes de máquinas e equipes da Usina Pitangueiras.',
-            metric: 'Média e taxa de conformidade calculadas individualmente por frente de colheita, plantio ou tratos.',
-            contains: 'Conjunto de tratores, implementos e operadores sob a mesma gestão de campo.',
-            howToRead: 'Permite identificar frentes modelo para replicação de boas práticas e frentes que necessitam de apoio técnico preventivo.'
+            title: 'Comparativo por Frente de Trabalho',
+            whatIs: 'Compara o desempenho entre as frentes de trabalho.',
+            metric: 'Média ou % de conformidade de cada frente.',
+            contains: 'Ranking das frentes avaliadas.',
+            interpret: 'Ajuda a identificar quais frentes estão mantendo o padrão e quais precisam de apoio.'
         },
         'confronto_era5': {
             title: 'Confronto ΔT: Campo vs Modelo ERA5 (Tolerância ±2,0°C)',
-            whatIs: 'Auditoria cruzada das condições climáticas (Delta T) no momento da aplicação de herbicida, comparando duas fontes independentes: Campo (Trilha A — Apontamento MapFy) e Modelo ERA5 (Trilha B — Reanálise Open-Meteo ERA5 para a mesma coordenada GPS, data e hora).',
-            metric: 'Diferença em °C entre o ΔT medido em campo e o ΔT estimado pelo satélite/modelo ERA5, com tolerância de ±2,0°C.',
-            contains: 'Comparativo direto dos valores de ΔT (Trilha A vs Trilha B) e classificação de compatibilidade climática por inspeção.',
-            interpret: 'Dentro de ±2,0°C (Compatível): o apontamento de campo bate com o clima real do modelo. Acima de ±2,0°C (Divergência Moderada/Elevada): indica possível erro de leitura do termo-higrômetro, apontamento fora do horário real ou atraso de sincronização. Janela ideal de pulverização: ΔT entre 2°C e 8°C.'
+            whatIs: 'Compara o clima (Delta T) anotado no campo com os dados meteorológicos de satélite (ERA5) para o mesmo local e horário.',
+            metric: 'Diferença em °C entre o campo e o satélite (tolerância de ±2,0°C).',
+            contains: 'Classificação entre registros compatíveis e registros com divergência climática.',
+            interpret: 'Dentro de ±2,0°C indica apontamento coerente com o clima real. Diferença maior sugere conferir aparelho ou horário.'
         },
         'geolocalizacao': {
-            title: 'Geolocalização das Medições no Mapa',
-            whatIs: 'Apresentação espacial georreferenciada de todos os pontos de inspeção plotados sobre a cartografia agrícola dos talhões.',
-            metric: 'Coordenadas GPS (Latitude e Longitude decimais WGS84) capturadas em campo.',
-            contains: 'Marcadores individuais coloridos conforme o status agronômico do ponto, com visualização individualizada em tela inteira.',
-            howToRead: 'Pontos verdes representam qualidade aprovada; pontos vermelhos evidenciam manchas ou reboleiras de não-conformidade no talhão.'
+            title: 'Mapa das Inspeções',
+            whatIs: 'Mostra no mapa exatamente onde cada avaliação foi feita no campo.',
+            metric: 'Posição GPS capturada pelo celular no momento do apontamento.',
+            contains: 'Pontos coloridos pelo resultado da avaliação e contorno dos talhões.',
+            interpret: 'Verde indica dentro do padrão; amarelo/vermelho indica pontos com atenção ou fora da meta. Clique no ponto para ver os detalhes.'
         },
         'ordem_servico': {
-            title: 'Painel Analítico por Ordem de Serviço (OS)',
-            whatIs: 'Rastreia o cumprimento das ordens de serviço agrícolas abertas para cada talhão, trator e operador.',
-            metric: 'Total de medições, média técnica e status de conformidade agrupados por número de OS.',
-            contains: 'Vinculação direta com os sistemas de planejamento e manutenção.',
-            howToRead: 'Facilita o encerramento de ordens de serviço e a auditoria de pagamentos ou bonificações operacionais.'
+            title: 'Painel por Ordem de Serviço (OS)',
+            whatIs: 'Resume os resultados agrupados por Ordem de Serviço.',
+            metric: 'Quantidade de medições, média, mínimo, máximo e % dentro da meta por OS.',
+            contains: 'Lista das OSs avaliadas com botão para filtrar.',
+            interpret: 'Permite conferir o desempenho de cada OS separadamente e clicar em Filtrar para focar em uma só.'
         },
         'registros': {
-            title: 'Tabela de Registros Individuais e Auditoria',
-            whatIs: 'Livro de registro analítico e detalhado contendo a íntegra das medições realizadas em campo para consulta e auditoria.',
-            metric: 'Listagem paginada com ordenação dinâmica, busca rápida e exportação para Excel (XLSX).',
-            contains: 'ID, Data/Hora, Fazenda, Talhão, Frente, Operador, Grandezas medidas e Situação da conformidade.',
-            howToRead: 'Clique em qualquer linha da tabela para abrir o Raio-X completo e verificar os detalhes técnicos daquele apontamento.'
+            title: 'Tabela Detalhada das Inspeções',
+            whatIs: 'Lista individual de cada registro feito no aplicativo.',
+            metric: 'Dados completos linha a linha (ID, data, frente, OS, talhão, valores e responsável).',
+            contains: 'Botão para abrir a ficha completa de cada inspeção.',
+            interpret: 'Use a busca ou clique em Ver/Detalhes para auditar qualquer apontamento específico.'
         },
         'filtros': {
-            title: 'Painel de Filtros Operacionais',
-            whatIs: 'Permite refinar instantaneamente as análises por fazenda, frente de trabalho, operador, período de datas e status agronômico.',
-            metric: 'Filtragem dinâmica síncrona com recálculo automático de todos os gráficos, mapas e tabelas.',
-            contains: 'Seletores inteligentes baseados na base real da safra.',
-            howToRead: 'Selecione uma fazenda ou período específico para investigar a fundo o comportamento de uma área de interesse.'
+            title: 'Filtros do Relatório',
+            whatIs: 'Permite escolher datas, frentes, OS, talhões ou responsáveis para analisar.',
+            metric: 'Recalcula todos os cards, gráficos e mapa na hora.',
+            contains: 'Seletores de período, frente, local, busca por texto e botão Limpar.',
+            interpret: 'Use o botão 📌 no canto superior direito para travar os filtros no topo enquanto rola a página.'
         },
         'planta_soca': {
-            title: 'Classificação por Ambiente: Planta, Soca ou Carreador',
-            whatIs: 'Diferencia as inspeções conforme a fase agronômica do canavial (Cana Planta recém-instalada, Cana Soca em rebrota ou bordadura/carreador).',
-            metric: 'Contagem de lançamentos por tipo de área com valor total somado no centro do gráfico de rosca.',
-            contains: 'Fatias divididas por Soca, Planta, Carreador e Não Informado.',
-            howToRead: 'As exigências operacionais e dosagens variam entre Cana Planta e Soca. O gráfico valida se a alocação de recursos está condizente com a fase.'
+            title: 'Cana Planta vs. Cana Soca',
+            whatIs: 'Separa os resultados entre áreas de plantio novo (Planta) e rebrota (Soca).',
+            metric: 'Quantidade e % por tipo de área.',
+            contains: 'Comparativo direto entre os dois tipos de cultivo.',
+            interpret: 'Ajuda a verificar se o comportamento da operação muda conforme o tipo de canavial.'
         },
         'criticidade': {
-            title: 'Estado de Criticidade da Frota',
-            whatIs: 'Classificação de risco e condições operacionais dos veículos e máquinas da frota (Leve/Liberado, Moderado/Condutor Notificado, Crítico/Impedir Operação).',
-            metric: 'Contagem por nível de criticidade com exibição total no centro da rosca.',
-            contains: 'Inspeções veiculares e checklists diários.',
-            howToRead: 'Veículos em nível moderado ou crítico demandam priorização de manutenção corretiva para prevenir paradas não programadas e acidentes.'
+            title: 'Nível de Criticidade',
+            whatIs: 'Classifica as ocorrências pelo nível de urgência ou gravidade.',
+            metric: 'Quantidade e % por nível (Leve, Moderado, Crítico).',
+            contains: 'Resumo do que precisa de ação rápida vs. acompanhamento.',
+            interpret: 'Itens críticos devem ser priorizados pela equipe de campo.'
         },
         'videotelemetria': {
-            title: 'Associação com Videotelemetria',
-            whatIs: 'Informa a presença ou registro de câmeras inteligentes e sensores de telemetria embarcados nos veículos inspecionados.',
-            metric: 'Proporção de SIM versus NÃO com total consolidado no centro do gráfico.',
-            contains: 'Indicador oficial de disponibilidade da tecnologia de videotelemetria.',
-            howToRead: 'Permite cruzar registros de avarias com a presença de videotelemetria para investigar causas operacionais e comportamento do condutor.'
+            title: 'Monitoramento por Videotelemetria',
+            whatIs: 'Mostra quantas inspeções foram feitas em veículos com câmera/videotelemetria ativa.',
+            metric: 'Quantidade e % de veículos com indicação SIM ou NÃO.',
+            contains: 'Divisão da frota avaliada quanto à presença do equipamento.',
+            interpret: 'Ajuda a acompanhar a cobertura de videotelemetria nos veículos inspecionados.'
         },
         'broca': {
-            title: 'Monitoramento Biológico da Broca-da-Cana',
-            whatIs: 'Avaliação da densidade populacional da broca (Diatraea saccharalis) via armadilhas de feromônio sintético.',
-            metric: 'Número de adultos capturados por armadilha com limiares de controle biológico.',
-            contains: 'Capturas, instalações, recolhimentos e severidade nos talhões.',
-            howToRead: 'Focos com captura ≥ 3 insetos demandam liberação imediata de vespinhas parasitoides (Cotesia ou Trichogramma).'
+            title: 'Monitoramento de Broca (Armadilhas)',
+            whatIs: 'Acompanha as instalações e recolhimentos de armadilhas e a quantidade de brocas capturadas.',
+            metric: 'Contagem de insetos capturados por fazenda e talhão.',
+            contains: 'Histórico por etapa (Instalação e Recolhimento) e níveis de infestação.',
+            interpret: 'Talhões com maior captura indicam onde a equipe de manejo biológico deve atuar primeiro.'
         },
         'condicoes_climaticas': {
-            title: 'Condições Meteorológicas e Semáforo Delta T',
-            whatIs: 'Monitoramento das variáveis de clima durante a pulverização de defensivos para prevenção de deriva e evaporação.',
-            metric: 'Delta T (°C psicrométrico), Temperatura (°C), Umidade Relativa (%) e Velocidade do Vento (km/h).',
-            contains: 'Registros meteorológicos no momento exato da aplicação.',
-            howToRead: 'Faixa segura: Delta T entre 2°C e 8°C, vento de 3 a 10 km/h. Fora disso, a pulverização deve ser interrompida.'
+            title: 'Condições Climáticas (Delta T)',
+            whatIs: 'Mostra se o clima no momento da aplicação estava adequado para pulverizar.',
+            metric: 'Faixa ideal de Delta T entre 2°C e 8°C.',
+            contains: 'Divisão entre aplicações em clima Ideal, Atenção e Crítico.',
+            interpret: 'Aplicar fora da faixa ideal aumenta o risco de deriva ou evaporação do produto.'
         },
         'tpl_5s': {
-            title: 'Gestão Visual e Auditoria 5S',
-            whatIs: 'Avaliação dos 5 Sensos (Utilização, Organização, Limpeza, Padronização e Autodisciplina) nas frentes e comboios agrícolas.',
-            metric: 'Pontuação de 0 a 100 pontos e taxa de conformidade dos 6 requisitos fundamentais.',
-            contains: 'Vistorias em campo, frentes, comboios e oficinas móveis.',
-            howToRead: 'Score ≥ 85 indica ambiente seguro e disciplinado. Pontuações baixas exigem plano corretivo imediato.'
+            title: 'Programa 5S e Gestão TPL',
+            whatIs: 'Acompanha as vistorias de organização, limpeza, EPIs, ferramentas e segurança nas frentes.',
+            metric: 'Porcentagem (%) de conformidade nos pilares avaliados.',
+            contains: 'Resumo de aprovações, pendências e itens irregulares.',
+            interpret: 'Mostra quais frentes estão em dia com as boas práticas e quais itens precisam de correção.'
         }
     };
 
