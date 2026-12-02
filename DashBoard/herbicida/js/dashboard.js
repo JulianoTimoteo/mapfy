@@ -484,6 +484,7 @@ if (!state.map || !state.markersLayer) return;
         const curveDt10 = dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, 10).toFixed(2)) }));
         const curveDt8 = dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, 8).toFixed(2)) }));
         const curveDt2 = dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, 2).toFixed(2)) }));
+        const makeIsoCurve = dt => dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, dt).toFixed(2)) }));
 
         const ctxAuditComp = document.getElementById('chartAuditComparison')?.getContext('2d');
         if (ctxAuditComp) {
@@ -503,7 +504,7 @@ if (!state.map || !state.markersLayer) return;
                             pointRadius: 0,
                             pointHitRadius: 0,
                             tension: 0.35,
-                            order: 10
+                            order: 12
                         },
                         {
                             label: 'Condições Arriscadas (8–10°C)',
@@ -517,7 +518,7 @@ if (!state.map || !state.markersLayer) return;
                             pointRadius: 0,
                             pointHitRadius: 0,
                             tension: 0.35,
-                            order: 9
+                            order: 11
                         },
                         {
                             label: 'Condições Adequadas (2–8°C)',
@@ -531,8 +532,34 @@ if (!state.map || !state.markersLayer) return;
                             pointRadius: 0,
                             pointHitRadius: 0,
                             tension: 0.35,
-                            order: 8
+                            order: 10
                         },
+                        {
+                            label: 'Risco Baixa Evaporação (<2°C)',
+                            type: 'line',
+                            data: curveDt2,
+                            borderColor: 'transparent',
+                            borderWidth: 0,
+                            backgroundColor: 'rgba(250, 204, 21, 0.40)',
+                            fill: 'end',
+                            pointRadius: 0,
+                            pointHitRadius: 0,
+                            tension: 0.35,
+                            order: 13
+                        },
+                        ...[4, 6, 12, 14, 16, 18, 20].map(dt => ({
+                            label: `iso_${dt}`,
+                            type: 'line',
+                            data: makeIsoCurve(dt),
+                            borderColor: dt < 10 ? 'rgba(15, 23, 42, 0.28)' : 'rgba(127, 29, 29, 0.32)',
+                            borderWidth: 1,
+                            borderDash: [2, 3],
+                            fill: false,
+                            pointRadius: 0,
+                            pointHitRadius: 0,
+                            tension: 0.35,
+                            order: 9
+                        })),
                         {
                             label: 'Campo (MapFy)',
                             type: 'scatter',
@@ -583,10 +610,17 @@ if (!state.map || !state.markersLayer) return;
                     plugins: {
                         legend: {
                             position: 'top',
-                            labels: { boxWidth: 12, usePointStyle: true, color: textColor, font: { size: 10, weight: '600' }, padding: 10 }
+                            labels: {
+                                boxWidth: 12,
+                                usePointStyle: true,
+                                color: textColor,
+                                font: { size: 10, weight: '600' },
+                                padding: 10,
+                                filter: item => !String(item.text || '').startsWith('iso_') && !String(item.text || '').startsWith('Risco Baixa')
+                            }
                         },
                         tooltip: {
-                            filter: ctx => ctx.datasetIndex >= 3,
+                            filter: ctx => ctx.dataset.label === 'Campo (MapFy)' || ctx.dataset.label === 'Modelo ERA5',
                             callbacks: {
                                 title: items => {
                                     const raw = items[0]?.raw;
@@ -1149,9 +1183,11 @@ if (!state.map || !state.markersLayer) return;
                 }
             }
 
-            if (state.charts.auditComparison.data.datasets.length >= 5) {
-                state.charts.auditComparison.data.datasets[3].data = campoPoints;
-                state.charts.auditComparison.data.datasets[4].data = era5Points;
+            const dsCampo = state.charts.auditComparison.data.datasets.find(d => d.label === 'Campo (MapFy)');
+            const dsEra5 = state.charts.auditComparison.data.datasets.find(d => d.label === 'Modelo ERA5');
+            if (dsCampo && dsEra5) {
+                dsCampo.data = campoPoints;
+                dsEra5.data = era5Points;
                 state.charts.auditComparison.update();
             }
         }
