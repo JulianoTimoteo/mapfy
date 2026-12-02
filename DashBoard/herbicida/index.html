@@ -732,20 +732,62 @@
 
             <!-- GRÁFICOS METEOROLÓGICOS E AUDITORIA CLIMÁTICA -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
-                <!-- Gráfico A: Comparativo Pareado de Delta T (Campo vs API ERA5) -->
+                <!-- Gráfico A: Gráfico Técnico Agronômico de Zonas de Delta T (Campo vs Modelo ERA5) -->
                 <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
                             <i class="fa-solid fa-code-compare text-emerald-500 mr-1"></i> Confronto ΔT: Campo vs Modelo ERA5
                         </h4>
                         <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Tolerância ±2.0°C</span>
+                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Stull (2011)</span>
                             <button type="button" class="btn-toggle-fullscreen btn-chart-fullscreen" title="Visualizar Gráfico em Tela Cheia" onclick="window.toggleCardFullscreen(this)">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
                             </button>
                         </div>
                     </div>
-                    <div class="h-60 chart-container-inner">
+
+                    <!-- Análise Executiva -->
+                    <div id="confrontoExecSummary" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mb-2 text-center">
+                        <div class="px-1.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                            <div class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">Verde (2–8°C)</div>
+                            <div id="dtZoneGreenCount" class="text-xs font-bold text-emerald-700 dark:text-emerald-200">0</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-yellow-400/15 border border-yellow-500/30">
+                            <div class="text-[10px] font-semibold text-yellow-700 dark:text-yellow-300">Amarela (8–10°C)</div>
+                            <div id="dtZoneYellowCount" class="text-xs font-bold text-yellow-700 dark:text-yellow-200">0</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-red-500/10 border border-red-500/20">
+                            <div class="text-[10px] font-semibold text-red-700 dark:text-red-300">Vermelha (&gt;10°C)</div>
+                            <div id="dtZoneRedCount" class="text-xs font-bold text-red-700 dark:text-red-200">0</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Conformidade</div>
+                            <div id="dtConformityPct" class="text-xs font-bold text-slate-800 dark:text-slate-100">0%</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Desvio ERA5</div>
+                            <div id="dtEra5AvgDiff" class="text-xs font-bold text-slate-800 dark:text-slate-100">—</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Maior Diverg.</div>
+                            <div id="dtMaxDivergence" class="text-xs font-bold text-slate-800 dark:text-slate-100">—</div>
+                        </div>
+                    </div>
+
+                    <!-- Camada de Inteligência -->
+                    <div id="confrontoIntelligence" class="text-[11px] font-medium px-2.5 py-1.5 mb-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-brain text-emerald-500"></i>
+                        <span id="confrontoIntelligenceText">Analisando condições de aplicação predominantes da safra...</span>
+                    </div>
+
+                    <!-- Aviso de Dados Ausentes -->
+                    <div id="confrontoMissingData" class="hidden h-72 flex flex-col items-center justify-center text-center p-4 rounded-lg border border-dashed border-amber-400/60 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-200">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-amber-500 mb-2"></i>
+                        <p class="text-xs font-bold">Falta dados reais no apontamento em campo</p>
+                        <p class="text-[11px] opacity-80 mt-1">Os registros filtrados não possuem Temperatura (°C) e Umidade Relativa (%) para plotar as curvas científicas de Delta T.</p>
+                    </div>
+
+                    <div id="confrontoChartContainer" class="h-72 chart-container-inner">
                         <canvas id="chartAuditComparison"></canvas>
                     </div>
                 </div>
