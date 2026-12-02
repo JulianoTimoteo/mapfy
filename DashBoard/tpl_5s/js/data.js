@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - tpl_5s
- * Total: 94 registros
- * Atualizado em: 02/12/2026 10:12
+ * Total: 95 registros
+ * Atualizado em: 02/12/2026 10:31
  */
 window.TPL_5S_DATA = [
   {
@@ -2367,6 +2367,32 @@ window.TPL_5S_DATA = [
     "07 - Extintor está válido e carregado?": "NOK",
     "Observação": null,
     "Fazenda.1": "53501",
+    "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
+    "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
+  },
+  {
+    "ID": "4084821",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "02/12/2026 10:10",
+    "Latitude": "-20.80446000000000",
+    "Longitude": "-48.59278000000000",
+    "Data início": "02/12/2026 10:03",
+    "Data Fim": "02/12/2026 10:10",
+    "Status": "Open",
+    "Score": "0.00",
+    "Setor": "TRATOS",
+    "Fazenda": "34702",
+    "Frente": "52-FRENTE HERBICIDA / DEFENSIVOS",
+    "Responsável Vistoria": "REGINALDO DA SILVA GOMES ",
+    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
+    "01-Área de vivência está em boas condições de organização e limpeza?": "N / A",
+    "03 - Não há itens faltando, quebrados ou com sinais de mal uso?": null,
+    "04 - A sinalização está adequada e o acesso ao local é seguro?": "OK",
+    "05 - Boas condições de organização, limpeza e conservação dos equipamentos?": null,
+    "06 - Os colaboradores estão utilizando os EPIs adequados?": "OK",
+    "07 - Extintor está válido e carregado?": "OK",
+    "Observação": "Banco do motorista rasgado, caminhão 31817. ",
+    "Fazenda.1": "34702",
     "03 - Não há itens faltando/ quebrados ou com sinais de mal uso?": "OK",
     "05 - Boas condições de organização/ limpeza e conservação dos equipamentos?": "OK"
   },

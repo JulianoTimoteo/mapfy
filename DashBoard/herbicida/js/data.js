@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - herbicida
- * Total: 36 registros
- * Atualizado em: 02/12/2026 10:12
+ * Total: 37 registros
+ * Atualizado em: 02/12/2026 10:31
  */
 window.HERBICIDA_DATA = [
   {
@@ -948,6 +948,33 @@ window.HERBICIDA_DATA = [
     "Vazão": "250",
     "Observações": "Equipamento 70122",
     "Fazenda.1": "36807"
+  },
+  {
+    "ID": "4084822",
+    "Usuário": "qualidade9@usinapitangueiras.com.br",
+    "Data": "02/12/2026 10:12",
+    "Latitude": "-20.80443000000000",
+    "Longitude": "-48.59276000000000",
+    "Data início": "02/12/2026 10:10",
+    "Data Fim": "02/12/2026 10:12",
+    "Status": "Open",
+    "Score": "0.00",
+    "Fazenda": "34702",
+    "Ordem de Serviço": "3931",
+    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
+    "Planta ou Soca": "Soca",
+    "O responsável realizou a avaliação de qualidade antes de iniciar a operação?": "OK",
+    "O responsável possui a Ordem de Serviço e o Mapa da Área disponíveis na frente?": "OK",
+    "Vento": "1.8",
+    "Umidade Relativa": "57",
+    "Temperatura": "32.6",
+    "Espaçamento de Bico": "0.5",
+    "Abertura do leque": "OK",
+    "Limpeza de filtros da bomba do implemento": "OK",
+    "Limpeza de bicos": "OK",
+    "Vazão": "150",
+    "Observações": "Equipamento 70121",
+    "Fazenda.1": "34702"
   },
   {
     "ID": "4081323",
