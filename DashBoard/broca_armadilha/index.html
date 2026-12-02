@@ -227,6 +227,15 @@
         section:has(#filterCollapsibleBody), section:has(.fa-filter) { display: flex !important; flex-direction: column !important; gap: 12px !important; }
     
         section:has(.fa-filter) button { height: 34px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; padding: 0 12px !important; }
+    
+        /* Correcao cirurgica de fluxo vertical e altura dos filtros */
+        #filterCollapsibleBody, #filterCollapsibleBody.is-expanded,
+        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            margin-bottom: 12px !important;
+        }
     </style>
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-amber-500 selection:text-white">
