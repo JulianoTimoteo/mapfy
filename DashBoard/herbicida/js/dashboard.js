@@ -1816,6 +1816,7 @@ if (!state.map || !state.markersLayer) return;
         if (!card) return;
         const canvas = card.querySelector ? card.querySelector('canvas') : null;
         const isFs = card.classList.toggle('chart-fullscreen-active');
+        card.style.overflow = isFs ? 'hidden' : '';
         if (document.body) document.body.style.overflow = isFs ? 'hidden' : '';
         const btn = card.querySelector ? card.querySelector('.btn-chart-fullscreen') : null;
         if (btn) {
@@ -1831,6 +1832,15 @@ if (!state.map || !state.markersLayer) return;
             }
         }
     };
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            const activeCard = document.querySelector('.chart-fullscreen-active');
+            if (activeCard) {
+                window.toggleCardFullscreen(activeCard.querySelector('.btn-chart-fullscreen') || activeCard);
+            }
+        }
+    });
 
     // --- EVENTOS E REATIVIDADE ---
     function bindEvents() {
