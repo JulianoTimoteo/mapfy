@@ -1896,6 +1896,9 @@
     function resolveItemInfo(titleText, sourceEl) {
         const clean = titleText.toLowerCase().trim();
 
+        if (clean.includes('era5') || clean.includes('confronto')) {
+            return INFO_KNOWLEDGE_BASE['confronto_era5'];
+        }
         if (clean.includes('conformidade') || clean.includes('meta') || clean.includes('conforme') || clean.includes('aprovad') || clean.includes('bom')) {
             return INFO_KNOWLEDGE_BASE['conformidade'];
         }
