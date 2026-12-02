@@ -566,9 +566,6 @@
             <button class="nav-tab-btn px-4 py-2.5 text-[var(--text-secondary)] hover:text-emerald-500 whitespace-nowrap flex items-center gap-1.5" data-tab="gestores_condutores">
                 <i class="fa-solid fa-users text-purple-500"></i> Gestores & Condutores
             </button>
-            <button class="nav-tab-btn px-4 py-2.5 text-[var(--text-secondary)] hover:text-emerald-500 whitespace-nowrap flex items-center gap-1.5" data-tab="videotelemetria">
-                <i class="fa-solid fa-video text-cyan-500"></i> Videotelemetria
-            </button>
             <button class="nav-tab-btn px-4 py-2.5 text-[var(--text-secondary)] hover:text-emerald-500 whitespace-nowrap flex items-center gap-1.5" data-tab="manutencao">
                 <i class="fa-solid fa-file-invoice text-blue-500"></i> Manutenção & OS
             </button>
@@ -826,59 +823,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- ABA 7: VIDEOTELEMETRIA (DIFERENCIAL 3)     -->
-        <!-- ========================================== -->
-        <section id="tabSection_videotelemetria" class="tab-content-section hidden space-y-5">
-            <div class="app-card p-5">
-                <div class="pb-3 border-b border-[var(--border-color)] mb-4">
-                    <h4 class="text-xs sm:text-sm font-bold text-[var(--text-primary)] uppercase tracking-wide flex items-center gap-2">
-                        <i class="fa-solid fa-video text-cyan-500"></i>
-                        Matriz de Rastreabilidade: Videotelemetria x Avarias
-                    </h4>
-                    <p class="text-xs text-[var(--text-secondary)] mt-0.5">
-                        Cruzamento analítico entre a indicação de videotelemetria e a existência de avarias no veículo.
-                    </p>
-                </div>
-
-                <!-- Matriz 2x2 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Quadrante 1: SIM + Com Avaria -->
-                    <div class="p-4 rounded-xl border border-cyan-500/30 bg-cyan-500/10">
-                        <div class="text-[10px] font-bold text-cyan-600 dark:text-cyan-400 uppercase">Videotelemetria SIM + Com Avaria</div>
-                        <div class="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1" id="videoMatSimAvaria">0</div>
-                        <p class="text-xs text-[var(--text-secondary)] mt-1">Avarias com telemetria ativa para conferência de gravação.</p>
-                    </div>
-
-                    <!-- Quadrante 2: SIM + Sem Avaria -->
-                    <div class="p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10">
-                        <div class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">Videotelemetria SIM + Sem Avaria</div>
-                        <div class="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1" id="videoMatSimSemAvaria">0</div>
-                        <p class="text-xs text-[var(--text-secondary)] mt-1">Veículos liberados sob monitoramento operacional preventivo.</p>
-                    </div>
-
-                    <!-- Quadrante 3: NÃO + Com Avaria -->
-                    <div class="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10">
-                        <div class="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase">Videotelemetria NÃO + Com Avaria</div>
-                        <div class="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1" id="videoMatNaoAvaria">0</div>
-                        <p class="text-xs text-[var(--text-secondary)] mt-1">Avarias sem indicação de videotelemetria registrada.</p>
-                    </div>
-
-                    <!-- Quadrante 4: NÃO + Sem Avaria -->
-                    <div class="p-4 rounded-xl border border-slate-500/30 bg-slate-500/10">
-                        <div class="text-[10px] font-bold text-slate-500 uppercase">Videotelemetria NÃO + Sem Avaria</div>
-                        <div class="text-2xl font-bold font-mono text-[var(--text-primary)] mt-1" id="videoMatNaoSemAvaria">0</div>
-                        <p class="text-xs text-[var(--text-secondary)] mt-1">Inspeções liberadas sem indicação de videotelemetria.</p>
-                    </div>
-                </div>
-
-                <div class="mt-4 p-3 rounded-xl border border-[var(--border-color)] bg-[var(--kpi-bg)] text-xs text-[var(--text-secondary)]">
-                    <i class="fa-solid fa-circle-info text-cyan-500 mr-1.5"></i>
-                    <strong>Nota Metodológica:</strong> O valor "SIM" indica que o veículo dispõe de sistema de videotelemetria registrado na inspeção, não comprovando por si só que o vídeo já tenha sido visualizado ou periciado pela equipe técnica.
                 </div>
             </div>
         </section>
