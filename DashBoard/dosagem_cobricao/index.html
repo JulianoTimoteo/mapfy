@@ -239,6 +239,15 @@
                 z-index: 35 !important;
             }
         }
+    
+        /* Correcao cirurgica de fluxo vertical e altura dos filtros */
+        #filterCollapsibleBody, #filterCollapsibleBody.is-expanded,
+        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            margin-bottom: 12px !important;
+        }
     </style>
 </head>
 <body>
