@@ -461,36 +461,146 @@ if (!state.map || !state.markersLayer) return;
         const tickColor = isDark ? '#F1F5F9' : '#1E293B';
         const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
 
-        // 1. Gráfico Pareado: Delta T Campo vs Modelo ERA5
+        // 1. Gráfico Técnico Agronômico de Zonas de Delta T (Stull, 2011): Campo vs Modelo ERA5
+        function calcDeltaTStull(t, rh) {
+            const tw = t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659))
+                + Math.atan(t + rh)
+                - Math.atan(rh - 1.676331)
+                + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh)
+                - 4.686035;
+            return t - tw;
+        }
+        function solveRhForDeltaT(t, targetDt) {
+            let lo = 0, hi = 100;
+            for (let i = 0; i < 24; i++) {
+                const mid = (lo + hi) / 2;
+                if (calcDeltaTStull(t, mid) > targetDt) lo = mid;
+                else hi = mid;
+            }
+            return Math.max(10, Math.min(100, (lo + hi) / 2));
+        }
+        const dtTemps = [];
+        for (let t = 0; t <= 50; t += 1) dtTemps.push(t);
+        const curveDt10 = dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, 10).toFixed(2)) }));
+        const curveDt8 = dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, 8).toFixed(2)) }));
+        const curveDt2 = dtTemps.map(t => ({ x: t, y: Number(solveRhForDeltaT(t, 2).toFixed(2)) }));
+
         const ctxAuditComp = document.getElementById('chartAuditComparison')?.getContext('2d');
         if (ctxAuditComp) {
             state.charts.auditComparison = new Chart(ctxAuditComp, {
-                type: 'bar',
+                type: 'scatter',
                 data: {
-                    labels: [],
                     datasets: [
-                        { label: 'Delta T Campo (°C)', data: [], backgroundColor: '#10B981', borderRadius: 4 },
-                        { label: 'Delta T ERA5 (°C)', data: [], backgroundColor: '#0284C7', borderRadius: 4 }
+                        {
+                            label: 'Condições Inadequadas (>10°C)',
+                            type: 'line',
+                            data: curveDt10,
+                            borderColor: '#ef4444',
+                            borderWidth: 1.5,
+                            borderDash: [4, 3],
+                            backgroundColor: 'rgba(239, 68, 68, 0.35)',
+                            fill: 'start',
+                            pointRadius: 0,
+                            pointHitRadius: 0,
+                            tension: 0.35,
+                            order: 10
+                        },
+                        {
+                            label: 'Condições Arriscadas (8–10°C)',
+                            type: 'line',
+                            data: curveDt8,
+                            borderColor: '#eab308',
+                            borderWidth: 1.5,
+                            borderDash: [4, 3],
+                            backgroundColor: 'rgba(250, 204, 21, 0.40)',
+                            fill: '-1',
+                            pointRadius: 0,
+                            pointHitRadius: 0,
+                            tension: 0.35,
+                            order: 9
+                        },
+                        {
+                            label: 'Condições Adequadas (2–8°C)',
+                            type: 'line',
+                            data: curveDt2,
+                            borderColor: '#16a34a',
+                            borderWidth: 1.5,
+                            borderDash: [4, 3],
+                            backgroundColor: 'rgba(22, 163, 74, 0.35)',
+                            fill: '-1',
+                            pointRadius: 0,
+                            pointHitRadius: 0,
+                            tension: 0.35,
+                            order: 8
+                        },
+                        {
+                            label: 'Campo (MapFy)',
+                            type: 'scatter',
+                            data: [],
+                            backgroundColor: '#14532d',
+                            borderColor: '#ffffff',
+                            borderWidth: 1.5,
+                            pointStyle: 'circle',
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                            order: 1
+                        },
+                        {
+                            label: 'Modelo ERA5',
+                            type: 'scatter',
+                            data: [],
+                            backgroundColor: '#2563eb',
+                            borderColor: '#ffffff',
+                            borderWidth: 1.5,
+                            pointStyle: 'rect',
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                            order: 2
+                        }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10, weight: '600' }, maxRotation: 45 } },
-                        y: {
-                            beginAtZero: true,
-                            grace: '15%',
+                        x: {
+                            type: 'linear',
+                            min: 0,
+                            max: 50,
                             grid: { color: gridColor },
-                            ticks: { color: tickColor, font: { weight: '600' }, precision: 1 },
-                            title: { display: true, text: 'Delta T (°C)', color: textColor, font: { weight: '700' } }
+                            ticks: { color: tickColor, font: { size: 10, weight: '600' }, stepSize: 5 },
+                            title: { display: true, text: 'Temperatura do Ar (°C)', color: textColor, font: { size: 11, weight: '700' } }
+                        },
+                        y: {
+                            type: 'linear',
+                            min: 10,
+                            max: 100,
+                            grid: { color: gridColor },
+                            ticks: { color: tickColor, font: { size: 10, weight: '600' }, stepSize: 10 },
+                            title: { display: true, text: 'Umidade Relativa (%)', color: textColor, font: { size: 11, weight: '700' } }
                         }
                     },
                     plugins: {
-                        legend: { position: 'bottom', labels: { boxWidth: 10, color: textColor } },
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, usePointStyle: true, color: textColor, font: { size: 10, weight: '600' } }
+                        },
                         tooltip: {
+                            filter: ctx => ctx.datasetIndex >= 3,
                             callbacks: {
-                                label: ctx => `${ctx.dataset.label}: ${ctx.raw}°C`
+                                title: items => {
+                                    const raw = items[0]?.raw;
+                                    return raw ? `${items[0].dataset.label} • #${raw.id || ''}` : '';
+                                },
+                                label: ctx => {
+                                    const m = ctx.raw || {};
+                                    return [
+                                        `Temperatura: ${m.x}°C | Umidade: ${m.y}%`,
+                                        `ΔT Campo: ${m.dtCampo ?? '—'}°C | ΔT ERA5: ${m.dtEra5 ?? '—'}°C`,
+                                        `Frente: ${m.frente || '—'} | Equipamento: ${m.equip || '—'}`,
+                                        `Data: ${m.data || '—'} | Talhão: ${m.talhao || '—'}`
+                                    ];
+                                }
                             }
                         }
                     }
@@ -946,26 +1056,104 @@ if (!state.map || !state.markersLayer) return;
     }
 
     function updateChartsData(records, weather, equipCondition, operations, plantSoca) {
-        // 1. Atualização do Gráfico Pareado (Campo vs ERA5)
+        // 1. Atualização do Gráfico Técnico Agronômico de Zonas de Delta T (Campo vs ERA5)
         if (state.charts.auditComparison) {
-            const sampleRecords = records.slice(0, 15);
-            state.charts.auditComparison.data.labels = sampleRecords.map(r => `#${r.id} ${String(r.fazenda || '').substring(0, 8)}`);
-            const fieldData = sampleRecords.map(r => r.delta_t_num !== null ? r.delta_t_num : 0);
-            const era5Data = sampleRecords.map(r => {
+            const parseNumBR = v => {
+                if (v === null || v === undefined || v === '') return null;
+                const n = Number(String(v).replace(',', '.').trim());
+                return Number.isFinite(n) ? n : null;
+            };
+            const stullDt = (t, rh) => {
+                const tw = t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659))
+                    + Math.atan(t + rh)
+                    - Math.atan(rh - 1.676331)
+                    + 0.00391838 * Math.pow(rh, 1.5) * Math.atan(0.023101 * rh)
+                    - 4.686035;
+                return Number((t - tw).toFixed(2));
+            };
+
+            const campoPoints = [];
+            const era5Points = [];
+            let greenCount = 0, yellowCount = 0, redCount = 0;
+            let era5DiffSum = 0, era5DiffCount = 0, maxDivergence = 0;
+
+            records.forEach(r => {
+                const tempC = parseNumBR(r.temp_num ?? r.Temperatura);
+                const rhPct = parseNumBR(r.ur_num ?? r['Umidade Relativa']);
                 const api = (state.weatherSyncMap && typeof state.weatherSyncMap.get === 'function')
                     ? state.weatherSyncMap.get(r.id) : null;
-                return (api && api.deltaT !== null) ? api.deltaT : 0;
+                const dtCampo = r.delta_t_num !== null && r.delta_t_num !== undefined
+                    ? Number(r.delta_t_num)
+                    : (tempC !== null && rhPct !== null ? stullDt(tempC, rhPct) : null);
+                const dtEra5 = (api && api.deltaT !== null && api.deltaT !== undefined) ? Number(api.deltaT) : null;
+
+                const meta = {
+                    id: r.id,
+                    dtCampo: dtCampo !== null ? dtCampo.toFixed(2) : '—',
+                    dtEra5: dtEra5 !== null ? dtEra5.toFixed(2) : '—',
+                    frente: r.frente || r.Frente || '—',
+                    equip: r.equipamento || r.Equipamento || r.trator || '—',
+                    data: r.data_hora || r.Data || '—',
+                    talhao: r.fazenda || r.Fazenda || r.talhao || '—'
+                };
+
+                if (tempC !== null && rhPct !== null) {
+                    campoPoints.push({ x: tempC, y: rhPct, ...meta });
+                    if (dtCampo !== null) {
+                        if (dtCampo >= 2 && dtCampo <= 8) greenCount++;
+                        else if (dtCampo > 8 && dtCampo <= 10) yellowCount++;
+                        else if (dtCampo > 10) redCount++;
+                    }
+                }
+
+                if (api && api.temp !== null && api.temp !== undefined && api.ur !== null && api.ur !== undefined) {
+                    era5Points.push({ x: Number(api.temp), y: Number(api.ur), ...meta });
+                }
+
+                if (dtCampo !== null && dtEra5 !== null) {
+                    const diff = Math.abs(dtCampo - dtEra5);
+                    era5DiffSum += diff;
+                    era5DiffCount++;
+                    if (diff > maxDivergence) maxDivergence = diff;
+                }
             });
-            if (!state.charts.auditComparison.data.datasets || state.charts.auditComparison.data.datasets.length < 2) {
-                state.charts.auditComparison.data.datasets = [
-                    { label: 'Delta T Campo (°C)', data: fieldData, backgroundColor: '#10B981', borderRadius: 4 },
-                    { label: 'Delta T ERA5 (°C)', data: era5Data, backgroundColor: '#0284C7', borderRadius: 4 }
-                ];
-            } else {
-                state.charts.auditComparison.data.datasets[0].data = fieldData;
-                state.charts.auditComparison.data.datasets[1].data = era5Data;
+
+            const missingEl = document.getElementById('confrontoMissingData');
+            const containerEl = document.getElementById('confrontoChartContainer');
+            const totalClassified = greenCount + yellowCount + redCount;
+            const hasRealData = campoPoints.length > 0;
+
+            if (missingEl && containerEl) {
+                missingEl.classList.toggle('hidden', hasRealData);
+                containerEl.classList.toggle('hidden', !hasRealData);
             }
-            state.charts.auditComparison.update();
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('dtZoneGreenCount', greenCount);
+            setText('dtZoneYellowCount', yellowCount);
+            setText('dtZoneRedCount', redCount);
+            const confPct = totalClassified > 0 ? Math.round((greenCount / totalClassified) * 100) : 0;
+            setText('dtConformityPct', `${confPct}%`);
+            setText('dtEra5AvgDiff', era5DiffCount > 0 ? `${(era5DiffSum / era5DiffCount).toFixed(2)}°C` : '—');
+            setText('dtMaxDivergence', era5DiffCount > 0 ? `${maxDivergence.toFixed(2)}°C` : '—');
+
+            const intelEl = document.getElementById('confrontoIntelligenceText');
+            if (intelEl) {
+                if (!hasRealData) {
+                    intelEl.textContent = 'Falta dados reais de Temperatura e Umidade no apontamento em campo.';
+                } else if (confPct >= 60) {
+                    intelEl.textContent = `${confPct}% das leituras ocorreram dentro da faixa recomendada de Delta T (2–8°C).`;
+                } else {
+                    const riskPct = totalClassified > 0 ? Math.round(((yellowCount + redCount) / totalClassified) * 100) : 0;
+                    intelEl.textContent = `${riskPct}% das leituras ocorreram em condição de risco ou inadequada (ΔT > 8°C).`;
+                }
+            }
+
+            if (state.charts.auditComparison.data.datasets.length >= 5) {
+                state.charts.auditComparison.data.datasets[3].data = campoPoints;
+                state.charts.auditComparison.data.datasets[4].data = era5Points;
+                state.charts.auditComparison.update();
+            }
         }
 
         // 2. Atualização do Gráfico Donut de Auditoria Climática
