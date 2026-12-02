@@ -241,6 +241,23 @@
         #filterCollapsibleBody, #filterCollapsibleBody.is-expanded { max-height: none !important; height: auto !important; overflow: visible !important; }
     
         div:has(> #filterCollapsibleBody), section:has(#filterCollapsibleBody) { height: auto !important; max-height: none !important; margin-bottom: 20px !important; overflow: visible !important; }
+    
+        header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        main { margin-top: 0 !important; padding-top: 8px !important; }
+        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            position: relative;
+            z-index: 10;
+            height: auto !important;
+            max-height: none !important;
+            margin-top: 0 !important;
+            margin-bottom: 12px !important;
+            overflow: visible !important;
+        }
+        section:has(#cardTotalInspecoes) {
+            position: relative !important;
+            z-index: 1 !important;
+            margin-top: 0 !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
