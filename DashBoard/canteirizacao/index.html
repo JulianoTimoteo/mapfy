@@ -426,7 +426,136 @@
         <section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-10 xl:grid-cols-10 gap-2 sm:gap-2.5">
             
             <!-- Card 1: Total de Medições -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Total de registros de medição considerados nos filtros.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">Medições</span>
+                <div class="text-2xl font-extrabold font-mono text-[var(--text-primary)] my-1" id="cardTotalMedicoes">0</div>
+                <span class="text-[9px] text-[var(--text-muted)] font-mono">Registros distintos</span>
+            </div>
+
+            <!-- Card 2: Profundidade Média -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Média aritmética das profundidades medidas.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-500">Média</span>
+                <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="cardProfMedia">0,0 cm</div>
+                <span class="text-[9px] text-emerald-500/80 font-mono">Aritmética</span>
+            </div>
+
+            <!-- Card 3: Profundidade Mediana -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Mediana das medições válidas (valor central).">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-teal-500">Mediana</span>
+                <div class="text-2xl font-extrabold font-mono text-teal-500 my-1" id="cardProfMediana">0,0 cm</div>
+                <span class="text-[9px] text-teal-500/80 font-mono">P50 (Centro)</span>
+            </div>
+
+            <!-- Card 4: Amplitude Mín e Máx -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Valores extremos medidos na base filtrada.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">Mín • Máx</span>
+                <div class="text-sm font-extrabold font-mono text-[var(--text-primary)] my-1">
+                    <span id="cardProfMin">0</span> a <span id="cardProfMax">0 cm</span>
+                </div>
+                <span class="text-[9px] text-[var(--text-muted)] font-mono">Extremos</span>
+            </div>
+
+            <!-- Card 5: Desvio Padrão e CV% -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Variabilidade técnica das medições.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-indigo-400">Desvio • CV%</span>
+                <div class="text-lg font-extrabold font-mono text-indigo-400 my-1" id="cardStdDev">±0,0</div>
+                <span class="text-[9px] text-indigo-400/80 font-mono" id="cardCVPerc">CV: 0%</span>
+            </div>
+
+            <!-- Card 6: Conformidade na Meta -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between border-emerald-500/40"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Percentual de medições rigorosamente dentro da faixa técnica.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-500">Na Meta</span>
+                <div class="text-2xl font-extrabold font-mono text-emerald-500 my-1" id="cardPercDentro">0%</div>
+                <span class="text-[9px] text-emerald-500 font-mono" id="cardCountDentro">0 medições</span>
+            </div>
+
+            <!-- Card 7: Abaixo da Faixa -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Medições abaixo do limite mínimo configurado.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-amber-500">Abaixo</span>
+                <div class="text-2xl font-extrabold font-mono text-amber-500 my-1" id="cardPercAbaixo">0%</div>
+                <span class="text-[9px] text-amber-500/80 font-mono" id="cardCountAbaixo">0 medições</span>
+            </div>
+
+            <!-- Card 8: Acima da Faixa -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Medições acima do limite máximo configurado.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-purple-400">Acima</span>
+                <div class="text-2xl font-extrabold font-mono text-purple-400 my-1" id="cardPercAcima">0%</div>
+                <span class="text-[9px] text-purple-400/80 font-mono" id="cardCountAcima">0 medições</span>
+            </div>
+
+            <!-- Card 9: Total de OS Avaliadas -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Quantidade de Ordens de Serviço com inspeções registradas.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">OS</span>
+                <div class="text-2xl font-extrabold font-mono text-[var(--text-primary)] my-1" id="cardTotalOS">0</div>
+                <span class="text-[9px] text-[var(--text-muted)] font-mono">Distintas</span>
+            </div>
+
+            <!-- Card 10: Frentes Ativas -->
+            <div class="card-transition p-3.5 rounded-2xl border flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 title="Quantidade de Frentes operando na base filtrada.">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-[var(--text-secondary)]">Frentes</span>
+                <div class="text-2xl font-extrabold font-mono text-[var(--text-primary)] my-1" id="cardTotalFrentes">0</div>
+                <span class="text-[9px] text-[var(--text-muted)] font-mono">Em operação</span>
+            </div>
+        </section>
+
+        <!-- 4. BANNER DA DIRETRIZ TÉCNICA -->
+        <section class="p-4 rounded-2xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs"
+                 style="background: var(--bg-card); border-color: var(--border-color);">
+            <div class="flex items-start gap-3">
+                <span class="text-xl">🎯</span>
+                <div>
+                    <strong class="font-bold">Diretriz Técnica Agronômica • Operação de Monitoramento de Qualidade da Canteirização:</strong>
+                    <p class="mt-0.5 leading-relaxed text-[var(--text-secondary)]">
+                        Os dados registram medições numéricas da operação. 
+                        A faixa técnica de conformidade está definida em 
+                        <strong class="text-emerald-500 font-mono" id="bannerTargetRange">45.0 cm a 55.0 cm</strong>.
+                    </p>
+                </div>
+            </div>
+            <button id="btnOpenTargetModal" class="px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold whitespace-nowrap text-xs hover:bg-emerald-500 hover:text-white transition-all shadow-sm">
+                ⚙️ Ajustar Faixa Técnica
+            </button>
+        </section>
+
+        <!-- 5. GRÁFICOS: EVOLUÇÃO TEMPORAL COM METAS E DONUT DE CONFORMIDADE -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             
+            <!-- Gráfico de Linha: Evolução Temporal com as 2 Linhas de Meta (Min e Max) -->
+            <div class="lg:col-span-2 p-5 rounded-2xl border shadow-sm transition-colors flex flex-col justify-between"
+                 style="background: var(--bg-card); border-color: var(--border-color);"
+                 id="chartEvolutionCard">
+                <div>
+                    <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b"
+                         style="border-color: var(--border-color);">
+                        <div>
+                            <h2 class="text-sm font-bold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                                <span>📈</span>
+                                <span>Evolução Temporal da Média Diária</span>
+                            </h2>
+                            <p class="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                                Médias diárias registradas com as linhas de referência de Meta Mínima e Meta Máxima
+                            </p>
+                        </div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <!-- Botão de Sincronização com Filtro Global do Topo -->
                             <button type="button" id="btnSyncGlobalFilter" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-sm" title="Quando ativo, este gráfico e as análises obedecem ao Filtro Principal do topo. Clique para alternar para modo autônomo.">
