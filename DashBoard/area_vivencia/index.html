@@ -48,7 +48,7 @@
             }
         };
     </script>
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.11.14_v5">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
     <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.13_v7">
     <!-- FontAwesome 6.4.0 Oficial -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -200,8 +200,6 @@
         overflow: visible !important;
         visibility: visible !important;
         pointer-events: auto !important;
-        margin: inherit !important;
-        padding: inherit !important;
     }
     #btnToggleFilterMobile,
     .btn-toggle-filters-mobile,
@@ -219,32 +217,11 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-        @media (min-width: 1024px) {
-            
+        /* Hierarquia unica e fluxo natural (sem deslocamento top:64px ou sobreposicao) */
         html, body, main { overflow-x: clip !important; }
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
-                position: static;
-                top: 64px !important;
-                z-index: 35 !important;
-            }
-        }
-    
-        section:has(#filterCollapsibleBody) { padding: 10px 14px !important; }
-        #filterCollapsibleBody .grid { gap: 8px !important; }
-    
-        section:has(#filterCollapsibleBody) .mb-3, section:has(#filterCollapsibleBody) .mb-4 { margin-bottom: 6px !important; }
-    
-        main { padding-top: 8px !important; }
-    
-        section:has(#filterCollapsibleBody) { height: auto !important; max-height: none !important; margin-bottom: 16px !important; overflow: visible !important; }
-    
-        #filterCollapsibleBody, #filterCollapsibleBody.is-expanded { max-height: none !important; height: auto !important; overflow: visible !important; }
-    
-        div:has(> #filterCollapsibleBody), section:has(#filterCollapsibleBody) { height: auto !important; max-height: none !important; margin-bottom: 20px !important; overflow: visible !important; }
-    
-        header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        header, header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
         main { margin-top: 0 !important; padding-top: 8px !important; }
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+        #filterSection, section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
             position: relative;
             z-index: 10;
             height: auto !important;
@@ -253,19 +230,14 @@
             margin-bottom: 12px !important;
             overflow: visible !important;
         }
-        section:has(#cardTotalInspecoes) {
-            position: relative !important;
-            z-index: 1 !important;
-            margin-top: 0 !important;
-        }
-    
-        /* Correcao cirurgica de fluxo vertical e altura dos filtros */
-        #filterCollapsibleBody, #filterCollapsibleBody.is-expanded,
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
-            height: auto !important;
-            max-height: none !important;
-            overflow: visible !important;
-            margin-bottom: 12px !important;
+        @media (min-width: 1025px) {
+            #filterCollapsibleBody, #filterCollapsibleBody.is-expanded, .filter-collapsible-body {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
         }
     </style>
 </head>
@@ -1077,7 +1049,7 @@
 
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.11.30"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.1201.5"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
 </body>
 </html>
 
