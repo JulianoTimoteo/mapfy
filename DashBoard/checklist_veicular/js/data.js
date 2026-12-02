@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - checklist_veicular
  * Total: 1345 registros
- * Atualizado em: 02/12/2026 11:09
+ * Atualizado em: 02/12/2026 11:28
  */
 window.CHECKLIST_DATA = [
   {
