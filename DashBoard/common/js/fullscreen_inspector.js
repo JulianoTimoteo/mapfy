@@ -2169,6 +2169,7 @@
     function createReopenNoticePill(banner) {
         if (document.querySelector('.btn-reopen-technical-notice')) return;
 
+        return;
         const pill = document.createElement('button');
         pill.type = 'button';
         pill.className = 'btn-reopen-technical-notice';
