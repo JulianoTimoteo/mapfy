@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
  * Total: 384 registros
- * Atualizado em: 01/12/2026 21:22
+ * Atualizado em: 01/12/2026 21:48
  */
 window.RAW_INSPECTIONS = [
   {
@@ -11408,12 +11408,12 @@ window.RAW_INSPECTIONS = [
     "ID": "4083275",
     "Usuário": "anabinatto@usinapitangueiras.com.br",
     "Data": "01/12/2026 06:34",
-    "Latitude": "-21.03878000000000",
-    "Longitude": "-48.23268000000000",
+    "Latitude": "-21,03878000000000",
+    "Longitude": "-48,23268000000000",
     "Data início": "01/12/2026 06:27",
     "Data Fim": "01/12/2026 06:34",
-    "Status": "Open",
-    "Score": "0.00",
+    "Status": "Aberto",
+    "Score": "0,00",
     "Score perc.": "0",
     "Score desc.": "Baixo",
     "Responsável": "Fenado fiscal",
@@ -11432,18 +11432,18 @@ window.RAW_INSPECTIONS = [
     "Está utilizando  cone de Sinalização ?": "SIM",
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
-    "Fazenda": "40301"
+    "Fazenda": null
   },
   {
     "ID": "4083269",
     "Usuário": "frente1@usinapitangueiras.com.br",
     "Data": "01/12/2026 06:34",
-    "Latitude": "-21.23922000000000",
-    "Longitude": "-48.28004000000000",
+    "Latitude": "-21,23922000000000",
+    "Longitude": "-48,28004000000000",
     "Data início": "01/12/2026 06:29",
     "Data Fim": "01/12/2026 06:34",
-    "Status": "Open",
-    "Score": "0.00",
+    "Status": "Aberto",
+    "Score": "0,00",
     "Score perc.": "0",
     "Score desc.": "Baixo",
     "Responsável": "Luiz Paulo Rodrigues Cassiano ",
@@ -11462,18 +11462,18 @@ window.RAW_INSPECTIONS = [
     "Está utilizando  cone de Sinalização ?": "SIM",
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
-    "Fazenda": "189501"
+    "Fazenda": null
   },
   {
     "ID": "4083268",
     "Usuário": "frente1@usinapitangueiras.com.br",
     "Data": "30/11/2026 08:07",
-    "Latitude": "-21.23920000000000",
-    "Longitude": "-48.28003000000000",
+    "Latitude": "-21,23920000000000",
+    "Longitude": "-48,28003000000000",
     "Data início": "30/11/2026 08:03",
     "Data Fim": "30/11/2026 08:07",
-    "Status": "Open",
-    "Score": "0.00",
+    "Status": "Aberto",
+    "Score": "0,00",
     "Score perc.": "0",
     "Score desc.": "Baixo",
     "Responsável": "Luiz Paulo Rodrigues Cassiano ",
@@ -11492,18 +11492,18 @@ window.RAW_INSPECTIONS = [
     "Está utilizando  cone de Sinalização ?": "SIM",
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
-    "Fazenda": "189501"
+    "Fazenda": null
   },
   {
     "ID": "4080213",
     "Usuário": "frente1@usinapitangueiras.com.br",
     "Data": "29/11/2026 05:19",
-    "Latitude": "-21.23927000000000",
-    "Longitude": "-48.28012000000000",
+    "Latitude": "-21,23927000000000",
+    "Longitude": "-48,28012000000000",
     "Data início": "29/11/2026 05:17",
     "Data Fim": "29/11/2026 05:19",
-    "Status": "Open",
-    "Score": "0.00",
+    "Status": "Aberto",
+    "Score": "0,00",
     "Score perc.": "0",
     "Score desc.": "Baixo",
     "Responsável": "Luiz Paulo Rodrigues Cassiano ",
@@ -11522,6 +11522,6 @@ window.RAW_INSPECTIONS = [
     "Está utilizando  cone de Sinalização ?": "SIM",
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
-    "Fazenda": "189501"
+    "Fazenda": null
   }
 ];
