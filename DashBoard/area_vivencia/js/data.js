@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
- * Total: 384 registros
- * Atualizado em: 02/12/2026 07:23
+ * Total: 385 registros
+ * Atualizado em: 02/12/2026 07:42
  */
 window.RAW_INSPECTIONS = [
   {
@@ -11403,6 +11403,36 @@ window.RAW_INSPECTIONS = [
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
     "Fazenda": "198201"
+  },
+  {
+    "ID": "4084650",
+    "Usuário": "anabinatto@usinapitangueiras.com.br",
+    "Data": "02/12/2026 07:37",
+    "Latitude": "-21.07895000000000",
+    "Longitude": "-48.43230000000000",
+    "Data início": "02/12/2026 07:31",
+    "Data Fim": "02/12/2026 07:33",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "Fernando vieiras do santos",
+    "Turno": "A",
+    "Frente": "14 - FRENTE 14",
+    "Local (Fazenda - Talhão)": "150601",
+    "OBS": "87185",
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "NÃO",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "150601"
   },
   {
     "ID": "4083275",
