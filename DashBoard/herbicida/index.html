@@ -847,7 +847,7 @@
                 </div>
 
                 <!-- Gráfico B: Distribuição da Auditoria Climática (Donut) -->
-                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
                             <i class="fa-solid fa-shield-check text-blue-500 mr-1"></i> Auditoria de Conformidade Climática
@@ -859,13 +859,13 @@
                             </button>
                         </div>
                     </div>
-                    <div class="h-60 chart-container-inner">
+                    <div class="flex-1 flex items-center justify-center min-h-[15rem] chart-container-inner">
                         <canvas id="chartAuditDistribution"></canvas>
                     </div>
                 </div>
 
                 <!-- Gráfico C: Distribuição do Delta T por Classe -->
-                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
                             <i class="fa-solid fa-chart-pie text-purple-500 mr-1"></i> Distribuição das Classes Delta T
@@ -877,7 +877,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="h-60 chart-container-inner">
+                    <div class="flex-1 flex items-center justify-center min-h-[15rem] chart-container-inner">
                         <canvas id="chartDeltaTClasses"></canvas>
                     </div>
                 </div>
@@ -1498,7 +1498,7 @@
     <script src="js/weather_service.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <script src="../Maps/pitangueiras_map_core.js?v=2026.1201.3"></script>
-    <script src="js/dashboard.js?v=20261202_dtzones5"></script>
+    <script src="js/dashboard.js?v=20261202_dtzones6"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.1201.3"></script>
     <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
