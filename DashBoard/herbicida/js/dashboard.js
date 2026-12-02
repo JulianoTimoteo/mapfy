@@ -582,8 +582,8 @@ if (!state.map || !state.markersLayer) return;
                     },
                     plugins: {
                         legend: {
-                            position: 'bottom',
-                            labels: { boxWidth: 12, usePointStyle: true, color: textColor, font: { size: 10, weight: '600' } }
+                            position: 'top',
+                            labels: { boxWidth: 12, usePointStyle: true, color: textColor, font: { size: 10, weight: '600' }, padding: 10 }
                         },
                         tooltip: {
                             filter: ctx => ctx.datasetIndex >= 3,
