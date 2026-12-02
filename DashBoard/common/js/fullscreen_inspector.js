@@ -780,7 +780,7 @@
         });
 
         const closeBtn = header.querySelector('button');
-        if (closeBtn) {
+        if (closeBtn && closeBtn.parentNode === header) {
             header.insertBefore(btnExpandRaioX, closeBtn);
         } else {
             header.appendChild(btnExpandRaioX);
