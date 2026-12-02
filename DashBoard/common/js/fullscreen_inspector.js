@@ -23,6 +23,18 @@
         info: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" class="info-svg pointer-events-none" style="display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"></circle><text x="12" y="16.5" font-size="13" font-family="'Times New Roman', Georgia, serif" font-weight="bold" font-style="italic" text-anchor="middle" fill="currentColor">i</text></svg>`
     };
 
+    if (window.__mapfyFullscreenInspectorBooted) return;
+    window.__mapfyFullscreenInspectorBooted = true;
+
+    function safeInsertBefore(parent, newNode, refNode) {
+        if (!parent || !newNode) return;
+        if (refNode && refNode.parentNode === parent) {
+            parent.insertBefore(newNode, refNode);
+        } else {
+            parent.appendChild(newNode);
+        }
+    }
+
     let activeFullscreenEl = null;
 
     if (document.readyState === 'loading') {
@@ -44,6 +56,7 @@
         try { setupAutoDismissNoticeBanners(); } catch (e) { console.warn('[Pitangueiras] setupAutoDismissNoticeBanners error:', e); }
         try { setupUniversalMobileFilters(); } catch (e) { console.warn('[Pitangueiras] setupUniversalMobileFilters error:', e); }
         try { setupUniversalPDFExport(); } catch (e) { console.warn('[Pitangueiras] setupUniversalPDFExport error:', e); }
+        try { setupPinFilterBar(); } catch (e) { console.warn('[Pitangueiras] setupPinFilterBar error:', e); }
         try { setupUniversalPWAInstaller(); } catch (e) {}
         try { setupPwaSupport(); } catch (e) {}
         try {
@@ -89,6 +102,7 @@
         try { setupRaioXFullscreen(); } catch (e) { console.warn(e); }
         try { triggerChartsUpdate(); } catch (e) { console.warn(e); }
         try { setupUniversalPDFExport(); } catch (e) { console.warn(e); }
+        try { setupPinFilterBar(); } catch (e) { console.warn(e); }
     }
 
     function setupMutationObserver() {
@@ -477,7 +491,7 @@
             wrapper.appendChild(filterGroup);
             wrapper.appendChild(clearMapBtn);
             wrapper.appendChild(btn);
-            mapEl.parentElement.insertBefore(wrapper, mapEl);
+            safeInsertBefore(mapEl.parentElement, wrapper, mapEl);
         }
     }
 
@@ -764,7 +778,8 @@
         if (!modalDialog) return;
 
         const header = modalDialog.querySelector('.flex.items-center.justify-between, .modal-header, h3')?.closest('div.flex');
-        if (!header || modal.querySelector('.btn-raiox-fullscreen')) return;
+        if (!header || modal.dataset.raioxFsInit === '1' || modal.querySelector('.btn-raiox-fullscreen')) return;
+        modal.dataset.raioxFsInit = '1';
 
         const btnExpandRaioX = document.createElement('button');
         btnExpandRaioX.type = 'button';
@@ -780,11 +795,7 @@
         });
 
         const closeBtn = header.querySelector('button');
-        if (closeBtn && closeBtn.parentNode === header) {
-            header.insertBefore(btnExpandRaioX, closeBtn);
-        } else {
-            header.appendChild(btnExpandRaioX);
-        }
+        safeInsertBefore(header, btnExpandRaioX, closeBtn);
     }
 
     // =========================================================================
@@ -1335,7 +1346,7 @@
             if (headerEl) {
                 const fullscreenBtn = headerEl.querySelector('.btn-chart-fullscreen');
                 if (fullscreenBtn) {
-                    fullscreenBtn.parentElement.insertBefore(group, fullscreenBtn);
+                    safeInsertBefore(fullscreenBtn.parentElement, group, fullscreenBtn);
                 } else {
                     const toolsContainer = headerEl.querySelector('.flex.items-center.gap-2, .flex.items-center.gap-3, .flex.items-center') || headerEl;
                     toolsContainer.appendChild(group);
@@ -1344,7 +1355,7 @@
                 const wrapper = document.createElement('div');
                 wrapper.className = 'flex justify-end mb-2';
                 wrapper.appendChild(group);
-                canvas.parentElement.insertBefore(wrapper, canvas);
+                safeInsertBefore(canvas.parentElement, wrapper, canvas);
             }
         });
     }
@@ -2171,13 +2182,13 @@
         const header = document.querySelector('header');
 
         if (summaryBar && summaryBar.parentElement) {
-            summaryBar.parentElement.insertBefore(pill, summaryBar.nextSibling);
+            safeInsertBefore(summaryBar.parentElement, pill, summaryBar.nextSibling);
         } else if (filterSection && filterSection.parentElement) {
-            filterSection.parentElement.insertBefore(pill, filterSection);
+            safeInsertBefore(filterSection.parentElement, pill, filterSection);
         } else if (header && header.parentElement) {
-            header.parentElement.insertBefore(pill, header.nextSibling);
+            safeInsertBefore(header.parentElement, pill, header.nextSibling);
         } else {
-            document.body.insertBefore(pill, document.body.firstChild);
+            safeInsertBefore(document.body, pill, document.body.firstChild);
         }
     }
 
@@ -2242,7 +2253,7 @@
                                header.querySelector('div.flex.items-center:last-child') || 
                                header;
             if (actionsDiv && actionsDiv !== header) {
-                actionsDiv.insertBefore(toggleBtn, actionsDiv.firstChild);
+                safeInsertBefore(actionsDiv, toggleBtn, actionsDiv.firstChild);
             } else {
                 header.appendChild(toggleBtn);
             }
@@ -2685,7 +2696,7 @@
 
         const printBtn = document.getElementById('btnPrintReport');
         if (printBtn && printBtn.parentElement === anchorBtn.parentElement) {
-            anchorBtn.parentElement.insertBefore(pdfBtn, printBtn);
+            safeInsertBefore(anchorBtn.parentElement, pdfBtn, printBtn);
         } else {
             anchorBtn.insertAdjacentElement('afterend', pdfBtn);
         }
@@ -2721,7 +2732,7 @@
         let isPinned = false;
         const spacer = document.createElement('div');
         spacer.style.display = 'none';
-        filterContainer.parentNode.insertBefore(spacer, filterContainer.nextSibling);
+        safeInsertBefore(filterContainer.parentNode, spacer, filterContainer.nextSibling);
 
         function applyPinState() {
             if (isPinned) {
@@ -2744,10 +2755,10 @@
             } else {
                 spacer.style.display = 'none';
                 filterContainer.style.position = 'relative';
-                filterContainer.style.top = '';
+                filterContainer.style.top = '0px';
                 filterContainer.style.left = '';
                 filterContainer.style.width = '';
-                filterContainer.style.zIndex = '';
+                filterContainer.style.zIndex = '10';
                 filterContainer.style.maxHeight = '';
                 filterContainer.style.overflowY = '';
                 filterContainer.style.boxShadow = '';
@@ -2780,12 +2791,6 @@
         if (headerRow) headerRow.style.paddingRight = '44px';
         filterContainer.appendChild(btnPin);
         applyPinState();
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => setTimeout(setupPinFilterBar, 300));
-    } else {
-        setTimeout(setupPinFilterBar, 300);
     }
 
 })();
