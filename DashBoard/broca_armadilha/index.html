@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="css/styles.css?v=2026.11.14_v2">
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.11.16">
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.11.14_v5">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
     <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.14_v2">
     <!-- PWA e Metatags Mobile Executivas -->
     <link rel="manifest" href="../manifest.json">
@@ -195,8 +195,6 @@
         overflow: visible !important;
         visibility: visible !important;
         pointer-events: auto !important;
-        margin: inherit !important;
-        padding: inherit !important;
     }
     #btnToggleFilterMobile,
     .btn-toggle-filters-mobile,
@@ -214,27 +212,27 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
-        @media (min-width: 1024px) {
-            
+        /* Hierarquia unica e fluxo natural (sem deslocamento top:64px ou sobreposicao) */
         html, body, main { overflow-x: clip !important; }
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
-                position: static;
-                top: 64px !important;
-                z-index: 35 !important;
-            }
-        }
-    
-        section:has(#filterCollapsibleBody), section:has(.fa-filter) { display: flex !important; flex-direction: column !important; gap: 12px !important; }
-    
-        section:has(.fa-filter) button { height: 34px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; white-space: nowrap !important; padding: 0 12px !important; }
-    
-        /* Correcao cirurgica de fluxo vertical e altura dos filtros */
-        #filterCollapsibleBody, #filterCollapsibleBody.is-expanded,
-        section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+        header, header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        main { margin-top: 0 !important; padding-top: 8px !important; }
+        #filterSection, section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            position: relative;
+            z-index: 10;
             height: auto !important;
             max-height: none !important;
-            overflow: visible !important;
+            margin-top: 0 !important;
             margin-bottom: 12px !important;
+            overflow: visible !important;
+        }
+        @media (min-width: 1025px) {
+            #filterCollapsibleBody, #filterCollapsibleBody.is-expanded, .filter-collapsible-body {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
         }
     </style>
 </head>
@@ -1467,7 +1465,7 @@
     <script src="js/dashboard.js?v=2026.1201.4"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.11.30"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.11.30c"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
 </body>
 </html>
 
