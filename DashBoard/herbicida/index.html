@@ -733,7 +733,7 @@
             <!-- GRÁFICOS METEOROLÓGICOS E AUDITORIA CLIMÁTICA -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
                 <!-- Gráfico A: Gráfico Técnico Agronômico de Zonas de Delta T (Campo vs Modelo ERA5) -->
-                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
                     <div class="flex items-center justify-between mb-2">
                         <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
                             <i class="fa-solid fa-code-compare text-emerald-500 mr-1"></i> Confronto ΔT: Campo vs Modelo ERA5
@@ -787,7 +787,7 @@
                         <p class="text-[11px] opacity-80 mt-1">Os registros filtrados não possuem Temperatura (°C) e Umidade Relativa (%) para plotar as curvas científicas de Delta T.</p>
                     </div>
 
-                    <div id="confrontoChartContainer" class="h-72 chart-container-inner">
+                    <div id="confrontoChartContainer" class="h-72 flex-1 min-h-0 chart-container-inner">
                         <canvas id="chartAuditComparison"></canvas>
                     </div>
                 </div>
@@ -1444,7 +1444,7 @@
     <script src="js/weather_service.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <script src="../Maps/pitangueiras_map_core.js?v=2026.1201.3"></script>
-    <script src="js/dashboard.js?v=20261202_dtzones"></script>
+    <script src="js/dashboard.js?v=20261202_dtzones2"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.1201.3"></script>
     <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
