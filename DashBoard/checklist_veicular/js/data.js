@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - checklist_veicular
- * Total: 1345 registros
- * Atualizado em: 02/12/2026 14:02
+ * Total: 1347 registros
+ * Atualizado em: 02/12/2026 14:56
  */
 window.CHECKLIST_DATA = [
   {
@@ -30728,6 +30728,52 @@ window.CHECKLIST_DATA = [
     "Estado de Criticidade Veículo": "Moderado(Condutor notificado)",
     "Observacoes": "Macaco e chave de roda (não está no veículo)\nAcionador vidro passageiro (não funciona)",
     "ID COLABORADOR": "238420",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4085018",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "02/12/2026 14:10",
+    "Latitude": "-21.04683000000000",
+    "Longitude": "-48.26481000000000",
+    "Data início": "02/12/2026 07:27",
+    "Data Fim": "02/12/2026 13:19",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "461325 - CHEVROLET SPIN AT PREMIER - ALUGADO(ETJ2B61)",
+    "GESTORES": "HEVERTON HENRIQUE CUSTODIO",
+    "Condutor": "Eduarda Aparecida da Rocha Santos",
+    "Data Hora": "02/12/2026 13:19",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Sem avaria.",
+    "ID COLABORADOR": "279030",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4085019",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "02/12/2026 14:08",
+    "Latitude": "-21.04706000000000",
+    "Longitude": "-48.26488000000000",
+    "Data início": "02/12/2026 13:19",
+    "Data Fim": "02/12/2026 14:08",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "460925 - CHEVROLET ONIX 1.4 ALUGADO(STD8D35)",
+    "GESTORES": "FERNANDO PINHEIRO",
+    "Condutor": "Marco Ferreira dos Santos ",
+    "Data Hora": "02/12/2026 13:26",
+    "VIDEOTELEMTRIA": "NÃO",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Sem avaria.",
+    "ID COLABORADOR": "115782",
     "ID DO AVALIADOR(A)": "272640",
     "Abrir Os": "NÃO",
     "Os": null
