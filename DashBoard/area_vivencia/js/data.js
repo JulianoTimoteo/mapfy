@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
  * Total: 389 registros
- * Atualizado em: 03/12/2026 05:45
+ * Atualizado em: 03/12/2026 06:05
  */
 window.RAW_INSPECTIONS = [
   {
@@ -11435,6 +11435,36 @@ window.RAW_INSPECTIONS = [
     "Fazenda": "189501"
   },
   {
+    "ID": "4083268",
+    "Usuário": "frente1@usinapitangueiras.com.br",
+    "Data": "30/11/2026 08:07",
+    "Latitude": "-21.23920000000000",
+    "Longitude": "-48.28003000000000",
+    "Data início": "30/11/2026 08:03",
+    "Data Fim": "30/11/2026 08:07",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "Luiz Paulo Rodrigues Cassiano ",
+    "Turno": "A",
+    "Frente": "15 - FRENTE 15",
+    "Local (Fazenda - Talhão)": "189501",
+    "OBS": null,
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "SIM",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "189501"
+  },
+  {
     "ID": "4085793",
     "Usuário": "frente1@usinapitangueiras.com.br",
     "Data": "03/12/2026 05:43",
@@ -11622,36 +11652,6 @@ window.RAW_INSPECTIONS = [
     "Longitude": "-48.28004000000000",
     "Data início": "01/12/2026 06:29",
     "Data Fim": "01/12/2026 06:34",
-    "Status": "Open",
-    "Score": "0.00",
-    "Score perc.": "0",
-    "Score desc.": "Baixo",
-    "Responsável": "Luiz Paulo Rodrigues Cassiano ",
-    "Turno": "A",
-    "Frente": "15 - FRENTE 15",
-    "Local (Fazenda - Talhão)": "189501",
-    "OBS": null,
-    "Água Potável em temperatura adequada ?": "SIM",
-    "Possui água para higienização ?": "SIM",
-    "Possui papel higiênico e suporte?": "SIM",
-    "Possui papel toalha e suporte ?": "SIM",
-    "Pia e descarga funcionando ?": "SIM",
-    "Limpeza": "BOM",
-    "Possui algum item quebrado ou em falta?": "SIM",
-    "Está utilizando fita de Isolamento": "SIM",
-    "Está utilizando  cone de Sinalização ?": "SIM",
-    "Bancos Fixos": "SIM",
-    "Extintor": "SIM",
-    "Fazenda": "189501"
-  },
-  {
-    "ID": "4083268",
-    "Usuário": "frente1@usinapitangueiras.com.br",
-    "Data": "30/11/2026 08:07",
-    "Latitude": "-21.23920000000000",
-    "Longitude": "-48.28003000000000",
-    "Data início": "30/11/2026 08:03",
-    "Data Fim": "30/11/2026 08:07",
     "Status": "Open",
     "Score": "0.00",
     "Score perc.": "0",
