@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - herbicida
  * Total: 37 registros
- * Atualizado em: 03/12/2026 09:31
+ * Atualizado em: 03/12/2026 09:50
  */
 window.HERBICIDA_DATA = [
   {
