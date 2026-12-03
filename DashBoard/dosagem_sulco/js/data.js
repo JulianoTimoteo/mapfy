@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - dosagem_sulco
  * Total: 1333 registros
- * Atualizado em: 03/12/2026 09:50
+ * Atualizado em: 03/12/2026 10:09
  */
 window.DOSAGEM_RAW_DATA = [
   {
