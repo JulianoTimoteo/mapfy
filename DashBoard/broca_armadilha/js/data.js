@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - broca_armadilha
  * Total: 116 registros
- * Atualizado em: 03/12/2026 00:38
+ * Atualizado em: 03/12/2026 00:56
  */
 window.BROCA_ARMADILHA_DATA = [
   {
