@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevenção de Cache Estático no Celular / PWA -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+        <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Inteligência — Infestação de Broca (Armadilha) | Usina Pitangueiras</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 50: '#ECFDF5', 500: '#10B981', 600: '#059669', 700: '#047857' },
+                        amber: { 50: '#FFFBEB', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet & MarkerCluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    
+    <!-- SheetJS para Exportação Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css?v=2026.11.14_v2">
+    <!-- Motor Central Unificado de Mapas Pitangueiras -->
+    <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.11.16">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
+    <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.14_v2">
+    <!-- PWA e Metatags Mobile Executivas -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#047857">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style id="mapfyMobileFilterEngine">
+/* ======================================================== */
+/* MAPFY 2026 - SISTEMA DE FILTROS RETRÁTEIS MOBILE/TABLET  */
+/* Arquitetura Profissional de Alta Performance (<= 1024px) */
+/* ======================================================== */
+@media (max-width: 1024px) {
+    #filterCollapsibleBody.is-collapsed,
+    .filter-collapsible-body.is-collapsed {
+        display: none !important;
+        max-height: 0 !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+    #filterCollapsibleBody.is-expanded,
+    .filter-collapsible-body.is-expanded {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        animation: mapfyFilterFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #filterSection input,
+    #filterSection select,
+    .filter-collapsible-body input,
+    .filter-collapsible-body select {
+        min-height: 44px !important;
+        font-size: 14px !important;
+    }
+    .mobile-filter-summary-bar {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        margin-top: 6px;
+        margin-bottom: 8px;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.22);
+        cursor: pointer;
+        user-select: none;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+    .mobile-filter-summary-bar::-webkit-scrollbar {
+        display: none;
+    }
+    .btn-toggle-filters-mobile,
+    #btnToggleFilterMobile {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 12px !important;
+        border: none !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3) !important;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .btn-toggle-filters-mobile:active,
+    #btnToggleFilterMobile:active {
+        transform: scale(0.95);
+    }
+    .btn-toggle-filters-mobile.is-expanded,
+    #btnToggleFilterMobile.is-expanded {
+        background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+    }
+    .btn-apply-filters-mobile,
+    #btnMobileApplyAndHide {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-apply-filters-mobile:active,
+    #btnMobileApplyAndHide:active {
+        transform: scale(0.98);
+        filter: brightness(0.95);
+    }
+    .mobile-floating-filter-btn,
+    #mobileFloatingFilterBtn {
+        position: fixed !important;
+        bottom: 20px !important;
+        right: 18px !important;
+        z-index: 9999 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 12px 18px !important;
+        border-radius: 9999px !important;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45), 0 2px 6px rgba(0,0,0,0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        cursor: pointer !important;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
+    }
+    .mobile-floating-filter-btn:active,
+    #mobileFloatingFilterBtn:active {
+        transform: scale(0.92) !important;
+    }
+    .mobile-floating-filter-btn.hidden-floating,
+    #mobileFloatingFilterBtn.hidden-floating {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translateY(20px) scale(0.8) !important;
+    }
+}
+@media (min-width: 1025px) {
+    #filterCollapsibleBody,
+    .filter-collapsible-body {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+    #btnToggleFilterMobile,
+    .btn-toggle-filters-mobile,
+    #mobileFilterSummaryBar,
+    .mobile-filter-summary-bar,
+    #btnMobileApplyAndHide,
+    .btn-apply-filters-mobile,
+    #mobileFloatingFilterBtn,
+    .mobile-floating-filter-btn {
+        display: none !important;
+    }
+}
+@keyframes mapfyFilterFadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+        /* Hierarquia unica e fluxo natural (sem deslocamento top:64px ou sobreposicao) */
+        html, body, main { overflow-x: clip !important; }
+        header, header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        main { margin-top: 0 !important; padding-top: 8px !important; }
+        #filterSection, section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            position: relative;
+            z-index: 10;
+            height: auto !important;
+            max-height: none !important;
+            margin-top: 0 !important;
+            margin-bottom: 12px !important;
+            overflow: visible !important;
+        }
+        @media (min-width: 1025px) {
+            #filterCollapsibleBody, #filterCollapsibleBody.is-expanded, .filter-collapsible-body {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO COA 360° - Central de Operações Agrícolas) -->
+    <header class="header-glass sticky top-0 z-40 px-3 sm:px-4 md:px-6 lg:px-8 py-3.5 shadow-sm">
+        <div class="w-full max-w-[1920px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto justify-between md:justify-start">
+                <!-- Widget 24/7 Circular no Cantinho Esquerdo (Ciclo de 1h) -->
+                <div id="badgeStatus247" class="badge-247-container" title="Sincronismo Contínuo 24/7 • Próxima atualização ao fechar o ciclo de 1h">
+                    <div class="badge-247-ring-wrap">
+                        <svg class="badge-247-svg" width="22" height="22" viewBox="0 0 36 36">
+                            <path class="badge-247-bg"
+                                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="badge247ProgressRing" class="badge-247-progress"
+                                  stroke-dasharray="0, 100"
+                                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span id="badge247Dot" class="badge-247-dot"></span>
+                    </div>
+                    <span class="badge-247-label">24/7</span>
+                </div>
+
+                <!-- Retorno Exclusivo ao COA 360° - Central de Operações Agrícolas Central -->
+                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à COA 360° - Central de Operações Agrícolas Principal">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>COA 360°</span>
+                </a>
+
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full md:w-auto mt-1 md:mt-0">
+                    <img src="assets/logo_pitangueiras.png" alt="Usina Pitangueiras 51 Anos" class="header-logo h-10 w-auto object-contain">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Entomologia • Monitoramento Biológico</span>
+                        </div>
+                        <h1 class="text-sm sm:text-base md:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words leading-snug">
+                            Central de Inteligência — Infestação de Broca (Armadilha)
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 sm:gap-3 w-full md:w-auto justify-end flex-wrap">
+                <!-- Botão de Gestão de Áreas e Parâmetros Agronômicos -->
+                <button id="btnOpenAreaParamsModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer" title="Gestão Territorial de Áreas, Parcelas e Parâmetros Agronômicos">
+                    <span>🌾</span>
+                    <span>Gestão de Áreas & Parâmetros</span>
+                </button>
+
+                <span class="badge badge-amber text-xs">
+                    <i class="fa-solid fa-bug mr-1"></i> Diatraea saccharalis
+                </span>
+                <span class="badge badge-slate text-xs" id="kpiHeaderBadge">
+                    <i class="fa-solid fa-database mr-1"></i> 116 Lançamentos Auditados
+                </span>
+
+                <!-- Alternador de Tema Claro / Escuro -->
+                <button id="themeToggleBtn" type="button" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition cursor-pointer" title="Alternar Tema Claro / Escuro">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICAÇÃO E CONTEXTO AGRONÔMICO (AUTO-DISMISS EM 5 SEGUNDOS COM TRANSIÇÃO SUAVE) -->
+    <div id="noticeBrocaBanner" class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5 transition-all duration-700 ease-in-out">
+        <div class="p-4 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-gradient-to-r from-amber-50/90 via-white to-orange-50/80 dark:from-slate-800 dark:via-slate-800 dark:to-amber-950/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm relative">
+            <div class="flex items-start gap-3 min-w-0 flex-1 pr-6 md:pr-0">
+                <div class="w-10 h-10 rounded-lg bg-amber-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <i class="fa-solid fa-dna text-lg"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Rede de Monitoramento de Broca com Feromônio Sintético</h2>
+                    <p class="text-xs text-slate-800 dark:text-slate-200 mt-1 leading-relaxed">
+                        Painel operacional integrando os dois momentos do ciclo: <strong class="text-slate-900 dark:text-white">Instalação</strong> (início do monitoramento, 0 capturas esperadas) e <strong class="text-slate-900 dark:text-white">Recolhimento</strong> (leitura efetiva da contagem de brocas capturadas). Total de <strong class="text-amber-600 dark:text-amber-400">906 brocas</strong> capturadas em 57 recolhimentos distribuídos por 41 fazendas e 59 talhões.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5 self-end md:self-auto shrink-0">
+                <span class="text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-300 dark:border-amber-800 shadow-xs">
+                    Ciclo Médio: ~15 Dias
+                </span>
+                <button type="button" onclick="const b = document.getElementById('noticeBrocaBanner'); if(b){b.style.opacity='0'; b.style.maxHeight='0'; b.style.overflow='hidden'; setTimeout(()=>b.remove(),600);}"
+                        class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white p-1.5 rounded-lg transition" title="Fechar este aviso">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE FILTROS GLOBAIS REATIVOS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-4 lg:p-5" id="filterSection">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-filter text-amber-600 dark:text-amber-400"></i>
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">Filtros Dinâmicos Globais</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnToggleFilterMobile" type="button"
+                            class="md:hidden h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2"
+                            title="Alternar visibilidade dos filtros">
+                        <i class="fa-solid fa-sliders text-[11px]"></i>
+                        <span id="toggleFilterMobileText">Ajustar Filtros</span>
+                        <i id="toggleFilterChevron" class="fa-solid fa-chevron-down chevron text-[10px] transition-transform duration-300"></i>
+                    </button>
+                    <button id="btnExportExcel" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> <span>Excel (.xlsx)</span>
+                    </button>
+                    <button id="btnExportCSV" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> <span>CSV</span>
+                    </button>
+                    <button type="button" onclick="location.reload()" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 transition-all shadow-sm inline-flex items-center justify-center gap-2" title="Reexibir aviso de diretriz">
+                        <i class="fa-solid fa-compass"></i> <span>Diretriz</span>
+                    </button>
+                    <button id="btnResetFilters" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> <span>Limpar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Resumo Compacta para Mobile (<= 768px) -->
+            <div id="mobileFilterSummaryBar" class="mobile-filter-summary-bar md:hidden">
+                <span class="font-bold text-emerald-600 dark:text-emerald-400 text-[11px] flex items-center gap-1 flex-shrink-0">
+                    <i class="fa-solid fa-filter text-[10px]"></i> <span id="mobileSummaryScopeText">Safra 2026</span>
+                </span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span id="mobileSummaryCountText" class="font-mono text-slate-600 dark:text-slate-300 font-semibold text-[11px] flex-shrink-0">Filtros Configurados</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-[10px] font-semibold text-emerald-500 flex-shrink-0">Toque para ajustar</span>
+            </div>
+
+            <!-- Container Colapsável dos Filtros para Mobile -->
+            <div id="filterCollapsibleBody" class="filter-collapsible-body is-expanded">
+            </div>
+
+            <div class="grid gap-3" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+                <!-- Data Início -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Data Início</label>
+                    <input type="date" id="filterDataInicio" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                </div>
+
+                <!-- Data Fim -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Data Fim</label>
+                    <input type="date" id="filterDataFim" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                </div>
+
+                <!-- Fazenda -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Fazenda</label>
+                    <select id="filterFazenda" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <option value="TODAS">Todas as Fazendas</option>
+                    </select>
+                </div>
+
+                <!-- Etapa (Instalação vs Recolhimento) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Etapa Operacional</label>
+                    <select id="filterEtapa" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <option value="TODAS">Todas as Etapas</option>
+                        <option value="RECOLHIMENTO">Apenas Recolhimento (Leituras)</option>
+                        <option value="INSTALAÇÃO">Apenas Instalação (Armadilhas Novas)</option>
+                    </select>
+                </div>
+
+                <!-- Responsável Técnico -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Responsável</label>
+                    <select id="filterResponsavel" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <option value="TODOS">Todos os Responsáveis</option>
+                    </select>
+                </div>
+
+                <!-- Busca Textual Global -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Busca por Termo</label>
+                    <input type="text" id="searchInput" placeholder="ID, Fazenda, Talhão..." class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Checkboxes de Filtros Especiais -->
+            <div class="flex flex-wrap items-center gap-4 mt-3 pt-3 border-t border-slate-200 dark:border-slate-700/60 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chkSomentePositivos" class="rounded text-amber-600 focus:ring-amber-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Apenas Capturas Positivas (> 0 Brocas)</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chkSomenteRecolhimento" class="rounded text-amber-600 focus:ring-amber-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Apenas Etapa de Recolhimento</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chkSomenteCoords" checked class="rounded text-amber-600 focus:ring-amber-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Apenas Georreferenciados (100%)</span>
+                </label>
+            </div>
+        
+                <!-- Botão de Aplicar e Ocultar no Mobile -->
+                <div class="md:hidden pt-3 border-t flex flex-col gap-2" style="border-color: var(--border-color, rgba(148, 163, 184, 0.2));">
+                    <button id="btnMobileApplyAndHide" type="button" class="btn-apply-filters-mobile">
+                        <span>✓</span>
+                        <span>Aplicar e Ocultar Filtros</span>
+                    </button>
+                    <p class="text-[10px] text-center text-slate-400 m-0">
+                        Toque para recolher os filtros e liberar a tela para os indicadores e mapa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante de Filtros no Celular -->
+    <button id="mobileFloatingFilterBtn" class="mobile-floating-filter-btn hidden-floating md:hidden" type="button" title="Ajustar filtros">
+        <i class="fa-solid fa-sliders text-sm"></i> <span>Filtros</span>
+    </button>
+
+    
+    <!-- PAINEL MASTER DE INTELIGÊNCIA AGRONÔMICA (MANUAL TÉCNICO OFICIAL - PÁG. 61 & 62) -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-4 sm:p-5 border-l-4 border-l-amber-500 shadow-sm" style="background: var(--bg-surface);">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-700/60">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 text-xl font-bold">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                                Central de Inteligência Agronômica • Infestação de Broca
+                            </h2>
+                            
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                            Regra Oficial Usina Pitangueiras (Cana-Soca): <b>Presença de 6 adultos em 30% das armadilhas amostradas</b>. Denominador estrito com recolhimentos válidos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+                    <div id="agroStatusBadge" onclick="window.openAuditoriaModal && window.openAuditoriaModal()" title="Clique para abrir a Memória de Cálculo e Auditoria" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800 shadow-xs cursor-pointer hover:opacity-90 transition">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                        <span id="agroStatusText">CRITÉRIO ATINGIDO (≥ 30%) — MANEJO RECOMENDADO</span>
+                    </div>
+
+                    <button id="btnAbrirAuditoria" type="button" class="btn-sync-filter inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold shadow-xs cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Auditoria & Rastreabilidade do Cálculo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Métricas Agronômicas Centrais -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mt-4 text-xs">
+                <!-- Métrica 1: Percentual no Critério -->
+                <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs" style="background: var(--bg-kpi);">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-tight block mb-1">
+                        % Armadilhas no Critério
+                    </span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400" id="agroPercentual">59,65%</span>
+                        <span class="text-[10px] font-bold text-slate-400">/ Meta 30%</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block" id="agroSubPerc">34 de 57 no critério</span>
+                </div>
+
+                <!-- Métrica 2: Armadilhas no Critério (Numerador) -->
+                <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs" style="background: var(--bg-kpi);">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-tight block mb-1">
+                        No Critério (≥ 6 adultos)
+                    </span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400" id="agroNumerador">34</span>
+                        <span class="text-[10px] font-bold text-slate-400">armadilhas</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block">Numerador da fórmula</span>
+                </div>
+
+                <!-- Métrica 3: Armadilhas Amostradas (Denominador) -->
+                <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs" style="background: var(--bg-kpi);">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-tight block mb-1">
+                        Amostradas (Recolhidas)
+                    </span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400" id="agroDenominador">57</span>
+                        <span class="text-[10px] font-bold text-slate-400">válidas</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block">Denominador oficial</span>
+                </div>
+
+                <!-- Métrica 4: Área dos Talhões em Foco -->
+                <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs" style="background: var(--bg-kpi);">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-tight block mb-1">
+                        Área em Foco (≥ 6)
+                    </span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400" id="agroAreaFoco">500,62</span>
+                        <span class="text-[10px] font-bold text-slate-400">ha</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block">Talhões no critério</span>
+                </div>
+
+                <!-- Métrica 5: Área Total Monitorada -->
+                <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs" style="background: var(--bg-kpi);">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-tight block mb-1">
+                        Área Total Monitorada
+                    </span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400" id="agroAreaTotal">915,97</span>
+                        <span class="text-[10px] font-bold text-slate-400">ha</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block">56 talhões auditados</span>
+                </div>
+
+                <!-- Métrica 6: Cobertura Teórica Nominal -->
+                <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-xs" style="background: var(--bg-kpi);">
+                    <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-tight block mb-1">
+                        Capacidade Nominal
+                    </span>
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-xl sm:text-2xl font-black text-teal-600 dark:text-teal-400" id="agroCoberturaNominal">2.850</span>
+                        <span class="text-[10px] font-bold text-slate-400">ha</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 mt-1 block">50 ha / armadilha (Manual)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRID EXECUTIVO DE 10 CARDS DE KPIS (RESPONSIVO: CELULAR, TABLET, NOTEBOOK, DESKTOP E TV) -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 2xl:grid-cols-10 gap-2.5 sm:gap-3.5 xl:gap-3.5">
+            
+            <!-- Card 1: Total Capturas -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between border-l-4 border-l-amber-500 min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Total Capturas">Total Capturas</span>
+                    <i class="fa-solid fa-bug text-amber-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-amber-600 dark:text-amber-400" id="kpiTotalCapturas">0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Brocas</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Total Lançamentos -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Lançamentos">Lançamentos</span>
+                    <i class="fa-solid fa-clipboard-check text-slate-400 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-slate-900 dark:text-white" id="kpiTotalLancamentos">0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Registros MapFy</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Armadilhas Instaladas -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Instalações">Instalações</span>
+                    <i class="fa-solid fa-map-pin text-emerald-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-emerald-600 dark:text-emerald-400" id="kpiInstalacoes">0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Armadilhas novas</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Armadilhas Recolhidas -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Recolhidas">Recolhidas</span>
+                    <i class="fa-solid fa-box-open text-blue-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-blue-600 dark:text-blue-400" id="kpiRecolhimentos">0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Lidas e contadas</span>
+                </div>
+            </div>
+
+            <!-- Card 5: Média Geral -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Média Geral">Média Geral</span>
+                    <i class="fa-solid fa-chart-simple text-slate-400 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-slate-800 dark:text-slate-100" id="kpiMediaGeral">0.0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Brocas/Lançam.</span>
+                </div>
+            </div>
+
+            <!-- Card 6: Média por Recolhimento -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between border-l-4 border-l-orange-500 min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Média Leitura">Média Leitura</span>
+                    <i class="fa-solid fa-calculator text-orange-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-orange-600 dark:text-orange-400" id="kpiMediaRecolhimento">0.0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Brocas/Recolhida</span>
+                </div>
+            </div>
+
+            <!-- Card 7: Média dos Positivos -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Média Posit.">Média Posit.</span>
+                    <i class="fa-solid fa-arrow-trend-up text-red-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-red-600 dark:text-red-400" id="kpiMediaPositivos">0.0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Em armadilhas >0</span>
+                </div>
+            </div>
+
+            <!-- Card 8: Maior Captura Individual -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Pico Máximo">Pico Máximo</span>
+                    <i class="fa-solid fa-circle-exclamation text-rose-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-rose-600 dark:text-rose-400" id="kpiMaiorCaptura">0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Brocas no talhão</span>
+                </div>
+            </div>
+
+            <!-- Card 9: Zerados -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Zerados">Zerados</span>
+                    <i class="fa-solid fa-circle-check text-cyan-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-cyan-600 dark:text-cyan-400" id="kpiZerados">0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5" id="kpiPercZerados">0% da base</span>
+                </div>
+            </div>
+
+            <!-- Card 10: Locais Monitorados -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title font-bold text-[11px] sm:text-xs uppercase tracking-tight text-slate-900 dark:text-white leading-tight break-words whitespace-normal line-clamp-2" title="Fazendas e Talhões Cobertos">Faz. / Talhões</span>
+                    <i class="fa-solid fa-tractor text-teal-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-teal-600 dark:text-teal-400" id="kpiLocaisMonitorados">0/0</span>
+                    <span class="text-[11px] sm:text-xs text-slate-800 dark:text-slate-200 font-semibold block leading-tight mt-0.5">Cobertura</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: RANKINGS TERRITORIAIS (FAZENDAS & TALHÕES) -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            
+            <!-- Bloco 1: Ranking por Fazenda -->
+            <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-tree text-emerald-500"></i>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Top Fazendas com Maior Captura
+                        </h3>
+                    </div>
+                    <span class="badge badge-emerald text-xs">Territorial</span>
+                </div>
+
+                <div class="h-64 mb-4">
+                    <canvas id="chartFazendas"></canvas>
+                </div>
+
+                <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                    <table class="w-full text-xs text-left">
+                        <thead class="sticky top-0 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-500">
+                            <tr>
+                                <th class="pb-2">Fazenda</th>
+                                <th class="pb-2 text-center" title="Armadilhas Soltas (Instalações)">Soltas</th>
+                                <th class="pb-2 text-center" title="Armadilhas Amostradas (Recolhimentos Válidos)">Amostr.</th>
+                                <th class="pb-2 text-center" title="Armadilhas com 6 ou mais adultos">≥6 Ad.</th>
+                                <th class="pb-2 text-right" title="% de armadilhas com ≥ 6 adultos">% Crit.</th>
+                                <th class="pb-2 text-right">Regra 30%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingFazendasBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <!-- Inserido dinamicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Ranking por Talhão (Identificação de Focos) -->
+            <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-crosshairs text-rose-500"></i>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Top Talhões com Maior Pressão de Infestação
+                        </h3>
+                    </div>
+                    <span class="badge badge-red text-xs">Focos Críticos</span>
+                </div>
+
+                <div class="h-64 mb-4">
+                    <canvas id="chartTalhoes"></canvas>
+                </div>
+
+                <div class="overflow-x-auto max-h-60 overflow-y-auto">
+                    <table class="w-full text-xs text-left">
+                        <thead class="sticky top-0 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-500">
+                            <tr>
+                                <th class="pb-2">Local (Fazenda > Talhão)</th>
+                                <th class="pb-2 text-center">Capturas</th>
+                                <th class="pb-2 text-center">Média/Recolh.</th>
+                                <th class="pb-2 text-right">Classificação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingTalhoesBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <!-- Inserido dinamicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: EVOLUÇÃO TEMPORAL & DISTRIBUIÇÃO DE GRAVIDADE -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Linha do Tempo -->
+            <div class="app-card p-5 lg:col-span-2">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-amber-500"></i>
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                            Evolução Temporal: Capturas e Lançamentos por Data
+                        </h4>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <!-- Botão de Sincronização com Filtro Global do Topo -->
+                        <button id="btnSyncGlobalFilter" type="button"
+                                class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-sm"
+                                title="Quando ativo, este gráfico e as análises obedecem ao Filtro Principal do topo. Clique para alternar para modo autônomo.">
+                            <span id="syncIcon">🔒</span>
+                            <span id="syncText">Filtro Global Ativo</span>
+                        </button>
+
+                        <!-- Botões de Período Local: Todos, 15D, 7D -->
+                        <div id="evoPeriodControls" class="inline-flex p-0.5 rounded-lg border text-xs font-semibold shadow-xs evo-period-controls" style="background: var(--bg-kpi); border-color: var(--border-color);">
+                            <button type="button" class="btn-evo-filter active" data-evo-range="ALL" title="Exibir todo o histórico da safra">Todos</button>
+                            <button type="button" class="btn-evo-filter" data-evo-range="15D" title="Últimos 15 dias corridos com medições">15D</button>
+                            <button type="button" class="btn-evo-filter" data-evo-range="7D" title="Últimos 7 dias corridos com medições">7D</button>
+                        </div>
+
+                        <div class="flex items-center gap-1 text-xs border-l pl-2 border-slate-200 dark:border-slate-700">
+                            <button id="btnTimelineDia" type="button" class="btn-timeline-toggle active">Diário</button>
+                            <button id="btnTimelineMes" type="button" class="btn-timeline-toggle">Mensal</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-64">
+                    <canvas id="chartTimeline"></canvas>
+                </div>
+            </div>
+
+            <!-- Distribuição por Faixa de Gravidade -->
+            <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-purple-500"></i>
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                            Faixas de Captura por Armadilha
+                        </h4>
+                    </div>
+                </div>
+                <div class="h-64">
+                    <canvas id="chartSeverity"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: MAPA GEOESPACIAL DE INFESTAÇÃO (ZERO CARTO, ZERO WATERMARKS) -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-amber-600 dark:text-amber-400"></i>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-wide">
+                            Mapa Geoespacial de Armadilhas e Focos de Broca
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Camada base oficial OpenStreetMap livre de taxas e marcas d'água. 100% das 116 armadilhas georreferenciadas na Usina Pitangueiras.
+                    </p>
+                </div>
+                
+                <!-- Seletor de Inteligência de Visão e Modos do Mapa -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Alternador Dinâmico: Visão por Talhão vs Visão por Fazenda -->
+                    <div id="groupVisaoModo" class="inline-flex p-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-xs">
+                        <button id="btnVisaoTalhao" type="button" class="btn-visao-modo active px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-emerald-600 text-white shadow-xs cursor-pointer" data-visao="talhao" title="Colorir shapes por talhão individual com sua respectiva taxa de positividade">
+                            <span>🌾</span>
+                            <span>Visão por Talhão</span>
+                        </button>
+                        <button id="btnVisaoFazenda" type="button" class="btn-visao-modo px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer" data-visao="fazenda" title="Colorir shapes consolidados pela fazenda inteira com sua respectiva proporção geral ponderada">
+                            <span>🏛️</span>
+                            <span>Visão por Fazenda</span>
+                        </button>
+                    </div>
+
+                    <!-- Métrica de Coloração dos Shapes -->
+                    <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
+                        <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300 pl-1.5 uppercase">Métrica:</span>
+                        <select id="selMetricaMapa" class="text-xs font-bold py-1 px-2.5 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-xs focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                            <option value="tpa">Taxa de Positividade (% Armadilhas ≥ 6 - Manual Oficial)</option>
+                            <option value="densidade_ha">Densidade Populacional (Brocas / ha Real)</option>
+                            <option value="total_machos">Capturas Totais de Machos</option>
+                        </select>
+                    </div>
+
+                    <!-- Alternador de Modos dos Pontos de Armadilha -->
+                    <div class="flex flex-wrap items-center gap-1 text-xs bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-300 dark:border-slate-700">
+                        <button id="btnMapAll" class="px-2.5 py-1 rounded-md font-semibold bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white transition cursor-pointer">Todas (116)</button>
+                        <button id="btnMapCriticos" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">Focos Críticos (>25)</button>
+                        <button id="btnMapPositivos" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">Positivos (>0)</button>
+                        <button id="btnMapZerados" class="px-2.5 py-1 rounded-md font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition cursor-pointer">Zerados / Instalação</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legenda Integrada: Pontos de Armadilha e Pressão de Infestação por Shapes -->
+            <div class="py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 my-2 space-y-2 text-xs">
+                <!-- Linha 1: Pressão dos Shapes (Talhão / Fazenda) -->
+                <div class="flex flex-wrap items-center gap-3 text-slate-700 dark:text-slate-200">
+                    <span class="font-extrabold flex items-center gap-1 text-emerald-700 dark:text-emerald-400">
+                        <i class="fa-solid fa-shapes"></i> Shapes (Talhão/Fazenda):
+                    </span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded border border-slate-300 bg-white/70"></span> Sem Amostragem</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 text-white flex items-center justify-center text-[9px] font-bold">✓</span> 0% Positivas (Zerado)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400"></span> Baixa (1-14.9%)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-orange-500"></span> Média (15-29.9%)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-600 text-white flex items-center justify-center text-[9px] font-bold">!</span> <strong>≥ 30% Limite Oficial (Pág. 61)</strong></span>
+                </div>
+
+                <!-- Linha 2: Pontos de Armadilha -->
+                <div class="flex flex-wrap items-center gap-3 text-slate-600 dark:text-slate-300 border-t border-slate-200/60 dark:border-slate-700/60 pt-1.5">
+                    <span class="font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                        <i class="fa-solid fa-location-dot"></i> Armadilhas de Campo:
+                    </span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Instalação (0)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span> Recolh. Zerado (0)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span> Baixa (1-10)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Média (11-25)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Foco Crítico (>25)</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap mb-2">
+                <!-- Botão de Sincronização Autônoma do Mapa com Filtro Principal -->
+                <button id="btnToggleMapSyncFilter" type="button"
+                        class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-sm"
+                        title="Quando ativo, o mapa plota todos os pontos do Filtro Principal do topo. Clique para alternar para modo autônomo.">
+                    <span id="mapSyncIcon">🔒</span>
+                    <span id="mapSyncText">Filtro Global Ativo</span>
+                </button>
+
+                <!-- Botões de Período Autônomo do Mapa: Todos, 15D, 7D -->
+                <div id="mapPeriodControls" class="inline-flex p-0.5 rounded-lg border text-xs font-semibold shadow-xs bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700">
+                    <button type="button" class="btn-map-filter active px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-white bg-emerald-600 shadow-xs cursor-pointer" data-map-range="ALL" title="Exibir todo o histórico do mapa">Todos</button>
+                    <button type="button" class="btn-map-filter px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer" data-map-range="15D" title="Últimos 15 dias com medições">15D</button>
+                    <button type="button" class="btn-map-filter px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 cursor-pointer" data-map-range="7D" title="Últimos 7 dias com medições">7D</button>
+                </div>
+            </div>
+            <!-- Container do Mapa Leaflet -->
+            <div id="mapContainer" class="w-full h-[450px] rounded-lg mt-3 z-0"></div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO: ANÁLISE POR RESPONSÁVEL TÉCNICO -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-users-viewfinder text-indigo-500"></i>
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                        Acompanhamento da Equipe Técnica de Monitoramento
+                    </h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="containerResponsaveis">
+                <!-- Cards de responsáveis inseridos via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO: TABELA ANALÍTICA DE ARMADILHAS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                        Histórico Analítico de Inspeções de Armadilha
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5" id="tableRecordCount">Mostrando 116 de 116 registros</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="document.getElementById('btnExportExcel')?.click()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-excel"></i> <span>Exportar Excel</span>
+                    </button>
+                    <button type="button" onclick="document.getElementById('btnExportCSV')?.click()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-csv"></i> <span>CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabela com scroll horizontal -->
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Data</th>
+                            <th>Etapa</th>
+                            <th>Fazenda</th>
+                            <th>Talhão</th>
+                            <th>Área Fazenda (ha)</th>
+                            <th>Densidade (b/ha)</th>
+                            <th>Local Completo</th>
+                            <th>Qtd. Brocas</th>
+                            <th>Faixa Gravidade</th>
+                            <th>Responsável Lançamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaBroca">
+                        <!-- Linhas geradas dinamicamente via dashboard.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginação -->
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs">
+                <span id="pageInfo" class="text-slate-500 font-medium">Página 1 de 1</span>
+                <div class="flex items-center gap-1.5">
+                    <button id="prevPage" class="px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition">Anterior</button>
+                    <button id="nextPage" class="px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition">Próxima</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO: AUDITORIA E CONFIABILIDADE DA BASE DE DADOS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5 mb-10">
+        <div class="app-card p-5 border-l-4 border-l-amber-500">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wide flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass-chart text-amber-500"></i> Auditoria da Base MapFy e Regras de Negócio de Broca
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+                
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                        <i class="fa-solid fa-circle-nodes text-emerald-500 mr-1"></i> Ciclo de Armadilha: Instalação vs Recolhimento
+                    </span>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        A armadilha com feromônio atrai mariposas adultas durante o ciclo de campo. Nos 59 registros de <b>INSTALAÇÃO</b>, a contagem de capturas é naturalmente <b>0</b>. As <b>906 brocas</b> capturadas resultam exclusivamente dos 57 <b>RECOLHIMENTOS</b>.
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                        <i class="fa-solid fa-scale-balanced text-amber-500 mr-1"></i> Correlação Instalações × Recolhimentos
+                    </span>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Pareamento automático entre armadilhas instaladas e recolhimentos por talhão, combinado à densidade por hectare da Fazenda (<code>0 = Excelente</code>, <code>1–6 = Baixo</code>, <code>7–14 = Médio</code>, <code>≥15 = Altíssimo</code>).
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                        <i class="fa-solid fa-shield-check text-blue-500 mr-1"></i> Integridade dos Talhões e GPS
+                    </span>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        100% dos registros possuem pares Fazenda > Talhão auditados e coordenadas geográficas válidas dentro dos limites territoriais da Usina Pitangueiras.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DETALHES DO LANÇAMENTO -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-700">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white" id="modalTitle">Armadilha Detalhada</h3>
+                </div>
+                <button id="modalCloseBtn" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="p-5 space-y-4 text-xs" id="modalBody">
+                <!-- Conteúdo gerado dinamicamente -->
+            </div>
+            
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700 flex justify-end">
+                <button id="modalCloseBottomBtn" class="px-4 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 font-semibold text-xs transition">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MODAL DE AUDITORIA E RASTREABILIDADE AGRONÔMICA -->
+    <div id="modalAuditoria" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Header do Modal -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-base">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">
+                            Memória de Cálculo e Auditoria Agronômica de Infestação
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Conformidade com a Página 61 do Manual Técnico da Usina Pitangueiras
+                        </p>
+                    </div>
+                </div>
+                <button id="modalAuditoriaCloseBtn" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Corpo do Modal com Scroll -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-xs flex-1">
+                <!-- Fórmula e Exemplo -->
+                <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100 block mb-2 uppercase tracking-wide">
+                        <i class="fa-solid fa-square-root-variable text-emerald-500 mr-1.5"></i> Fórmula Oficial do Manual (Cana-Soca)
+                    </span>
+                    <div class="p-3 rounded-lg bg-white dark:bg-slate-900 font-mono text-center text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/60">
+                        Percentual de Infestação = ( Armadilhas com ≥ 6 adultos / Total de Armadilhas Válidas Amostradas ) × 100
+                    </div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed" id="auditoriaExplicacao">
+                        <!-- Preenchido dinamicamente -->
+                    </p>
+                </div>
+
+                <!-- Resumo dos Números Auditados -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Numerador (≥ 6)</span>
+                        <span class="text-xl font-black text-rose-600 dark:text-rose-400" id="auditNumVal">34</span>
+                        <span class="text-[10px] text-slate-500 block">Positivas no critério</span>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Denominador</span>
+                        <span class="text-xl font-black text-blue-600 dark:text-blue-400" id="auditDenVal">57</span>
+                        <span class="text-[10px] text-slate-500 block">Recolhimentos válidos</span>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Excluídos</span>
+                        <span class="text-xl font-black text-amber-600 dark:text-amber-400" id="auditExcVal">59</span>
+                        <span class="text-[10px] text-slate-500 block">Instalações em campo</span>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Percentual Real</span>
+                        <span class="text-xl font-black text-emerald-600 dark:text-emerald-400" id="auditPercVal">59,65%</span>
+                        <span class="text-[10px] text-slate-500 block">Limite de Manejo: 30%</span>
+                    </div>
+                </div>
+
+                <!-- Abas da Tabela de Auditoria -->
+                <div>
+                    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-700 pb-2 mb-3">
+                        <button id="tabBtnNum" type="button" onclick="window.switchAuditTab && window.switchAuditTab('numerador')" class="px-3 py-1.5 rounded-lg font-bold text-xs bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 transition cursor-pointer">
+                            Armadilhas no Critério (<span id="auditTabNumCount">34</span>)
+                        </button>
+                        <button id="tabBtnDen" type="button" onclick="window.switchAuditTab && window.switchAuditTab('denominador')" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                            Denominador Completo (<span id="auditTabDenCount">57</span>)
+                        </button>
+                        <button id="tabBtnExc" type="button" onclick="window.switchAuditTab && window.switchAuditTab('excluidos')" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                            Excluídos e Justificativas (<span id="auditTabExcCount">59</span>)
+                        </button>
+                    </div>
+
+                    <!-- Conteúdo das Abas -->
+                    <div id="auditTabContent" class="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <!-- Tabela preenchida dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer do Modal -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/50">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                    Última sincronização: 14/11/2026 • Safra 2026
+                </span>
+                <button id="modalAuditoriaBottomCloseBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 font-bold text-xs text-slate-800 dark:text-white transition">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MASTER: GESTÃO DE ÁREAS E PARÂMETROS AGRONÔMICOS -->
+    <div id="modalAreaParams" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden">
+            <!-- Header do Modal -->
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/50">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight flex items-center gap-2">
+                            <span>Gestão de Áreas e Parâmetros Agronômicos</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">Manual Pág. 61-62</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Cadastro territorial de parcelas, consolidação automática de talhões/fazendas e parâmetros de infestação.
+                        </p>
+                    </div>
+                </div>
+                <button id="modalAreaParamsCloseBtn" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Abas do Modal -->
+            <div class="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex gap-2 flex-wrap">
+                <button id="tabBtnTerritorio" type="button" class="tab-btn-master active px-4 py-2 font-bold text-xs border-b-2 border-emerald-600 text-emerald-600 dark:text-emerald-400 transition cursor-pointer">
+                    <i class="fa-solid fa-map-location-dot mr-1.5"></i> Cadastro Territorial & Parcelas
+                </button>
+                <button id="tabBtnParametros" type="button" class="tab-btn-master px-4 py-2 font-semibold text-xs border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-sliders mr-1.5"></i> Parâmetros Entomológicos & Manual
+                </button>
+                <button id="tabBtnAuditoriaTerritorio" type="button" class="tab-btn-master px-4 py-2 font-semibold text-xs border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Histórico de Auditoria (<span id="auditCountBadge">0</span>)
+                </button>
+            </div>
+
+            <!-- Conteúdo das Abas (Scrollável) -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-xs flex-1">
+                
+                <!-- ABA 1: CADASTRO TERRITORIAL & PARCELAS -->
+                <div id="contentTabTerritorio" class="space-y-4">
+                    <!-- Cards de Resumo Territorial -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Área Total Cadastrada</span>
+                            <span class="text-xl font-black text-emerald-600 dark:text-emerald-400" id="statAreaTotal">0 ha</span>
+                            <span class="text-[10px] text-slate-500 block">Soma consolidada</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Fazendas Mapeadas</span>
+                            <span class="text-xl font-black text-slate-800 dark:text-white" id="statTotalFazendas">0</span>
+                            <span class="text-[10px] text-slate-500 block">Unidades agrícolas</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Talhões Cadastrais</span>
+                            <span class="text-xl font-black text-slate-800 dark:text-white" id="statTotalTalhoes">0</span>
+                            <span class="text-[10px] text-slate-500 block">Talhões únicos</span>
+                        </div>
+                        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                            <span class="text-[10px] text-slate-400 uppercase font-bold block">Parcelas Customizadas</span>
+                            <span class="text-xl font-black text-amber-600 dark:text-amber-400" id="statTotalParcelas">0</span>
+                            <span class="text-[10px] text-slate-500 block">Subdivisões de área</span>
+                        </div>
+                    </div>
+
+                    <!-- Card de Destaque Homologado: Sítio Benvinda (Fazenda 54401) -->
+                    <div class="p-4 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30">
+                        <div class="flex items-center justify-between flex-wrap gap-2 mb-2 pb-2 border-b border-emerald-200 dark:border-emerald-800/80">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">â­</span>
+                                <h4 class="font-extrabold text-sm text-emerald-900 dark:text-emerald-200">
+                                    Caso de Referência Homologado: Fazenda 54401 — SÍTIO BENVINDA (Zona 3)
+                                </h4>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Consolidação Oficial Auditada</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800/60">
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">Talhão 1 (2 parcelas)</span>
+                                <div class="text-slate-600 dark:text-slate-400 mt-1">Parcela 1A: <b>6,83 ha</b> + Parcela 1B: <b>17,42 ha</b></div>
+                                <div class="font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 text-sm">Área Consolidada: 24,25 ha</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800/60">
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">Talhão 2 (2 parcelas)</span>
+                                <div class="text-slate-600 dark:text-slate-400 mt-1">Parcela 2A: <b>4,34 ha</b> + Parcela 2B: <b>2,06 ha</b></div>
+                                <div class="font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 text-sm">Área Consolidada: 6,40 ha</div>
+                            </div>
+                            <div class="p-2.5 rounded-lg bg-white dark:bg-slate-800 border border-emerald-200 dark:border-emerald-800/60 flex flex-col justify-between">
+                                <span class="font-bold text-slate-700 dark:text-slate-300 block">Área Total do Sítio Benvinda</span>
+                                <div class="text-slate-500 dark:text-slate-400 text-[11px]">Soma exata dos 2 talhões consolidados</div>
+                                <div class="font-black text-base text-emerald-700 dark:text-emerald-300">30,65 ha</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Ações e Filtro de Parcelas -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
+                        <div class="relative flex-1">
+                            <input id="inputBuscaParcelas" type="text" placeholder="Buscar por código de fazenda, nome ou talhão..."
+                                   class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-white placeholder-slate-400 text-xs shadow-xs focus:ring-2 focus:ring-emerald-500">
+                            <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-400 text-xs"></i>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button id="btnNovaParcela" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1 cursor-pointer">
+                                <i class="fa-solid fa-plus"></i> Nova Parcela
+                            </button>
+                            <button id="btnExportarJson" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-300 dark:border-slate-700 transition cursor-pointer" title="Exportar backup JSON">
+                                <i class="fa-solid fa-download"></i> JSON
+                            </button>
+                            <button id="btnExportarCsv" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-300 dark:border-slate-700 transition cursor-pointer" title="Exportar planilha CSV">
+                                <i class="fa-solid fa-file-csv"></i> CSV
+                            </button>
+                            <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs border border-slate-300 dark:border-slate-700 transition cursor-pointer inline-flex items-center gap-1" title="Importar arquivo JSON ou CSV">
+                                <i class="fa-solid fa-upload"></i> Importar
+                                <input id="fileImportTerritorio" type="file" accept=".json,.csv" class="hidden">
+                            </label>
+                            <button id="btnResetPadraoTerritorio" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-semibold text-xs border border-rose-300 dark:border-rose-800 transition cursor-pointer" title="Restaurar semente auditada">
+                                <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Formulário Inline de Nova Parcela / Edição (Oculto por padrão) -->
+                    <div id="formParcelaContainer" class="hidden p-4 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-slate-50 dark:bg-slate-800/80 space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-700">
+                            <h4 id="formParcelaTitle" class="font-bold text-xs uppercase tracking-wide text-emerald-800 dark:text-emerald-300">Cadastrar Nova Parcela Agronômica</h4>
+                            <button id="btnCancelarFormParcela" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer">✕</button>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-6 gap-3">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Cód. Fazenda *</label>
+                                <input id="inpFormFazenda" type="text" placeholder="Ex: 54401" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nome Fazenda / Sítio</label>
+                                <input id="inpFormNomeFaz" type="text" placeholder="Ex: SÍTIO BENVINDA" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Zona</label>
+                                <input id="inpFormZona" type="number" min="1" max="20" value="3" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Nº Talhão *</label>
+                                <input id="inpFormTalhao" type="text" placeholder="Ex: 1" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Área (ha) *</label>
+                                <input id="inpFormArea" type="number" step="0.01" min="0.01" placeholder="Ex: 17.42" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold text-emerald-600">
+                            </div>
+                        </div>
+                        <input id="inpFormParcelaId" type="hidden">
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button id="btnSalvarParcela" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                                Salvar Parcela
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de Parcelas Cadastradas -->
+                    <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl max-h-80 overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase sticky top-0 shadow-xs">
+                                <tr>
+                                    <th class="p-2.5">ID Parcela</th>
+                                    <th class="p-2.5">Fazenda</th>
+                                    <th class="p-2.5">Zona</th>
+                                    <th class="p-2.5">Talhão</th>
+                                    <th class="p-2.5 text-right">Área Real (ha)</th>
+                                    <th class="p-2.5">Origem</th>
+                                    <th class="p-2.5">Situação</th>
+                                    <th class="p-2.5 text-center">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaParcelasBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-800 dark:text-slate-200 font-mono">
+                                <!-- Preenchido dinamicamente via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ABA 2: PARÂMETROS TÉCNICOS & ENTOMOLOGIA -->
+                <div id="contentTabParametros" class="hidden space-y-4">
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60">
+                        <h4 class="font-bold text-xs uppercase tracking-wide text-slate-800 dark:text-slate-100 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-book text-amber-500"></i>
+                            Regra Oficial do Manual Técnico Agronômico (Páginas 61 e 62)
+                        </h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Bloco Cana Soca -->
+                            <div class="p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-extrabold text-xs text-slate-900 dark:text-white">🌱 Manejo em Cana Soca</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Pág. 61</span>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">
+                                    "Para o controle de broca em cana soca, considera-se a <b>presença de 6 adultos em 30% das armadilhas amostradas</b>."
+                                </p>
+                                <div class="mt-2 text-[10px] text-slate-500">
+                                    • Mínimo de adultos por armadilha positiva: <b>6</b><br>
+                                    • Limite técnico oficial de armadilhas positivas: <b>30,0%</b><br>
+                                    • Ciclo de permanência: <b>3 a 4 dias no campo</b>; reinstalar deltas <b>7 dias depois</b> se sem evidências (Pág. 62).
+                                </div>
+                            </div>
+
+                            <!-- Bloco Plantio -->
+                            <div class="p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-extrabold text-xs text-slate-900 dark:text-white">🚜 Manejo em Plantio</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Pág. 61</span>
+                                </div>
+                                <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">
+                                    "Mínimo de <b>1 armadilha a cada 50 ha</b>. Considerar <b>mais de 6 mariposas por armadilha</b> para liberação de Trichogramma, iniciando 7 dias após a amostragem."
+                                </p>
+                                <div class="mt-2 text-[10px] text-slate-500">
+                                    • Densidade mínima nominal: <b>1 armadilha a cada 50 hectares</b><br>
+                                    • Critério de liberação: <b>> 6 mariposas por armadilha</b><br>
+                                    • Início da liberação de parasitoides: <b>7 dias após a amostragem</b>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuração Interativa de Manejo -->
+                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 space-y-3">
+                        <h4 class="font-bold text-xs uppercase tracking-wide text-slate-800 dark:text-slate-100">
+                            Configuração do Modelo de Cálculo Atual
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Tipo de Manejo</label>
+                                <select id="selManejoConfig" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold cursor-pointer">
+                                    <option value="soca">Cana Soca (Oficial Usina Pitangueiras)</option>
+                                    <option value="plantio">Plantio (1 armadilha / 50 ha + Trichogramma)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Mínimo de Adultos por Armadilha Positiva</label>
+                                <input id="inpMinAdultosConfig" type="number" min="1" max="50" value="6" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold">
+                                <span class="text-[9.5px] text-slate-400 mt-0.5 block">Padrão Soca: 6 • Plantio: > 6</span>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">Limite Oficial de Positividade</label>
+                                <div class="px-2.5 py-1.5 rounded-md bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-white text-xs font-extrabold flex items-center justify-between">
+                                    <span>30,0% das Armadilhas</span>
+                                    <span class="text-[9px] bg-emerald-600 text-white px-1.5 py-0.5 rounded">Protegido</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Modo Simulação Separado -->
+                        <div class="pt-3 border-t border-slate-200 dark:border-slate-700/80">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <label class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input id="chkModoSimulacao" type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 cursor-pointer">
+                                    <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">Ativar Modo Simulação (Hipotético)</span>
+                                </label>
+                                <div id="containerSimulacaoInputs" class="hidden items-center gap-2">
+                                    <span class="text-[11px] text-slate-500">Limite Simulado:</span>
+                                    <input id="inpLimiteSimulacao" type="number" step="0.5" min="1" max="100" value="30.0" class="w-20 px-2 py-1 rounded border border-amber-400 bg-amber-50 text-amber-900 font-bold text-xs">
+                                    <span class="text-[11px] font-bold text-amber-600">%</span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">
+                                O modo simulação permite testar cenários hipotéticos sem alterar o resultado oficial de 30% determinado pelo Manual Técnico.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 3: HISTÓRICO DE AUDITORIA -->
+                <div id="contentTabAuditoriaTerritorio" class="hidden space-y-3">
+                    <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl max-h-80 overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase sticky top-0">
+                                <tr>
+                                    <th class="p-2.5">Data / Hora</th>
+                                    <th class="p-2.5">Usuário</th>
+                                    <th class="p-2.5">Ação</th>
+                                    <th class="p-2.5">Fazenda</th>
+                                    <th class="p-2.5">Detalhes da Alteração</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaAuditoriaTerritorioBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">
+                                <!-- Preenchido dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer do Modal -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/80 dark:bg-slate-800/50">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                    Usina Pitangueiras • Base Territorial Cadastral • Safra 2026
+                </span>
+                <button id="modalAreaParamsBottomCloseBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 font-bold text-xs text-slate-800 dark:text-white transition cursor-pointer">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="js/data.js?v=2026.11.14_v2"></script>
+    <script src="../common/js/agronomic_territory.js?v=2026.11.14_v2"></script>
+    <script src="js/broca_engine.js?v=2026.1203.1"></script>
+    <!-- Motor Central Unificado de Mapas Pitangueiras -->
+    <script src="../Maps/pitangueiras_map_core.js?v=2026.11.16"></script>
+    <script src="js/dashboard.js?v=2026.1203.1"></script>
+    <script src="../Maps/pitangueiras_shapes_data.js"></script>
+    <script src="../common/js/map_shapes_layer.js?v=2026.1202.3"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1203.1"></script>
+    <style>
+      @keyframes brocaPulseBorder {
+        0%, 100% { box-shadow: inset 0 0 0 1.5px rgba(239, 68, 68, 0.75), 0 0 8px rgba(239, 68, 68, 0.25); background-color: rgba(239, 68, 68, 0.06); }
+        50% { box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.25), 0 0 2px rgba(239, 68, 68, 0.08); background-color: rgba(239, 68, 68, 0.02); }
+      }
+      tr.broca-row-alert-pulse {
+        animation: brocaPulseBorder 2.2s ease-in-out infinite;
+      }
+      .dark .leaflet-popup-content-wrapper,
+      .dark .leaflet-popup-content-wrapper > div,
+      .dark .leaflet-popup-content-wrapper .leaflet-popup-content { color: #ffffff !important; }
+      .dark .leaflet-popup-content-wrapper div[style*="background"] *,
+      .dark .leaflet-popup-content-wrapper div[style*="background"] {
+        color: #0f172a !important;
+      }
+      .dark .leaflet-popup-content-wrapper > div > div:first-child,
+      .dark .leaflet-popup-content-wrapper > div > div:first-child * {
+        color: #ffffff !important;
+      }
+    </style>
+    <style id="mapfy-filter-perfection">
+      #filterSection { display: flex !important; flex-direction: column !important; gap: 14px !important; }
+      #filterSection > div:first-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; width: 100% !important; }
+      #filterSection > div:first-child > div:last-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important; }
+      #filterSection button#btnExportExcel,
+      #filterSection button#btnExportCSV,
+      #filterSection button#btnResetFilters,
+      #filterSection button[id*="PDF"],
+      #filterSection button[id*="pdf"],
+      #filterSection button[onclick*="reload"] {
+        height: 40px !important;
+        min-width: 110px !important;
+        padding: 0 14px !important;
+        border-radius: 10px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        line-height: 1 !important;
+      }
+      #filterSection > div:has(#filterDataInicio) {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+        gap: 12px !important;
+        width: 100% !important;
+      }
+      #filterSection > div:has(#filterDataInicio) select,
+      #filterSection > div:has(#filterDataInicio) input {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+    </style>
+</body>
+</html>
+

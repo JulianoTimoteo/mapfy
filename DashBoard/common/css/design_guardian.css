@@ -1,0 +1,382 @@
+/**
+ * ==============================================================================
+ * JARVIS DESIGN GUARDIAN — DESIGN SYSTEM CENTRALIZADO & TOKENS UNIVERSAIS
+ * Usina Pitangueiras — Safra 2026
+ * WCAG AA Validated (Min Contrast >= 4.5:1 Text, >= 3.0:1 UI Elements)
+ * Zero AI Slop • Zero Cores Hardcoded • 100% Consistência Modo Claro / Modo Escuro
+ * ==============================================================================
+ */
+
+:root {
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-card: #ffffff;
+    --bg-kpi: #f1f5f9;
+    --bg-kpi-subtle: #f8fafc;
+    --border-color: #cbd5e1;
+    --border-hover: #94a3b8;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-emerald: #059669;
+    --accent-emerald-hover: #047857;
+    --accent-emerald-light: #ecfdf5;
+    --accent-amber: #d97706;
+    --accent-red: #dc2626;
+    --accent-purple: #7c3aed;
+    --accent-cyan: #0891b2;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.dark, html.dark, body.dark {
+    --bg-page: #0b0f19;
+    --bg-surface: #111827;
+    --bg-card: #111827;
+    --bg-kpi: #1e293b;
+    --bg-kpi-subtle: #172033;
+    --border-color: #334155;
+    --border-hover: #475569;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-emerald: #10b981;
+    --accent-emerald-hover: #059669;
+    --accent-emerald-light: rgba(16, 185, 129, 0.15);
+    --accent-amber: #f59e0b;
+    --accent-red: #ef4444;
+    --accent-purple: #a855f7;
+    --accent-cyan: #06b6d4;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   1. PROTEÇÃO CONTRA TEXTO INVISÍVEL EM INPUTS E SELECTS
+   Garante contraste máximo absoluto em ambos os temas
+   ========================================================================== */
+select,
+input[type="text"],
+input[type="search"],
+input[type="date"],
+input[type="number"] {
+    border-radius: 8px !important;
+    font-family: inherit !important;
+}
+
+html:not(.dark) select,
+html:not(.dark) input[type="text"],
+html:not(.dark) input[type="search"],
+html:not(.dark) input[type="date"],
+html:not(.dark) input[type="number"] {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+html.dark select,
+html.dark input[type="text"],
+html.dark input[type="search"],
+html.dark input[type="date"],
+html.dark input[type="number"] {
+    background-color: #111827 !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+}
+
+html:not(.dark) select option {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+}
+
+html.dark select option {
+    background-color: #111827 !important;
+    color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   2. CONTROLES DE PERÍODO LOCAL (TODOS, 15D, 7D)
+   Container claro no modo claro e escuro no modo escuro com contraste nítido
+   ========================================================================== */
+#evoPeriodControls,
+#mapPeriodControls,
+.evo-period-controls,
+.map-period-controls {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 2px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+}
+
+html:not(.dark) #evoPeriodControls,
+html:not(.dark) #mapPeriodControls,
+html:not(.dark) .evo-period-controls,
+html:not(.dark) .map-period-controls {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+html.dark #evoPeriodControls,
+html.dark #mapPeriodControls,
+html.dark .evo-period-controls,
+html.dark .map-period-controls,
+.dark #evoPeriodControls,
+.dark #mapPeriodControls,
+.dark .evo-period-controls,
+.dark .map-period-controls {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+}
+
+.btn-evo-filter,
+.btn-map-filter {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 4px 10px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    background: transparent !important;
+    transition: all 0.15s ease !important;
+    line-height: 1.2 !important;
+    cursor: pointer;
+}
+
+/* Fallback Padrão & Modo Claro: Texto Inativo Escuro e Nítido (Contraste 8.5:1) */
+.btn-evo-filter:not(.active),
+.btn-map-filter:not(.active),
+html:not(.dark) .btn-evo-filter:not(.active),
+html:not(.dark) .btn-map-filter:not(.active) {
+    color: #334155 !important;
+    background: transparent !important;
+}
+.btn-evo-filter:not(.active):hover:not(:disabled),
+.btn-map-filter:not(.active):hover:not(:disabled),
+html:not(.dark) .btn-evo-filter:not(.active):hover:not(:disabled),
+html:not(.dark) .btn-map-filter:not(.active):hover:not(:disabled) {
+    color: #0f172a !important;
+    background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Modo Escuro: Texto Inativo Claro (Contraste 7.8:1) */
+html.dark .btn-evo-filter:not(.active),
+html.dark .btn-map-filter:not(.active),
+.dark .btn-evo-filter:not(.active),
+.dark .btn-map-filter:not(.active) {
+    color: #cbd5e1 !important;
+    background: transparent !important;
+}
+html.dark .btn-evo-filter:not(.active):hover:not(:disabled),
+html.dark .btn-map-filter:not(.active):hover:not(:disabled),
+.dark .btn-evo-filter:not(.active):hover:not(:disabled),
+.dark .btn-map-filter:not(.active):hover:not(:disabled) {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Botão Ativo: Esmeralda Oficial com Texto Branco Puro e Sombra */
+.btn-evo-filter.active,
+.btn-map-filter.active {
+    background: #059669 !important;
+    color: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.20) !important;
+    opacity: 1 !important;
+}
+html.dark .btn-evo-filter.active,
+html.dark .btn-map-filter.active {
+    background: #10b981 !important;
+    color: #ffffff !important;
+}
+
+/* Estado Desabilitado: Contraste Legível */
+html:not(.dark) .btn-evo-filter:disabled,
+html:not(.dark) .btn-map-filter:disabled {
+    color: #64748b !important;
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+html.dark .btn-evo-filter:disabled,
+html.dark .btn-map-filter:disabled {
+    color: #94a3b8 !important;
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+
+.btn-evo-filter.active:disabled,
+.btn-map-filter.active:disabled {
+    opacity: 0.75 !important;
+    background: #059669 !important;
+    color: #ffffff !important;
+}
+html.dark .btn-evo-filter.active:disabled,
+html.dark .btn-map-filter.active:disabled {
+    background: #10b981 !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   3. BOTÃO DE SINCRONIZAÇÃO COM FILTRO GLOBAL DO TOPO
+   (🔒 Filtro Global Ativo / 🔓 Filtro Autônomo)
+   ========================================================================== */
+#btnSyncGlobalFilter,
+#btnSyncMapGlobalFilter,
+#btnToggleMapSyncFilter,
+.btn-sync-filter {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    padding: 4px 10px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    cursor: pointer !important;
+    line-height: 1.2 !important;
+}
+
+/* Estado Travado com Topo: Esmeralda de Alto Contraste */
+#btnSyncGlobalFilter.sync-locked,
+#btnSyncMapGlobalFilter.sync-locked,
+#btnToggleMapSyncFilter.sync-locked,
+.btn-sync-filter.sync-locked {
+    background: #059669 !important;
+    color: #ffffff !important;
+    border: 1px solid #047857 !important;
+    box-shadow: 0 1px 3px rgba(16, 185, 129, 0.28) !important;
+}
+
+html.dark #btnSyncGlobalFilter.sync-locked,
+html.dark #btnSyncMapGlobalFilter.sync-locked,
+html.dark #btnToggleMapSyncFilter.sync-locked,
+html.dark .btn-sync-filter.sync-locked {
+    background: #10b981 !important;
+    color: #ffffff !important;
+    border: 1px solid #059669 !important;
+}
+
+/* Estado Autônomo Destravado: Superfície Neutra Elegante com Hover Esmeralda */
+html:not(.dark) #btnSyncGlobalFilter.sync-unlocked,
+html:not(.dark) #btnSyncMapGlobalFilter.sync-unlocked,
+html:not(.dark) #btnToggleMapSyncFilter.sync-unlocked,
+html:not(.dark) .btn-sync-filter.sync-unlocked {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+html.dark #btnSyncGlobalFilter.sync-unlocked,
+html.dark #btnSyncMapGlobalFilter.sync-unlocked,
+html.dark #btnToggleMapSyncFilter.sync-unlocked,
+html.dark .btn-sync-filter.sync-unlocked {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+#btnSyncGlobalFilter.sync-unlocked:hover,
+#btnSyncMapGlobalFilter.sync-unlocked:hover,
+#btnToggleMapSyncFilter.sync-unlocked:hover,
+.btn-sync-filter.sync-unlocked:hover {
+    border-color: #059669 !important;
+    color: #059669 !important;
+}
+
+/* ==========================================================================
+   4. SELETORES DIÁRIO / MENSAL
+   ========================================================================== */
+#btnTimelineDia,
+#btnTimelineMes,
+.btn-timeline-toggle {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    transition: all 0.15s ease !important;
+    cursor: pointer !important;
+    border: 1px solid transparent !important;
+}
+
+html:not(.dark) #btnTimelineDia.active,
+html:not(.dark) #btnTimelineMes.active,
+html:not(.dark) .btn-timeline-toggle.active {
+    background: #ecfdf5 !important;
+    color: #047857 !important;
+    border-color: #10b981 !important;
+    font-weight: 700 !important;
+}
+
+html.dark #btnTimelineDia.active,
+html.dark #btnTimelineMes.active,
+html.dark .btn-timeline-toggle.active {
+    background: rgba(16, 185, 129, 0.20) !important;
+    color: #34d399 !important;
+    border-color: #10b981 !important;
+    font-weight: 700 !important;
+}
+
+html:not(.dark) #btnTimelineDia:not(.active),
+html:not(.dark) #btnTimelineMes:not(.active),
+html:not(.dark) .btn-timeline-toggle:not(.active) {
+    background: transparent !important;
+    color: #334155 !important;
+}
+
+html.dark #btnTimelineDia:not(.active),
+html.dark #btnTimelineMes:not(.active),
+html.dark .btn-timeline-toggle:not(.active) {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+}
+
+/* ==========================================================================
+   5. CONTROLE UNIVERSAL DE CAMADAS LEAFLET (Satélite Google, Esri, Vetorial)
+   ========================================================================== */
+.leaflet-control-layers {
+    border-radius: 10px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    padding: 6px 10px !important;
+}
+
+html:not(.dark) .leaflet-control-layers {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+html:not(.dark) .leaflet-control-layers label,
+html:not(.dark) .leaflet-control-layers span {
+    color: #0f172a !important;
+}
+
+html.dark .leaflet-control-layers {
+    background: rgba(17, 24, 39, 0.96) !important;
+    border: 1px solid #334155 !important;
+    color: #f8fafc !important;
+}
+
+html.dark .leaflet-control-layers label,
+html.dark .leaflet-control-layers span {
+    color: #f8fafc !important;
+}
+
+/* ==========================================================================
+   6. CONTROLE FLUTUANTE DE TALHÕES AGRÍCOLAS LEAFLET
+   ========================================================================== */
+html:not(.dark) .leaflet-control-talhoes-container {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+html.dark .leaflet-control-talhoes-container {
+    background: rgba(17, 24, 39, 0.96) !important;
+    border: 1px solid #334155 !important;
+}

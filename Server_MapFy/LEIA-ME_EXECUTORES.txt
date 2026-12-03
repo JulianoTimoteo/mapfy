@@ -1,0 +1,55 @@
+===============================================================================
+           MAPFY 2026 - GUIA DE EXECUTORES PORTATEIS (100% AUTONOMO)
+===============================================================================
+
+ESTRUTURA DE ARQUIVOS (RAIZ DA PASTA OU DO PENDRIVE):
+Fora da pasta 'server', ficam APENAS os 6 executores e este guia.
+Use os arquivos .bat atualizados para iniciar/parar os servicos. Os arquivos .exe
+precompilados podem conter o fluxo antigo e nao devem ser usados para inicializacao.
+
+  [1] 1_INICIAR_SERVIDOR_24_7.bat
+      Instala/inicia a tarefa oculta MapFyBackground, acionada ao entrar na conta Windows.
+      Inicia servidor, extracao periodica e Sentinel pelo mesmo supervisor.
+
+  [2] 2_INICIAR_SENTINEL_AGENT.bat
+      Garante a mesma tarefa e supervisor; nao cria um processo Sentinel duplicado.
+      O agente Sentinel depende de MAPFY_SENTINEL_URL configurado em server\.env.
+
+  [3] 3_INICIAR_EXTRATOR.bat
+      Garante a mesma tarefa e supervisor; a extracao e executada pelo ciclo do servidor.
+
+  [4] 4_EXECUTAR_TESTES.bat
+      Executa a bateria de testes automatizados de integridade, API,
+      telemetria, mapas geoespaciais e extrator com relatorio na tela.
+
+  [5] 5_STATUS_SERVICOS.bat
+      Exibe o painel de saude do servidor e do Sentinel, verificando se a porta 8000
+      esta respondendo OK, se os processos estao ativos e as ultimas linhas de log.
+
+  [6] 6_PARAR_SERVICOS.bat
+      Desativa a inicializacao automatica e solicita o encerramento do supervisor,
+      servidor e Sentinel.
+
+  [SENTINEL v2 - TELEGRAM E OBSERVABILIDADE 24/7]
+  - REGISTRAR_SENTINEL_INICIALIZACAO.bat
+      Registra o Sentinel v2 no Agendador de Tarefas do Windows para iniciar
+      automaticamente com o sistema, 100% em segundo plano (sem janela).
+  - INICIAR_SENTINEL_SEGUNDO_PLANO.bat
+      Inicia o Sentinel v2 em segundo plano imediatamente via pythonw.
+  - STATUS_SENTINEL.bat
+      Mostra se o Sentinel v2 esta ativo na porta 8765 e responde ao Telegram.
+  - PARAR_SENTINEL.bat
+      Encerra o processo do Sentinel v2 em segundo plano.
+
+===============================================================================
+FUNCIONAMENTO EM COMPUTADORES SEM PYTHON INSTALADO:
+===============================================================================
+- Este pacote contem um Runtime Python 3.12 Portatil completo integrado dentro
+  da pasta 'server\runtime\'.
+- Nao e necessario instalar Python, Git, nem configurar variaveis de ambiente
+  no computador onde o MapFy for executado.
+- Os executores (.exe e .bat) detectam automaticamente o runtime embutido e
+  executam 100% de forma isolada, autonoma e transparente.
+- A inicializacao automatica acontece ao entrar na conta Windows configurada; a
+  conta precisa estar conectada. O modo silencioso nao ignora login ou MFA.
+===============================================================================

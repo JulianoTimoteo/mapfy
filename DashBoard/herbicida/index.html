@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+    <meta charset="UTF-8">
+    <!-- Prevenção de Cache Estático no Celular / PWA -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+        <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="icon" href="../favicon.ico" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Inteligência — Aplicação de Herbicidas | Usina Pitangueiras</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 50: '#ECFDF5', 500: '#10B981', 600: '#059669', 700: '#047857' },
+                        teal: { 500: '#0D9488', 600: '#0F766E' }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet & MarkerCluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    
+    <!-- SheetJS para Exportação Excel -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Motor Central Unificado de Mapas Pitangueiras -->
+    <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.1201.3">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
+    <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.1201.3">
+    <!-- PWA e Metatags Mobile Executivas -->
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#047857">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style id="mapfyMobileFilterEngine">
+/* ======================================================== */
+/* MAPFY 2026 - SISTEMA DE FILTROS RETRÁTEIS MOBILE/TABLET  */
+/* Arquitetura Profissional de Alta Performance (<= 1024px) */
+/* ======================================================== */
+@media (max-width: 1024px) {
+    #filterCollapsibleBody.is-collapsed,
+    .filter-collapsible-body.is-collapsed {
+        display: none !important;
+        max-height: 0 !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+    #filterCollapsibleBody.is-expanded,
+    .filter-collapsible-body.is-expanded {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        animation: mapfyFilterFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #filterSection input,
+    #filterSection select,
+    .filter-collapsible-body input,
+    .filter-collapsible-body select {
+        min-height: 44px !important;
+        font-size: 14px !important;
+    }
+    .mobile-filter-summary-bar {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        margin-top: 6px;
+        margin-bottom: 8px;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.22);
+        cursor: pointer;
+        user-select: none;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+    .mobile-filter-summary-bar::-webkit-scrollbar {
+        display: none;
+    }
+    .btn-toggle-filters-mobile,
+    #btnToggleFilterMobile {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 12px !important;
+        border: none !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3) !important;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .btn-toggle-filters-mobile:active,
+    #btnToggleFilterMobile:active {
+        transform: scale(0.95);
+    }
+    .btn-toggle-filters-mobile.is-expanded,
+    #btnToggleFilterMobile.is-expanded {
+        background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+    }
+    .btn-apply-filters-mobile,
+    #btnMobileApplyAndHide {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+        border: none !important;
+        cursor: pointer !important;
+        transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-apply-filters-mobile:active,
+    #btnMobileApplyAndHide:active {
+        transform: scale(0.98);
+        filter: brightness(0.95);
+    }
+    .mobile-floating-filter-btn,
+    #mobileFloatingFilterBtn {
+        position: fixed !important;
+        bottom: 20px !important;
+        right: 18px !important;
+        z-index: 9999 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 12px 18px !important;
+        border-radius: 9999px !important;
+        background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 13px !important;
+        box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45), 0 2px 6px rgba(0,0,0,0.2) !important;
+        border: 1px solid rgba(255, 255, 255, 0.25) !important;
+        cursor: pointer !important;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
+    }
+    .mobile-floating-filter-btn:active,
+    #mobileFloatingFilterBtn:active {
+        transform: scale(0.92) !important;
+    }
+    .mobile-floating-filter-btn.hidden-floating,
+    #mobileFloatingFilterBtn.hidden-floating {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translateY(20px) scale(0.8) !important;
+    }
+}
+@media (min-width: 1025px) {
+    #filterCollapsibleBody,
+    .filter-collapsible-body {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+    #btnToggleFilterMobile,
+    .btn-toggle-filters-mobile,
+    #mobileFilterSummaryBar,
+    .mobile-filter-summary-bar,
+    #btnMobileApplyAndHide,
+    .btn-apply-filters-mobile,
+    #mobileFloatingFilterBtn,
+    .mobile-floating-filter-btn {
+        display: none !important;
+    }
+}
+@keyframes mapfyFilterFadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+        /* Hierarquia unica e fluxo natural (sem deslocamento top:64px ou sobreposicao) */
+        html, body, main { overflow-x: clip !important; }
+        header, header.header-glass { position: sticky !important; top: 0 !important; z-index: 1000 !important; }
+        main { margin-top: 0 !important; padding-top: 8px !important; }
+        #filterSection, section:has(#filterCollapsibleBody), div:has(> #filterCollapsibleBody) {
+            position: relative;
+            z-index: 10;
+            height: auto !important;
+            max-height: none !important;
+            margin-top: 0 !important;
+            margin-bottom: 12px !important;
+            overflow: visible !important;
+        }
+        @media (min-width: 1025px) {
+            #filterCollapsibleBody, #filterCollapsibleBody.is-expanded, .filter-collapsible-body {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO COA 360° - Central de Operações Agrícolas) -->
+    <header class="header-glass sticky top-0 z-40 px-3 sm:px-4 md:px-6 lg:px-8 py-3.5 shadow-sm">
+        <div class="w-full max-w-[1920px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full md:w-auto justify-between md:justify-start">
+                <!-- Widget 24/7 Circular no Cantinho Esquerdo (Ciclo de 1h) -->
+                <div id="badgeStatus247" class="badge-247-container" title="Sincronismo Contínuo 24/7 • Próxima atualização ao fechar o ciclo de 1h">
+                    <div class="badge-247-ring-wrap">
+                        <svg class="badge-247-svg" width="22" height="22" viewBox="0 0 36 36">
+                            <path class="badge-247-bg"
+                                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="badge247ProgressRing" class="badge-247-progress"
+                                  stroke-dasharray="0, 100"
+                                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span id="badge247Dot" class="badge-247-dot"></span>
+                    </div>
+                    <span class="badge-247-label">24/7</span>
+                </div>
+
+                <!-- Retorno Exclusivo ao COA 360° - Central de Operações Agrícolas Central -->
+                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à COA 360° - Central de Operações Agrícolas Principal">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>COA 360°</span>
+                </a>
+
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full md:w-auto mt-1 md:mt-0">
+                    <img src="assets/logo_pitangueiras.png" alt="Usina Pitangueiras 51 Anos" class="header-logo h-10 w-auto object-contain">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tratos Culturais • Defensivos</span>
+                        </div>
+                        <h1 class="text-sm sm:text-base md:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight break-words leading-snug">
+                            Central de Inteligência — Aplicação de Herbicidas
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                <span class="badge badge-emerald text-xs" id="badgeSafraAno">
+                    <i class="fa-solid fa-spray-can-sparkles mr-1"></i> Safra 2026
+                </span>
+                <span class="badge badge-slate text-xs" id="kpiHeaderBadge">
+                    <i class="fa-solid fa-database mr-1"></i> 30 Registros Auditados
+                </span>
+
+                <!-- Alternador de Tema Claro / Escuro -->
+                <button id="themeToggleBtn" type="button" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition" title="Alternar Tema Claro / Escuro">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOTIFICAÇÃO EXECUTIVA E DIRETRIZES TÉCNICAS (Toast 5s) -->
+    <div id="noticeHerbicidaBanner" class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5 transition-all duration-500">
+        <div class="p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-gradient-to-r from-emerald-50/80 via-white to-teal-50/60 dark:from-slate-800 dark:via-slate-800 dark:to-emerald-950/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Central de Inteligência Operacional de Herbicidas e Condições Meteorológicas</h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
+                        Painel auditado com 30 inspeções de campo: análise psicrométrica do <strong>Delta T</strong> (Stull, 2011), semáforo agronômico, rastreabilidade de máquinas (Tratores 11225, 11125, Equip. 70122, Caminhão 31817), ocorrências de vazamentos e bicos danificados.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end md:self-auto shrink-0">
+                <button id="btnVerMetodologia" class="px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-100/80 dark:bg-emerald-950/60 hover:bg-emerald-200 rounded-lg transition">
+                    <i class="fa-solid fa-book-open mr-1"></i> Parâmetros Técnicos
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    <!-- PAINEL DE FILTROS GLOBAIS REATIVOS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-4 lg:p-5" id="filterSection">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-filter text-emerald-600 dark:text-emerald-400"></i>
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">Filtros Dinâmicos Globais</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnToggleFilterMobile" type="button"
+                            class="md:hidden h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2"
+                            title="Alternar visibilidade dos filtros">
+                        <i class="fa-solid fa-sliders text-[11px]"></i>
+                        <span id="toggleFilterMobileText">Ajustar Filtros</span>
+                        <i id="toggleFilterChevron" class="fa-solid fa-chevron-down chevron text-[10px] transition-transform duration-300"></i>
+                    </button>
+                    <button id="btnExportExcel" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> <span>Excel (.xlsx)</span>
+                    </button>
+                    <button id="btnExportCSV" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> <span>CSV</span>
+                    </button>
+                    <button id="btnResetFilters" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> <span>Limpar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Resumo Compacta para Mobile (<= 768px) -->
+            <div id="mobileFilterSummaryBar" class="mobile-filter-summary-bar md:hidden">
+                <span class="font-bold text-emerald-600 dark:text-emerald-400 text-[11px] flex items-center gap-1 flex-shrink-0">
+                    <i class="fa-solid fa-filter text-[10px]"></i> <span id="mobileSummaryScopeText">Safra 2026</span>
+                </span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span id="mobileSummaryCountText" class="font-mono text-slate-600 dark:text-slate-300 font-semibold text-[11px] flex-shrink-0">Filtros Configurados</span>
+                <span class="text-slate-400 text-[10px]">•</span>
+                <span class="text-[10px] font-semibold text-emerald-500 flex-shrink-0">Toque para ajustar</span>
+            </div>
+
+            <!-- Container Colapsável dos Filtros para Mobile -->
+            <div id="filterCollapsibleBody" class="filter-collapsible-body is-expanded">
+            </div>
+
+            <div class="grid gap-3" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                <!-- Data Início (Apenas datas com relatórios) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data Início</label>
+                    <select id="filterDataInicio" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="">Todas as Datas com Relatórios</option>
+                    </select>
+                </div>
+
+                <!-- Data Fim (Apenas datas com relatórios) -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data Fim</label>
+                    <select id="filterDataFim" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="">Todas as Datas com Relatórios</option>
+                    </select>
+                </div>
+
+                <!-- Fazenda -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Fazenda</label>
+                    <select id="filterFazenda" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODAS">Todas as Fazendas</option>
+                    </select>
+                </div>
+
+                <!-- Ordem de Serviço -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Ordem de Serviço (OS)</label>
+                    <select id="filterOS" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODAS">Todas as OS</option>
+                    </select>
+                </div>
+
+                <!-- Operação -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Operação</label>
+                    <select id="filterOperacao" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODAS">Todas as Operações</option>
+                    </select>
+                </div>
+
+                <!-- Planta ou Soca -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Planta ou Soca</label>
+                    <select id="filterPlantaSoca" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODAS">Todas</option>
+                    </select>
+                </div>
+
+                <!-- Faixa Delta T -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Faixa de Delta T</label>
+                    <select id="filterDeltaT" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODAS">Todas as Faixas</option>
+                        <option value="Ideal (2-8°C)">Ideal (2 a 8°C)</option>
+                        <option value="Atenção (8-10°C)">Atenção (8 a 10°C)</option>
+                        <option value="Crítico (> 10°C)">Crítico (> 10°C)</option>
+                        <option value="Sem Telemetria Estruturada">Sem Telemetria Estruturada</option>
+                    </select>
+                </div>
+
+                <!-- Equipamento Identificado -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Equipamento</label>
+                    <select id="filterEquipamento" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODOS">Todos os Equipamentos</option>
+                        <option value="Trator 11225">Trator 11225</option>
+                        <option value="Trator 11125">Trator 11125</option>
+                        <option value="Equipamento 70122">Equipamento 70122</option>
+                        <option value="Caminhão de Calda 31817">Caminhão de Calda 31817</option>
+                    </select>
+                </div>
+
+                <!-- Limpeza de Filtros -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Limpeza de Filtros</label>
+                    <select id="filterFiltroBomba" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODOS">Todos</option>
+                        <option value="OK">OK (Conforme)</option>
+                        <option value="NOK">NOK (Irregular)</option>
+                    </select>
+                </div>
+
+                <!-- Limpeza de Bicos -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Limpeza de Bicos</label>
+                    <select id="filterLimpezaBicos" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODOS">Todos</option>
+                        <option value="OK">OK (Conforme)</option>
+                        <option value="NOK">NOK (Irregular)</option>
+                        <option value="N / A">N / A</option>
+                    </select>
+                </div>
+
+                <!-- Status MapFy -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Status MapFy</label>
+                    <select id="filterStatus" class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <option value="TODOS">Todos os Status</option>
+                        <option value="Fechado">Fechado</option>
+                        <option value="Aberto">Aberto</option>
+                    </select>
+                </div>
+
+                <!-- Busca Textual Global -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Busca por Termo</label>
+                    <input type="text" id="searchInput" placeholder="ID, Trator, Vazamento..." class="w-full text-xs rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Checkboxes de Filtros Especiais -->
+            <div class="flex flex-wrap items-center gap-4 mt-3 pt-3 border-t border-slate-200 dark:border-slate-700/60 text-xs">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chkSomenteOcorrencias" class="rounded text-emerald-600 focus:ring-emerald-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Apenas com Ocorrências Relevantes</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chkSomenteNok" class="rounded text-emerald-600 focus:ring-emerald-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Apenas com Respostas NOK</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" id="chkSomenteCoords" checked class="rounded text-emerald-600 focus:ring-emerald-500">
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Apenas Georreferenciados (100%)</span>
+                </label>
+            </div>
+        
+                <!-- Botão de Aplicar e Ocultar no Mobile -->
+                <div class="md:hidden pt-3 border-t flex flex-col gap-2" style="border-color: var(--border-color, rgba(148, 163, 184, 0.2));">
+                    <button id="btnMobileApplyAndHide" type="button" class="btn-apply-filters-mobile">
+                        <span>✓</span>
+                        <span>Aplicar e Ocultar Filtros</span>
+                    </button>
+                    <p class="text-[10px] text-center text-slate-400 m-0">
+                        Toque para recolher os filtros e liberar a tela para os indicadores e mapa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    <!-- Botão Flutuante de Filtros no Celular -->
+    <button id="mobileFloatingFilterBtn" class="mobile-floating-filter-btn hidden-floating md:hidden" type="button" title="Ajustar filtros">
+        <i class="fa-solid fa-sliders text-sm"></i> <span>Filtros</span>
+    </button>
+
+    <!-- GRID EXECUTIVO DE 8 CARDS DE KPIS (RESPONSIVO: CELULAR, TABLET, NOTEBOOK, DESKTOP E TV) -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-8 2xl:grid-cols-8 gap-2.5 sm:gap-3 xl:gap-3.5">
+            
+            <!-- Card 1: Total Inspeções -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Total Geral">Total Geral</span>
+                    <i class="fa-solid fa-clipboard-list text-slate-400 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-slate-900 dark:text-white" id="kpiTotal">0</span>
+                    <span class="text-xs text-slate-500 block truncate">Inspeções</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Fechadas -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Fechadas">Fechadas</span>
+                    <i class="fa-solid fa-lock text-emerald-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-emerald-600 dark:text-emerald-400" id="kpiFechado">0</span>
+                    <span class="text-xs text-slate-500 block truncate">Status MapFy</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Abertas -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Abertas">Abertas</span>
+                    <i class="fa-solid fa-lock-open text-blue-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-blue-600 dark:text-blue-400" id="kpiAberto">0</span>
+                    <span class="text-xs text-slate-500 block truncate">Sincronismo</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Inspeções com NOK -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between border-l-4 border-l-red-500 min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Com NOK">Com NOK</span>
+                    <i class="fa-solid fa-circle-xmark text-red-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-red-600 dark:text-red-400" id="kpiComNok">0</span>
+                    <span class="text-xs text-red-500/80 font-medium block truncate" id="kpiPercNok">0% do total</span>
+                </div>
+            </div>
+
+            <!-- Card 5: Ocorrências -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between border-l-4 border-l-amber-500 min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Ocorrências">Ocorrências</span>
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-amber-600 dark:text-amber-400" id="kpiComOcorrencia">0</span>
+                    <span class="text-xs text-amber-500/80 font-medium block truncate" id="kpiPercOcorrencia">0% do total</span>
+                </div>
+            </div>
+
+            <!-- Card 6: Alertas Clima -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between border-l-4 border-l-purple-500 min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Alertas Clima">Alertas Clima</span>
+                    <i class="fa-solid fa-cloud-sun-rain text-purple-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-purple-600 dark:text-purple-400" id="kpiAlertasClima">0</span>
+                    <span class="text-xs text-slate-500 block truncate">Delta T / Vento</span>
+                </div>
+            </div>
+
+            <!-- Card 7: Fazendas -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Fazendas">Fazendas</span>
+                    <i class="fa-solid fa-tractor text-teal-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-teal-600 dark:text-teal-400" id="kpiFazendas">0</span>
+                    <span class="text-xs text-slate-500 block truncate">Monitoradas</span>
+                </div>
+            </div>
+
+            <!-- Card 8: OS -->
+            <div class="app-card p-3 sm:p-3.5 flex flex-col justify-between min-w-0">
+                <div class="flex items-center justify-between gap-1.5 min-w-0">
+                    <span class="kpi-title truncate" title="Ordens de Serviço">Ordens Serv.</span>
+                    <i class="fa-solid fa-file-invoice text-indigo-500 shrink-0 text-xs sm:text-sm"></i>
+                </div>
+                <div class="mt-2 min-w-0">
+                    <span class="kpi-value text-indigo-600 dark:text-indigo-400" id="kpiOS">0</span>
+                    <span class="text-xs text-slate-500 block truncate">Atendidas</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO PRINCIPAL: INTELIGÊNCIA METEOROLÓGICA & DELTA T -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-5 border-t-4 border-t-emerald-500">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            Fórmula Psicrométrica Stull (2011)
+                        </span>
+                        <span class="text-xs text-slate-500">Tabela Oficial de Pulverização</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1">
+                        Condições Meteorológicas das Inspeções e Semáforo Agronômico Delta T
+                    </h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">22 Registros com Telemetria Completa (8 sem telemetria estruturada)</span>
+                </div>
+            </div>
+
+            <!-- Banner do Semáforo Delta T -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Semáforo Operacional Delta T</span>
+                        <div class="flex items-center gap-3 mt-1">
+                            <span class="text-2xl font-black text-slate-900 dark:text-white" id="valDeltaTMedio">0,0°C</span>
+                            <span class="badge" id="badgeDeltaTStatus">Status</span>
+                            <span class="text-xs text-slate-500">Média das inspeções com medição</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500"></span> <span>Inversão (&lt;2°C): <b id="countDeltaInversao">0</b></span></div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> <span>Ideal (2-8°C): <b id="countDeltaIdeal">0</b></span></div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> <span>Atenção (8-10°C): <b id="countDeltaAtencao">0</b></span></div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500"></span> <span>Crítico (&gt;10°C): <b id="countDeltaCritico">0</b></span></div>
+                        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400"></span> <span>Sem Dados: <b id="countDeltaSemDados">0</b></span></div>
+                    </div>
+                </div>
+
+                <!-- Barra Visual do Semáforo -->
+                <div class="mt-3 w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5 flex overflow-hidden">
+                    <div id="barDeltaIdeal" class="bg-emerald-500 h-full transition-all" style="width: 50%" title="Ideal"></div>
+                    <div id="barDeltaAtencao" class="bg-amber-500 h-full transition-all" style="width: 20%" title="Atenção"></div>
+                    <div id="barDeltaCritico" class="bg-red-500 h-full transition-all" style="width: 30%" title="Crítico"></div>
+                </div>
+            </div>
+
+            <!-- Grid de 4 Métricas Meteorológicas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                
+                <!-- Vento -->
+                <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                        <span class="font-bold uppercase tracking-wider">Velocidade do Vento</span>
+                        <i class="fa-solid fa-wind text-teal-500"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valVentoAvg">0,0</span>
+                        <span class="text-xs text-slate-500">km/h (média)</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <span>Mín: <b id="valVentoMin" class="text-slate-700 dark:text-slate-300">0,0</b></span>
+                        <span>Máx: <b id="valVentoMax" class="text-slate-700 dark:text-slate-300">0,0</b></span>
+                        <span>Medições: <b id="valVentoCount" class="text-slate-700 dark:text-slate-300">0</b></span>
+                    </div>
+                </div>
+
+                <!-- Umidade Relativa -->
+                <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                        <span class="font-bold uppercase tracking-wider">Umidade Relativa (UR)</span>
+                        <i class="fa-solid fa-droplet text-blue-500"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valUrAvg">0,0%</span>
+                        <span class="text-xs text-slate-500">(média)</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <span>Mín: <b id="valUrMin" class="text-slate-700 dark:text-slate-300">0%</b></span>
+                        <span>Máx: <b id="valUrMax" class="text-slate-700 dark:text-slate-300">0%</b></span>
+                        <span>Medições: <b id="valUrCount" class="text-slate-700 dark:text-slate-300">0</b></span>
+                    </div>
+                </div>
+
+                <!-- Temperatura de Bulbo Seco -->
+                <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                        <span class="font-bold uppercase tracking-wider">Temperatura Ar (Seco)</span>
+                        <i class="fa-solid fa-temperature-three-quarters text-amber-500"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valTempAvg">0,0°C</span>
+                        <span class="text-xs text-slate-500">(média)</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <span>Mín: <b id="valTempMin" class="text-slate-700 dark:text-slate-300">0,0°C</b></span>
+                        <span>Máx: <b id="valTempMax" class="text-slate-700 dark:text-slate-300">0,0°C</b></span>
+                        <span>Medições: <b id="valTempCount" class="text-slate-700 dark:text-slate-300">0</b></span>
+                    </div>
+                </div>
+
+                <!-- Delta T Calculado -->
+                <div class="p-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                    <div class="flex items-center justify-between text-xs text-slate-500">
+                        <span class="font-bold uppercase tracking-wider">Delta T (Psicrométrico)</span>
+                        <i class="fa-solid fa-chart-line text-emerald-500"></i>
+                    </div>
+                    <div class="mt-1 flex items-baseline gap-2">
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valDeltaTAvg">0,0°C</span>
+                        <span class="text-xs text-slate-500">(média)</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-500 flex justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+                        <span>Mín: <b id="valDeltaTMin" class="text-slate-700 dark:text-slate-300">0,0°C</b></span>
+                        <span>Máx: <b id="valDeltaTMax" class="text-slate-700 dark:text-slate-300">0,0°C</b></span>
+                        <span>Faixa: <b class="text-emerald-600">2 - 8°C Ideal</b></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- GRÁFICOS METEOROLÓGICOS E AUDITORIA CLIMÁTICA -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mt-5">
+                <!-- Gráfico A: Gráfico Técnico Agronômico de Zonas de Delta T (Campo vs Modelo ERA5) -->
+                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                            <i class="fa-solid fa-code-compare text-emerald-500 mr-1"></i> Confronto ΔT: Campo vs Modelo ERA5
+                        </h4>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Stull (2011)</span>
+                            <button type="button" class="btn-toggle-fullscreen btn-chart-fullscreen" title="Visualizar Gráfico em Tela Cheia" onclick="window.toggleCardFullscreen(this)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Análise Executiva -->
+                    <div id="confrontoExecSummary" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mb-2 text-center">
+                        <div class="px-1.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                            <div class="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">Verde (2–8°C)</div>
+                            <div id="dtZoneGreenCount" class="text-xs font-bold text-emerald-700 dark:text-emerald-200">0</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-yellow-400/15 border border-yellow-500/30">
+                            <div class="text-[10px] font-semibold text-yellow-700 dark:text-yellow-300">Amarela (8–10°C)</div>
+                            <div id="dtZoneYellowCount" class="text-xs font-bold text-yellow-700 dark:text-yellow-200">0</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-red-500/10 border border-red-500/20">
+                            <div class="text-[10px] font-semibold text-red-700 dark:text-red-300">Vermelha (&gt;10°C)</div>
+                            <div id="dtZoneRedCount" class="text-xs font-bold text-red-700 dark:text-red-200">0</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Conformidade</div>
+                            <div id="dtConformityPct" class="text-xs font-bold text-slate-800 dark:text-slate-100">0%</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Desvio ERA5</div>
+                            <div id="dtEra5AvgDiff" class="text-xs font-bold text-slate-800 dark:text-slate-100">—</div>
+                        </div>
+                        <div class="px-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Maior Diverg.</div>
+                            <div id="dtMaxDivergence" class="text-xs font-bold text-slate-800 dark:text-slate-100">—</div>
+                        </div>
+                    </div>
+
+                    <!-- Camada de Inteligência -->
+                    <div id="confrontoIntelligence" class="text-[11px] font-medium px-2.5 py-1.5 mb-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-brain text-emerald-500"></i>
+                        <span id="confrontoIntelligenceText">Analisando condições de aplicação predominantes da safra...</span>
+                    </div>
+
+                    <!-- Aviso de Dados Ausentes -->
+                    <div id="confrontoMissingData" class="hidden h-72 flex flex-col items-center justify-center text-center p-4 rounded-lg border border-dashed border-amber-400/60 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-200">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl text-amber-500 mb-2"></i>
+                        <p class="text-xs font-bold">Falta dados reais no apontamento em campo</p>
+                        <p class="text-[11px] opacity-80 mt-1">Os registros filtrados não possuem Temperatura (°C) e Umidade Relativa (%) para plotar as curvas científicas de Delta T.</p>
+                    </div>
+
+                    <div id="confrontoChartContainer" class="h-44 chart-container-inner">
+                        <canvas id="chartAuditComparison"></canvas>
+                    </div>
+
+                    <!-- Tabela de Referência: Delta T para Pulverização Agrícola -->
+                    <details class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <summary class="text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer flex items-center justify-between select-none">
+                            <span><i class="fa-solid fa-table-list text-emerald-500 mr-1"></i> Tabela de Delta T para Pulverização Agrícola</span>
+                            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Ver referência ▾</span>
+                        </summary>
+                        <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
+                            <table class="w-full text-[10px] text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-blue-600 text-white">
+                                        <th class="px-2 py-1 font-bold">Delta T (°C)</th>
+                                        <th class="px-2 py-1 font-bold">Condição</th>
+                                        <th class="px-2 py-1 font-bold">Recomendação</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 dark:divide-slate-700 font-medium">
+                                    <tr class="bg-emerald-200/70 dark:bg-emerald-900/40 text-slate-900 dark:text-emerald-100">
+                                        <td class="px-2 py-0.5 font-bold">0–2</td>
+                                        <td class="px-2 py-0.5">Excelente</td>
+                                        <td class="px-2 py-0.5">Pulverização ideal.</td>
+                                    </tr>
+                                    <tr class="bg-emerald-100/80 dark:bg-emerald-900/25 text-slate-900 dark:text-emerald-100">
+                                        <td class="px-2 py-0.5 font-bold">2–4</td>
+                                        <td class="px-2 py-0.5">Muito boa</td>
+                                        <td class="px-2 py-0.5">Condições favoráveis.</td>
+                                    </tr>
+                                    <tr class="bg-lime-50 dark:bg-lime-900/20 text-slate-900 dark:text-lime-100">
+                                        <td class="px-2 py-0.5 font-bold">4–6</td>
+                                        <td class="px-2 py-0.5">Boa</td>
+                                        <td class="px-2 py-0.5">Aplicação possível.</td>
+                                    </tr>
+                                    <tr class="bg-yellow-200/80 dark:bg-yellow-900/35 text-slate-900 dark:text-yellow-100">
+                                        <td class="px-2 py-0.5 font-bold">6–8</td>
+                                        <td class="px-2 py-0.5">Atenção</td>
+                                        <td class="px-2 py-0.5">Usar gotas médias a grossas.</td>
+                                    </tr>
+                                    <tr class="bg-amber-300/80 dark:bg-amber-900/45 text-slate-900 dark:text-amber-100">
+                                        <td class="px-2 py-0.5 font-bold">8–10</td>
+                                        <td class="px-2 py-0.5">Crítica</td>
+                                        <td class="px-2 py-0.5">Aplicar somente se necessário.</td>
+                                    </tr>
+                                    <tr class="bg-rose-200/80 dark:bg-rose-900/40 text-slate-900 dark:text-rose-100">
+                                        <td class="px-2 py-0.5 font-bold">&gt;10</td>
+                                        <td class="px-2 py-0.5">Inadequada</td>
+                                        <td class="px-2 py-0.5">Não aplicar.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-[10px] text-slate-600 dark:text-slate-300 mt-1 font-medium">
+                            Faixa ideal: Delta T 2–8 °C; Umidade &gt;55%; Temperatura &lt;30 °C; Vento 3–10 km/h.
+                        </p>
+                    </details>
+                </div>
+
+                <!-- Gráfico B: Distribuição da Auditoria Climática (Donut) -->
+                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                            <i class="fa-solid fa-shield-check text-blue-500 mr-1"></i> Auditoria de Conformidade Climática
+                        </h4>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Trilha A × Trilha B</span>
+                            <button type="button" class="btn-toggle-fullscreen btn-chart-fullscreen" title="Visualizar Gráfico em Tela Cheia" onclick="window.toggleCardFullscreen(this)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center h-64 chart-container-inner">
+                        <canvas id="chartAuditDistribution"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico C: Distribuição do Delta T por Classe -->
+                <div class="app-card chart-card p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col">
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                            <i class="fa-solid fa-chart-pie text-purple-500 mr-1"></i> Distribuição das Classes Delta T
+                        </h4>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Semáforo Agronômico</span>
+                            <button type="button" class="btn-toggle-fullscreen btn-chart-fullscreen" title="Visualizar Gráfico em Tela Cheia" onclick="window.toggleCardFullscreen(this)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center h-64 chart-container-inner">
+                        <canvas id="chartDeltaTClasses"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    
+    <!-- SEÇÃO: GUIA PEDAGÓGICO DE DELTA T & MATRIZ DECISÓRIA DE HERBICIDAS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-5 border-l-4 border-l-emerald-600">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600/10 text-emerald-600 flex items-center justify-center font-bold text-sm">
+                        ΔT
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Entenda o Delta T em Segundos — Fundamento Psicrométrico & Matriz Decisória
+                        </h3>
+                        <p class="text-xs text-slate-500">
+                            Relação direta entre evaporação de gotas e deriva térmica de defensivos baseada na equação de Stull (2011).
+                        </p>
+                    </div>
+                </div>
+                <span class="badge badge-emerald text-xs">Norma Técnica Operacional</span>
+            </div>
+
+            <!-- Grid com as 4 Faixas Críticas de Delta T -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                <!-- Faixa < 2°C -->
+                <div class="p-3.5 rounded-lg border border-blue-200 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/20">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-blue-700 dark:text-blue-300">&lt; 2,0°C • Inversão Térmica</span>
+                        <i class="fa-solid fa-triangle-exclamation text-blue-500"></i>
+                    </div>
+                    <div class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <b>Risco de Deriva Estagnada:</b> Ar frio retido no solo sem turbulência vertical. As gotas finas flutuam como névoa e se deslocam para lavouras vizinhas.
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-blue-200 dark:border-blue-800 text-[11px] font-semibold text-blue-800 dark:text-blue-300">
+                        Ação: Suspender pulverização se houver vento nulo/calmaria.
+                    </div>
+                </div>
+
+                <!-- Faixa 2 - 8°C -->
+                <div class="p-3.5 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">2,0 a 8,0°C • Janela de Ouro</span>
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                    </div>
+                    <div class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <b>Condição Ótima de Deposição:</b> Taxa controlada de evaporação, permitindo que a gota atinja o alvo foliar e mantenha a calda úmida para absorção.
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-emerald-200 dark:border-emerald-800 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
+                        Ação: Aplicação plena liberada com pontas padrão.
+                    </div>
+                </div>
+
+                <!-- Faixa 8 - 10°C -->
+                <div class="p-3.5 rounded-lg border border-amber-200 dark:border-amber-900/60 bg-amber-50/50 dark:bg-amber-950/20">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-amber-700 dark:text-amber-300">8,0 a 10,0°C • Alerta Operacional</span>
+                        <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
+                    </div>
+                    <div class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <b>Evaporação Rápida:</b> Gotas finas perdem diâmetro antes de atingir o dossel. Risco iminente de cristalização precoce do ingrediente ativo.
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-amber-200 dark:border-amber-800 text-[11px] font-semibold text-amber-800 dark:text-amber-300">
+                        Ação: Pontas com ar induzido (gotas grossas) e adjuvantes.
+                    </div>
+                </div>
+
+                <!-- Faixa > 10°C -->
+                <div class="p-3.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50/50 dark:bg-red-950/20">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-red-700 dark:text-red-400">&gt; 10,0°C • Crítico / Proibitivo</span>
+                        <i class="fa-solid fa-ban text-red-500"></i>
+                    </div>
+                    <div class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <b>Evaporação Severa:</b> Mais de 50% do volume da gota evapora em menos de 10 segundos. Perda drástica de eficácia agronômica e fitotoxicidade.
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-red-200 dark:border-red-800 text-[11px] font-semibold text-red-800 dark:text-red-400">
+                        Ação: Interromper imediatamente a aplicação.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matriz de Decisão por Categoria de Herbicida -->
+            <div class="p-4 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wide mb-3 flex items-center gap-1.5">
+                    <i class="fa-solid fa-table-list text-emerald-600"></i> Matriz de Decisão Operacional por Tipo de Herbicida
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between">
+                            <span>Sistêmicos (ex: Glifosato, 2,4-D)</span>
+                            <span class="badge badge-emerald text-[10px]">ΔT: 2 a 8°C</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-[11px]">
+                            Exigem absorção foliar lenta e contínua. Gota precisa permanecer úmida na folha por no mínimo 30 a 45 minutos. Interromper se ΔT &gt; 8°C ou Vento &gt; 12 km/h.
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between">
+                            <span>Contato (ex: Diquat, Glufosinato)</span>
+                            <span class="badge badge-amber text-[10px]">ΔT: 2 a 8°C (Rigoroso)</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-[11px]">
+                            Exigem máxima densidade de gotas (&gt;50 gotas/cm²). Não toleram vento acima de 10 km/h nem ΔT &gt; 8°C sob risco de deriva de névoa e queima de lavouras vizinhas.
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <div class="font-bold text-slate-800 dark:text-slate-100 flex items-center justify-between">
+                            <span>Pré-emergentes de Solo (ex: Sulfentrazone)</span>
+                            <span class="badge badge-blue text-[10px]">ΔT: até 10°C (Gota Grossa)</span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed text-[11px]">
+                            O alvo é a palha ou o solo. Podem ser aplicados com pontas de gotas ultragrossas com ar induzido suportando ΔT até 10°C, desde que haja umidade de solo adequada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    <!-- SEÇÃO: REGULAGEM DO PULVERIZADOR & CONDIÇÕES DE MANUTENÇÃO -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            
+            <!-- Bloco 1: Limpeza de Filtros e Bicos (Matriz de Manutenção) -->
+            <div class="app-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-filter-circle-dollar text-amber-500"></i>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Condições de Manutenção: Filtros & Bicos
+                        </h3>
+                    </div>
+                    <span class="badge badge-amber text-xs">Inspeção Mecânica</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+                        <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 block uppercase">Ambos Conformes</span>
+                        <span class="text-2xl font-black text-emerald-600 dark:text-emerald-300 mt-1 block" id="valAmbosOk">0</span>
+                        <span class="text-[10px] text-slate-500">Filtro & Bico OK</span>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                        <span class="text-[11px] font-bold text-amber-700 dark:text-amber-400 block uppercase">Apenas Filtro NOK</span>
+                        <span class="text-2xl font-black text-amber-600 dark:text-amber-300 mt-1 block" id="valApenasFiltroNok">0</span>
+                        <span class="text-[10px] text-slate-500">Bomba obstruída</span>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800">
+                        <span class="text-[11px] font-bold text-orange-700 dark:text-orange-400 block uppercase">Apenas Bicos NOK</span>
+                        <span class="text-2xl font-black text-orange-600 dark:text-orange-300 mt-1 block" id="valApenasBicoNok">0</span>
+                        <span class="text-[10px] text-slate-500">Ponta obstruída/vazando</span>
+                    </div>
+
+                    <div class="p-3 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800">
+                        <span class="text-[11px] font-bold text-red-700 dark:text-red-400 block uppercase">Ambos NOK</span>
+                        <span class="text-2xl font-black text-red-600 dark:text-red-300 mt-1 block" id="valAmbosNok">0</span>
+                        <span class="text-[10px] text-slate-500">Falha dupla</span>
+                    </div>
+                </div>
+
+                <div class="h-56">
+                    <canvas id="chartLimpezaMatriz"></canvas>
+                </div>
+            </div>
+
+            <!-- Bloco 2: Regulagem de Pontas (Espaçamento de Bico & Vazão) -->
+            <div class="app-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-teal-500"></i>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Regulagem do Implemento: Espaçamento & Vazão
+                        </h3>
+                    </div>
+                    <span class="badge badge-teal text-xs">Padrão Operacional</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <!-- Espaçamento de Bico por Escala -->
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                            <i class="fa-solid fa-ruler-horizontal text-emerald-500 mr-1"></i> Espaçamento de Bico
+                        </span>
+                        <ul class="text-xs space-y-1.5 mt-2" id="listEspacamentoGrupos">
+                            <!-- Inserido dinamicamente -->
+                        </ul>
+                    </div>
+
+                    <!-- Vazão de Aplicação -->
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                            <i class="fa-solid fa-faucet-drip text-blue-500 mr-1"></i> Vazão Registrada (L/ha)
+                        </span>
+                        <ul class="text-xs space-y-1.5 mt-2" id="listVazaoGrupos">
+                            <!-- Inserido dinamicamente -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="h-56">
+                    <canvas id="chartVazaoEspacamento"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: CENTRAL DE OCORRÊNCIAS & HISTÓRICO DE EQUIPAMENTOS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Coluna 1 & 2: Central de Ocorrências e Planos de Ação -->
+            <div class="app-card p-5 lg:col-span-2">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Central de Ocorrências & Leitura Inteligente de Observações
+                        </h3>
+                    </div>
+                    <span class="badge badge-amber text-xs" id="badgeOcorrenciasTotal">16 Ocorrências</span>
+                </div>
+
+                <!-- Métricas de Ocorrências -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Paradas por Clima</span>
+                        <span class="text-xl font-bold text-purple-600 dark:text-purple-400" id="valParadasClima">0</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Vazamentos Identificados</span>
+                        <span class="text-xl font-bold text-red-600 dark:text-red-400" id="valVazamentosCount">0</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Bicos / Barra Danificados</span>
+                        <span class="text-xl font-bold text-amber-600 dark:text-amber-400" id="valProblemasBicoCount">0</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Ações / Oficina Registradas</span>
+                        <span class="text-xl font-bold text-emerald-600 dark:text-emerald-400" id="valAcoesRegistradas">0</span>
+                    </div>
+                </div>
+
+                <!-- Feed com as Ocorrências Relevantes -->
+                <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1" id="feedOcorrencias">
+                    <!-- Cards de Ocorrência inseridos dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Coluna 3: Frota de Equipamentos Identificados -->
+            <div class="app-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-truck-monster text-indigo-500"></i>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                            Frota de Equipamentos Identificados
+                        </h3>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-500 mb-3">
+                    Ativos citados nominalmente nas observações do MapFy:
+                </p>
+
+                <div class="space-y-3" id="containerFrotaEquipamentos">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: INTELIGÊNCIA POR OPERAÇÃO, PLANTA/SOCA & RANKING DE FAZENDAS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Gráfico Operação -->
+            <div class="app-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                        <i class="fa-solid fa-diagram-project text-emerald-500 mr-1"></i> Inspeções por Operação
+                    </h4>
+                </div>
+                <div class="h-64">
+                    <canvas id="chartOperacoes"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfico Planta ou Soca -->
+            <div class="app-card chart-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                        <i class="fa-solid fa-seedling text-teal-500 mr-1"></i> Planta, Soca ou Carreador
+                    </h4>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-slate-600 dark:text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Distribuição Operacional</span>
+                        <button type="button" class="btn-toggle-fullscreen btn-chart-fullscreen" title="Visualizar Gráfico em Tela Cheia" onclick="window.toggleCardFullscreen(this)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="h-64">
+                    <canvas id="chartPlantaSoca"></canvas>
+                </div>
+            </div>
+
+            <!-- Ranking Fazendas com Taxa de Ocorrência -->
+            <div class="app-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                        <i class="fa-solid fa-trophy text-amber-500 mr-1"></i> Ranking Ponderado de Fazendas
+                    </h4>
+                    <span class="text-[10px] text-slate-400">Top 5 por Volume</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left">
+                        <thead>
+                            <tr class="text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                                <th class="pb-2">Fazenda</th>
+                                <th class="pb-2 text-center">Inspeções</th>
+                                <th class="pb-2 text-center">Ocorrências</th>
+                                <th class="pb-2 text-right">Taxa %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingFazendasBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: MAPA GEOGRÁFICO DE INTELIGÊNCIA ESPACIAL (ZERO CARTO, ZERO WATERMARKS) -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-5">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-emerald-600 dark:text-emerald-400"></i>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white uppercase tracking-wide">
+                            Mapa Geográfico de Aplicação e Riscos Operacionais
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Camada base oficial OpenStreetMap livre de taxas e marcas d'água. 100% dos 30 pontos com coordenadas GPS validadas.
+                    </p>
+                </div>
+                
+                <!-- Ferramentas Padronizadas do Mapa (Alinhadas à Direita no Topo) -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <!-- Botão de Sincronização Autônoma do Mapa com Filtro Principal -->
+                    <button id="btnToggleMapSyncFilter" type="button"
+                            class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-sm"
+                            title="Quando ativo, o mapa plota todos os pontos do Filtro Principal do topo. Clique para alternar para modo autônomo.">
+                        <span id="mapSyncIcon">🔒</span>
+                        <span id="mapSyncText">Filtro Global Ativo</span>
+                    </button>
+
+                    <!-- Botões de Período Autônomo do Mapa: Todos, 15D, 7D -->
+                    <div id="mapPeriodControls" class="inline-flex p-0.5 rounded-lg border text-xs font-semibold shadow-xs" style="background: var(--bg-kpi); border-color: var(--border-color);">
+                        <button type="button" class="btn-map-filter px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-slate-700 dark:text-white hover:text-emerald-500 opacity-40 cursor-not-allowed pointer-events-none" data-map-range="ALL" disabled title="Exibir todo o histórico do mapa">Todos</button>
+                        <button type="button" class="btn-map-filter px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-slate-700 dark:text-white hover:text-emerald-500 opacity-40 cursor-not-allowed pointer-events-none" data-map-range="15D" disabled title="Últimos 15 dias com medições">15D</button>
+                        <button type="button" class="btn-map-filter active px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-white bg-emerald-600 shadow-xs opacity-40 cursor-not-allowed pointer-events-none" data-map-range="7D" disabled title="Últimos 7 dias com medições">7D</button>
+                    </div>
+
+                    <!-- Alternador de Camadas do Mapa -->
+                    <div class="inline-flex p-0.5 rounded-lg border text-xs font-semibold shadow-xs bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700">
+                        <button id="btnMapAll" type="button" class="px-2 py-0.5 rounded-md font-semibold bg-white dark:bg-slate-700 shadow-xs text-slate-800 dark:text-white transition">Todos</button>
+                        <button id="btnMapOcorrencias" type="button" class="px-2 py-0.5 rounded-md font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Ocorrências</button>
+                        <button id="btnMapNok" type="button" class="px-2 py-0.5 rounded-md font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Problemas</button>
+                        <button id="btnMapClima" type="button" class="px-2 py-0.5 rounded-md font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Delta T</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legenda do Mapa -->
+            <div class="flex flex-wrap items-center gap-4 py-2 text-xs border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 mb-2">
+                <span class="font-semibold text-slate-700 dark:text-slate-200">Legenda de Marcadores:</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Conforme / Delta T Ideal</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Atenção Climática / Filtro Obstruído</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-500"></span> Parada Operacional / Delta T Crítico / Vazamento</span>
+            </div>
+
+            <!-- Container do Mapa Leaflet -->
+            <div id="mapContainer" class="w-full h-[450px] rounded-lg mt-1 z-0"></div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO: EVOLUÇÃO TEMPORAL & ANÁLISE DE DURAÇÃO -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Linha do Tempo -->
+            <div class="app-card p-5 lg:col-span-2">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                        <i class="fa-solid fa-chart-line text-emerald-500 mr-1"></i> Linha do Tempo: Inspeções & Ocorrências
+                    </h4>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <!-- Botão de Sincronização com Filtro Global do Topo -->
+                        <button id="btnSyncGlobalFilter" type="button"
+                                class="px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-sm"
+                                title="Quando ativo, este gráfico e as análises obedecem ao Filtro Principal do topo. Clique para alternar para modo autônomo.">
+                            <span id="syncIcon">🔒</span>
+                            <span id="syncText">Filtro Global Ativo</span>
+                        </button>
+
+                        <!-- Botões de Período Local: Todos, 15D, 7D -->
+                        <div id="evoPeriodControls" class="inline-flex p-0.5 rounded-lg border text-xs font-semibold shadow-xs" style="background: var(--bg-kpi); border-color: var(--border-color);">
+                            <button type="button" class="btn-evo-filter px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-slate-700 dark:text-white hover:text-emerald-500 opacity-40 cursor-not-allowed pointer-events-none" data-evo-range="ALL" disabled title="Exibir todo o histórico da safra">Todos</button>
+                            <button type="button" class="btn-evo-filter px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-slate-700 dark:text-white hover:text-emerald-500 opacity-40 cursor-not-allowed pointer-events-none" data-evo-range="15D" disabled title="Últimos 15 dias com medições">15D</button>
+                            <button type="button" class="btn-evo-filter active px-2.5 py-1 rounded-md text-[11px] font-bold transition-all text-white bg-emerald-600 shadow-xs opacity-40 cursor-not-allowed pointer-events-none" data-evo-range="7D" disabled title="Últimos 7 dias com medições (Padrão)">7D</button>
+                        </div>
+
+                        <div class="flex items-center gap-1 text-xs border-l pl-2 border-slate-200 dark:border-slate-700">
+                            <button id="btnTimelineDia" class="px-2 py-0.5 rounded font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">Diário</button>
+                            <button id="btnTimelineMes" class="px-2 py-0.5 rounded font-semibold text-slate-500 hover:text-slate-800">Mensal</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="h-60">
+                    <canvas id="chartTimeline"></canvas>
+                </div>
+            </div>
+
+            <!-- Análise de Duração das Inspeções -->
+            <div class="app-card p-5">
+                <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
+                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wide">
+                        <i class="fa-solid fa-stopwatch text-teal-500 mr-1"></i> Duração das Inspeções
+                    </h4>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mt-2">
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Média Auditada</span>
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valDuracaoAvg">0 min</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Mediana</span>
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valDuracaoMediana">0 min</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Mínima</span>
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valDuracaoMin">0 min</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[10px] font-bold text-slate-500 uppercase block">Máxima</span>
+                        <span class="text-xl font-bold text-slate-900 dark:text-white" id="valDuracaoMax">0 min</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">
+                    Intervalos calculados com base na diferença exata entre <code>Data início</code> e <code>Data Fim</code> registradas pelo aplicativo móvel.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SEÇÃO: TABELA ANALÍTICA DE INSPEÇÕES -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+        <div class="app-card p-5">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
+                        Histórico Analítico de Inspeções de Aplicação
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-0.5" id="tableRecordCount">Mostrando 30 de 30 registros</p>
+                </div>
+            </div>
+
+            <!-- Tabela com scroll horizontal -->
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Data</th>
+                            <th>Fazenda</th>
+                            <th>OS</th>
+                            <th>Operação</th>
+                            <th>Planta/Soca</th>
+                            <th>Vento (Campo / ERA5)</th>
+                            <th>UR% (Campo / ERA5)</th>
+                            <th>Temp (Campo / ERA5)</th>
+                            <th>Delta T (Campo / ERA5)</th>
+                            <th>Espaçamento</th>
+                            <th>Filtro</th>
+                            <th>Bicos</th>
+                            <th>Vazão</th>
+                            <th>Status</th>
+                            <th>Auditoria Climática</th>
+                            <th>Ocorrência / Equipamento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaHerbicida">
+                        <!-- Linhas geradas dinamicamente via dashboard.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginação -->
+            <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs">
+                <span id="pageInfo" class="text-slate-500 font-medium">Página 1 de 1</span>
+                <div class="flex items-center gap-1.5">
+                    <button id="prevPage" class="px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition">Anterior</button>
+                    <button id="nextPage" class="px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 disabled:opacity-40 transition">Próxima</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    <!-- SEÇÃO: AUDITORIA E CONFIABILIDADE DA BASE DE DADOS -->
+    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5 mb-10">
+        <div class="app-card p-5 border-l-4 border-l-blue-500">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wide flex items-center gap-2">
+                <i class="fa-solid fa-magnifying-glass-chart text-blue-500"></i> Auditoria da Base MapFy e Diagnóstico de Confiabilidade
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+                
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                        <i class="fa-solid fa-calculator text-amber-500 mr-1"></i> Investigação do Score = 0,00
+                    </span>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        100% dos 30 registros apresentam <code>Score = 0,00</code>. A pontuação automática não foi habilitada no formulário de defensivos do MapFy na safra atual, operando como formulário qualitativo e descritivo.
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                        <i class="fa-solid fa-cloud-bolt text-teal-500 mr-1"></i> Transição de Telemetria Climática
+                    </span>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        22 registros possuem telemetria meteorológica completa (Vento, UR e Temp). Os primeiros 8 registros foram lançados com observações textuais antes da estruturação dos campos no aplicativo móvel.
+                    </p>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                    <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                        <i class="fa-solid fa-file-circle-exclamation text-indigo-500 mr-1"></i> Divergência Cadastral na OS
+                    </span>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        No registro <code>#3791531</code>, o operador registrou texto <i>"Responsável sem a ordem de serviço"</i> no campo de OS, refletindo a avaliação NOK para disponibilidade de documentos.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    <!-- MODAL DE DETALHES DA INSPEÇÃO -->
+    <!-- MODAL DE DOSSIÊ METEOROLÓGICO INDIVIDUAL & AUDITORIA DE CAMPO -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto">
+            <!-- Cabeçalho do Dossiê -->
+            <div class="sticky top-0 bg-white/95 dark:bg-slate-800/95 backdrop-blur px-5 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-file-contract text-base"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white" id="modalTitle">Dossiê Meteorológico Individual</h3>
+                            <span id="modalAuditBadge" class="badge badge-emerald text-[11px]">Compatível</span>
+                            <span id="modalDataBadge" class="badge badge-slate text-[11px] font-bold text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-700/60 flex items-center">
+                                <i class="fa-solid fa-calendar-check text-emerald-500 mr-1.5"></i><span id="modalDataRealizacao">--/--/---- --:--</span>
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="modalSubtitle">Auditoria comparativa: Trilha A (Apontamento MapFy) × Trilha B (Reanálise Open-Meteo ERA5)</p>
+                    </div>
+                </div>
+                <button id="modalCloseBtn" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Corpo do Dossiê -->
+            <div class="p-5 space-y-5 text-xs" id="modalBody">
+                <canvas id="chartModalTimeline" class="hidden"></canvas>
+                <!-- Conteúdo gerado dinamicamente -->
+            </div>
+            
+            <!-- Rodapé do Modal -->
+            <div class="sticky bottom-0 bg-white/95 dark:bg-slate-800/95 backdrop-blur px-5 py-3 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                    <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> Auditoria Baseada em Stull (2011) e Reanálise Atmosférica ERA5
+                </span>
+                <button id="modalCloseBottomBtn" class="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 font-bold text-xs transition">
+                    Fechar Dossiê
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="js/data.js?v=2026.1201.3"></script>
+    <script src="js/herbicida_engine.js"></script>
+    <script src="js/weather_cache_data.js"></script>
+    <script src="js/weather_service.js"></script>
+    <!-- Motor Central Unificado de Mapas Pitangueiras -->
+    <script src="../Maps/pitangueiras_map_core.js?v=2026.1201.3"></script>
+    <style id="mapfy-filter-perfection">
+  #filterSection {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  #filterSection > div:first-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  #filterSection > div:first-child > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  #filterSection button#btnExportExcel,
+  #filterSection button#btnExportCSV,
+  #filterSection button#btnResetFilters,
+  #filterSection button[id*="PDF"],
+  #filterSection button[id*="pdf"],
+  #filterSection button[title*="PDF"] {
+    height: 40px !important;
+    min-width: 110px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+  }
+  #filterSection > div:has(#filterDataInicio) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  #filterSection > div:has(#filterDataInicio) select,
+  #filterSection > div:has(#filterDataInicio) input {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-overflow: ellipsis !important;
+  }
+  #filterSection > div:has(#filterDataInicio) label {
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+</style>
+<style>
+  .chart-fullscreen-active #confrontoChartContainer,
+  .chart-fullscreen-active .h-60,
+  .chart-fullscreen-active .h-72 {
+    flex: 1 1 0% !important;
+    height: calc(100vh - 140px) !important;
+    min-height: 0 !important;
+  }
+  .map-fullscreen-active #mapContainer,
+  .chart-fullscreen-active #mapContainer {
+    height: calc(100vh - 90px) !important;
+    width: 100% !important;
+  }
+  #btnTimelineDia.active,
+  #btnTimelineMes.active {
+    background-color: #059669 !important;
+    color: #ffffff !important;
+    border-color: #059669 !important;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+  }
+</style>
+<script src="js/dashboard.js?v=20261202_dtzones11"></script>
+    <script src="../Maps/pitangueiras_shapes_data.js"></script>
+    <script src="../common/js/map_shapes_layer.js?v=2026.1201.3"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
+</body>
+</html>
+

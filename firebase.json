@@ -1,0 +1,59 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      ".git/**",
+      ".firebase/**",
+      "**/*.log",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*firebase-adminsdk*.json",
+      "functions/**",
+      "Server_MapFy/**",
+      "Server_MapFy_RaspberryPi/**",
+      "scripts/**",
+      "scratch/**",
+      "*.py",
+      "*.bat",
+      "*.ps1",
+      "*.md",
+      "**/*.exe",
+      "**/*.dll",
+      "**/*.msi",
+      "**/*.sh",
+      "**/*.bat",
+      "**/*.ps1",
+      "**/*.zip",
+      "**/*.rar",
+      "**/*.7z"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+# Segredos e Credenciais de Acesso (NUNCA versionar)
+.env
+*.env
+.env.*
+!.env.example
+session_state.json
+**/session_state.json
+
+# Logs operacionais
+*.log
+*.log.*
+logs/
+Server_MapFy/*.log
+
+# Ambientes Virtuais Python
+.venv/
+venv/
+env/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Configurações de IDE e sistema
+.vscode/
+.idea/
+.kilo/
+.DS_Store
+Thumbs.db
+
+# Diretórios temporários de downloads brutos e locks
+MapfyDownloads/
+*.lock
+.extraction.lock
+**/watchdog_status.json
+relatorio_noite_*.txt
+loop_verificar_noite.ps1
+
+# Binarios pesados autonomos que excedem o limite de 100 MB do GitHub
+MapFyServer.exe
+**/MapFyServer.exe
+MapFy_Telegram_Monitor.exe
+**/MapFy_Telegram_Monitor.exe
+Server_MapFy/server/Maps/
+Server_MapFy/server/runtime/
+
+# Builds e temporarios do PyInstaller
+build/
+dist/
+*.spec.bak
+**/build/
+**/dist/
+
+# Bancos SQLite temporarios e locais
+*.db
+*.db-wal
+*.db-shm
+**/data/*.db
+**/data/*.db-wal
+**/data/*.db-shm
+
+# Pasta local do MapFy Intelligence Hub (sincronizada via OneDrive, sem subir no repo publico)
+MapFy Intelligence Hub/

@@ -1,0 +1,12 @@
+{
+  "name": "mapfy-functions",
+  "description": "Cloud Functions Admin e Auditoria MapFy - Usina Pitangueiras",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.1.0"
+  }
+}

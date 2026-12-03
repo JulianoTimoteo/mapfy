@@ -1,0 +1,216 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId} (Firebase Auth UID)
+    // Fields:
+    //   - email: string (required, immutable, 3..254 chars)
+    //   - displayName: string (optional, 0..150 chars)
+    //   - role: string (required, one of: 'MASTER', 'ADMINISTRADOR', 'SUPERVISOR', 'USUÁRIO', 'VISUALIZADOR')
+    //   - active: bool (required)
+    //   - allowedScreens: list<string> (required, max 100 items)
+    //   - mustChangePassword: bool (required)
+    //   - createdAt: timestamp (required, immutable)
+    //   - updatedAt: timestamp (required)
+    //   - lastLoginAt: timestamp | null (optional)
+    //
+    // Collection: users_audit
+    // Document ID: {auditId}
+    // Fields:
+    //   - userId: string (required, 1..128 chars)
+    //   - action: string (required, 1..100 chars)
+    //   - targetUserId: string (optional, 0..128 chars)
+    //   - details: string (optional, 0..1000 chars)
+    //   - createdAt: timestamp (required)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function callerExists() {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getCallerData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActiveMaster() {
+      return callerExists() &&
+        getCallerData().active == true &&
+        getCallerData().role == 'MASTER';
+    }
+
+    function isActiveAdmin() {
+      return callerExists() &&
+        getCallerData().active == true &&
+        getCallerData().role in ['MASTER', 'ADMINISTRADOR'];
+    }
+
+    function isPermanentMasterEmail(email) {
+      return email == 'jtsdowload@gmail.com';
+    }
+
+    function isValidRole(role) {
+      return role in ['MASTER', 'ADMINISTRADOR', 'SUPERVISOR', 'USUÁRIO', 'VISUALIZADOR'];
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return data.keys().hasAll([
+          'email',
+          'role',
+          'active',
+          'allowedScreens',
+          'mustChangePassword',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'email',
+          'displayName',
+          'role',
+          'active',
+          'allowedScreens',
+          'mustChangePassword',
+          'createdAt',
+          'updatedAt',
+          'lastLoginAt'
+        ]) &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 150)) &&
+        isValidRole(data.role) &&
+        data.active is bool &&
+        data.allowedScreens is list &&
+        data.allowedScreens.size() <= 100 &&
+        data.mustChangePassword is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (!('lastLoginAt' in data) || data.lastLoginAt == null || data.lastLoginAt is timestamp);
+    }
+
+    function isValidAudit(data) {
+      return data.keys().hasAll(['userId', 'action', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'action', 'targetUserId', 'details', 'createdAt']) &&
+        data.userId is string &&
+        data.userId.size() >= 1 &&
+        data.userId.size() <= 128 &&
+        data.action is string &&
+        data.action.size() >= 1 &&
+        data.action.size() <= 100 &&
+        (!('targetUserId' in data) || (data.targetUserId is string && data.targetUserId.size() <= 128)) &&
+        (!('details' in data) || (data.details is string && data.details.size() <= 1000)) &&
+        data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Leitura individual: próprio usuário ou MASTER/ADMINISTRADOR ativos
+      allow get: if isOwner(userId) || isActiveAdmin();
+
+      // Listagem: apenas MASTER ou ADMINISTRADOR ativos
+      allow list: if isActiveAdmin();
+
+      // Criação:
+      // 1. MASTER ativo pode criar qualquer usuário válido
+      // 2. ADMINISTRADOR ativo pode criar usuários válidos, exceto com role 'MASTER'
+      // 3. Próprio usuário no primeiro login com role 'VISUALIZADOR'
+      //    (ou 'MASTER' exclusivamente para jtsdowload@gmail.com)
+      allow create: if isValidUser(request.resource.data) && (
+        isActiveMaster() ||
+        (isActiveAdmin() && request.resource.data.role != 'MASTER') ||
+        (
+          isOwner(userId) &&
+          (
+            request.resource.data.role == 'VISUALIZADOR' ||
+            (
+              request.resource.data.role == 'MASTER' &&
+              isPermanentMasterEmail(request.auth.token.email)
+            )
+          )
+        )
+      );
+
+      // Atualização:
+      // - createdAt e email são imutáveis
+      // - Usuário MASTER permanente (jtsdowload@gmail.com) NUNCA pode perder role 'MASTER' nem ficar active == false
+      // - MASTER ativo pode atualizar qualquer usuário (respeitando proteção do MASTER permanente)
+      // - ADMINISTRADOR ativo pode atualizar outros usuários, mas NÃO pode alterar MASTER nem promover para MASTER
+      // - Próprio usuário pode atualizar apenas displayName, lastLoginAt, mustChangePassword (para false) e updatedAt
+      allow update: if isValidUser(request.resource.data) &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.email == resource.data.email &&
+        (
+          !isPermanentMasterEmail(resource.data.email) ||
+          (request.resource.data.role == 'MASTER' && request.resource.data.active == true)
+        ) &&
+        (
+          isActiveMaster() ||
+          (
+            isActiveAdmin() &&
+            resource.data.role != 'MASTER' &&
+            !isPermanentMasterEmail(resource.data.email) &&
+            request.resource.data.role != 'MASTER'
+          ) ||
+          (
+            isOwner(userId) &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName',
+              'lastLoginAt',
+              'mustChangePassword',
+              'updatedAt'
+            ]) &&
+            request.resource.data.role == resource.data.role &&
+            request.resource.data.active == resource.data.active &&
+            request.resource.data.allowedScreens == resource.data.allowedScreens &&
+            (
+              request.resource.data.mustChangePassword == false ||
+              request.resource.data.mustChangePassword == resource.data.mustChangePassword
+            )
+          )
+        );
+
+      // Exclusão: apenas MASTER ou ADMINISTRADOR ativos, e NUNCA o MASTER permanente ou qualquer MASTER
+      allow delete: if isActiveAdmin() &&
+        !isPermanentMasterEmail(resource.data.email) &&
+        resource.data.role != 'MASTER';
+    }
+
+    match /users_audit/{auditId} {
+      allow read: if isActiveAdmin();
+      allow create: if isAuthenticated() &&
+        isValidAudit(request.resource.data) &&
+        (request.resource.data.userId == request.auth.uid || isActiveAdmin());
+      allow update, delete: if false;
+    }
+
+    // Bloqueio padrão para qualquer outra coleção não listada
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
