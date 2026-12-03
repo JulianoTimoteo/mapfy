@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
- * Total: 391 registros
- * Atualizado em: 03/12/2026 08:53
+ * Total: 392 registros
+ * Atualizado em: 03/12/2026 09:12
  */
 window.RAW_INSPECTIONS = [
   {
@@ -11463,6 +11463,36 @@ window.RAW_INSPECTIONS = [
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
     "Fazenda": "189501"
+  },
+  {
+    "ID": "4085923",
+    "Usuário": "frente3@usinapitangueiras.com.br",
+    "Data": "03/12/2026 08:56",
+    "Latitude": "-21.07508000000000",
+    "Longitude": "-48.42093000000000",
+    "Data início": "03/12/2026 08:49",
+    "Data Fim": "03/12/2026 08:53",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "251210: Lucas Barbosa Sobrinho Rodrigues ",
+    "Turno": "A",
+    "Frente": "11 - FRENTE 11",
+    "Local (Fazenda - Talhão)": "106001",
+    "OBS": "Área de vivência 87287",
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "NÃO",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "106001"
   },
   {
     "ID": "4085881",
