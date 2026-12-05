@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - subsolagem
  * Total: 367 registros
- * Atualizado em: 05/12/2026 15:45
+ * Atualizado em: 05/12/2026 16:15
  */
 window.RAW_SUBSOLAGEM = [
   {
