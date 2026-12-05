@@ -1,11 +1,7 @@
 /**
  * Dados Consolidados - herbicida
- * Total: 37 registros
-<<<<<<< HEAD
- * Atualizado em: 03/12/2026 14:43
-=======
- * Atualizado em: 03/12/2026 14:48
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
+ * Total: 35 registros
+ * Atualizado em: 05/12/2026 11:46
  */
 window.HERBICIDA_DATA = [
   {
@@ -952,59 +948,5 @@ window.HERBICIDA_DATA = [
     "Vazão": "250",
     "Observações": "Equipamento 70122",
     "Fazenda.1": "36807"
-  },
-  {
-    "ID": "4084822",
-    "Usuário": "qualidade9@usinapitangueiras.com.br",
-    "Data": "02/12/2026 10:12",
-    "Latitude": "-20.80443000000000",
-    "Longitude": "-48.59276000000000",
-    "Data início": "02/12/2026 10:10",
-    "Data Fim": "02/12/2026 10:12",
-    "Status": "Open",
-    "Score": "0.00",
-    "Fazenda": "34702",
-    "Ordem de Serviço": "3931",
-    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
-    "Planta ou Soca": "Soca",
-    "O responsável realizou a avaliação de qualidade antes de iniciar a operação?": "OK",
-    "O responsável possui a Ordem de Serviço e o Mapa da Área disponíveis na frente?": "OK",
-    "Vento": "1.8",
-    "Umidade Relativa": "57",
-    "Temperatura": "32.6",
-    "Espaçamento de Bico": "0.5",
-    "Abertura do leque": "OK",
-    "Limpeza de filtros da bomba do implemento": "OK",
-    "Limpeza de bicos": "OK",
-    "Vazão": "150",
-    "Observações": "Equipamento 70121",
-    "Fazenda.1": "34702"
-  },
-  {
-    "ID": "4081323",
-    "Usuário": "qualidade9@usinapitangueiras.com.br",
-    "Data": "30/11/2026 09:55",
-    "Latitude": "-20.89115000000000",
-    "Longitude": "-48.44500000000000",
-    "Data início": "30/11/2026 09:51",
-    "Data Fim": "30/11/2026 09:55",
-    "Status": "Open",
-    "Score": "0.00",
-    "Fazenda": "250703",
-    "Ordem de Serviço": "3917",
-    "Operação": "1031-1ª APLICAÇÃO DE HERBICIDA",
-    "Planta ou Soca": "Soca",
-    "O responsável realizou a avaliação de qualidade antes de iniciar a operação?": "OK",
-    "O responsável possui a Ordem de Serviço e o Mapa da Área disponíveis na frente?": "OK",
-    "Vento": "0",
-    "Umidade Relativa": "65",
-    "Temperatura": "30.2",
-    "Espaçamento de Bico": "1.4",
-    "Abertura do leque": "OK",
-    "Limpeza de filtros da bomba do implemento": "OK",
-    "Limpeza de bicos": "OK",
-    "Vazão": "150",
-    "Observações": "Equipamento 70122\n\nNa verificação foi identificado que o registro do filtro esta com defeito e não está fechando totalmente, sendo assim quando é tirado o filtro fica com vazamento de produto. ",
-    "Fazenda.1": "250703"
   }
 ];

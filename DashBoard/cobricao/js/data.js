@@ -1,11 +1,7 @@
 /**
  * Dados Consolidados - cobricao
  * Total: 2051 registros
-<<<<<<< HEAD
- * Atualizado em: 03/12/2026 14:43
-=======
- * Atualizado em: 03/12/2026 14:48
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
+ * Atualizado em: 05/12/2026 11:46
  */
 window.COBRICAO_DATA = [
   {
@@ -36846,7 +36842,7 @@ window.COBRICAO_DATA = [
     "Data Fim": "14/11/2026 14:09",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3745",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",
@@ -36864,7 +36860,7 @@ window.COBRICAO_DATA = [
     "Data Fim": "14/11/2026 14:08",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3745",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",
@@ -36882,7 +36878,7 @@ window.COBRICAO_DATA = [
     "Data Fim": "14/11/2026 14:07",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3745",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",
@@ -36900,7 +36896,7 @@ window.COBRICAO_DATA = [
     "Data Fim": "14/11/2026 14:06",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3746",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",
@@ -36918,7 +36914,7 @@ window.COBRICAO_DATA = [
     "Data Fim": "14/11/2026 14:05",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3745",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",

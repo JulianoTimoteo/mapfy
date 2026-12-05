@@ -1,11 +1,7 @@
 /**
  * Dados Consolidados - subsolagem
  * Total: 367 registros
-<<<<<<< HEAD
- * Atualizado em: 03/12/2026 14:43
-=======
- * Atualizado em: 03/12/2026 14:48
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
+ * Atualizado em: 05/12/2026 11:46
  */
 window.RAW_SUBSOLAGEM = [
   {
@@ -7300,7 +7296,7 @@ window.RAW_SUBSOLAGEM = [
     "Score": "0.00",
     "Score perc.": "0",
     "Score desc.": "Profundidade",
-    "Data Lançamento": "10/01/2026",
+    "Data Lançamento": "10/01/2026 00:00",
     "Local (Fazenda - Talhão)": "151901",
     "OS": "2625",
     "Frente": "53 - PRÓPRIA TRATOS - MOTOMECANIZAÇÃO",
@@ -7320,7 +7316,7 @@ window.RAW_SUBSOLAGEM = [
     "Score": "0.00",
     "Score perc.": "0",
     "Score desc.": "Profundidade",
-    "Data Lançamento": "10/01/2026",
+    "Data Lançamento": "10/01/2026 00:00",
     "Local (Fazenda - Talhão)": "151901",
     "OS": "2625",
     "Frente": "53 - PRÓPRIA TRATOS - MOTOMECANIZAÇÃO",
@@ -7340,7 +7336,7 @@ window.RAW_SUBSOLAGEM = [
     "Score": "0.00",
     "Score perc.": "0",
     "Score desc.": "Profundidade",
-    "Data Lançamento": "10/01/2026",
+    "Data Lançamento": "10/01/2026 00:00",
     "Local (Fazenda - Talhão)": "151901",
     "OS": "2625",
     "Frente": "53 - PRÓPRIA TRATOS - MOTOMECANIZAÇÃO",

@@ -1,11 +1,7 @@
 /**
  * Dados Consolidados - abertura_asa
  * Total: 985 registros
-<<<<<<< HEAD
- * Atualizado em: 03/12/2026 14:43
-=======
- * Atualizado em: 03/12/2026 14:48
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
+ * Atualizado em: 05/12/2026 11:46
  */
 window.ABERTURA_ASA_RAW_DATA = [
   {
@@ -17712,7 +17708,7 @@ window.ABERTURA_ASA_RAW_DATA = [
     "Data Fim": "14/11/2026 10:58",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3745",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",
@@ -17730,7 +17726,7 @@ window.ABERTURA_ASA_RAW_DATA = [
     "Data Fim": "14/11/2026 10:57",
     "Status": "Open",
     "Score": "0.00",
-    "Data Lançamento": "11/14/2026",
+    "Data Lançamento": "14/11/2026 00:00",
     "Local (Fazenda - Talhão)": "46601",
     "OS": "3745",
     "Frente": "261 - FRENTE PRÓPRIA  (EDMILSON)",
