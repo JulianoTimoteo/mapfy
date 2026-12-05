@@ -410,7 +410,7 @@ if (!state.map || !state.markersLayer) return;
     };
 
     // --- CONFIGURAÇÃO DE LEGENDA RICA PARA DONUTS (VALOR + PORCENTAGEM) ---
-    function createDonutLegendConfig(textColor, position = 'right') {
+    function createDonutLegendConfig(textColor, position = 'bottom') {
         const isDark = document.documentElement.classList.contains('dark');
         const activeTextColor = isDark ? '#FFFFFF' : '#0F172A';
         return {
@@ -620,6 +620,12 @@ if (!state.map || !state.markersLayer) return;
                             }
                         },
                         tooltip: {
+<<<<<<< HEAD
+                            padding: 12,
+                            titleMarginBottom: 6,
+                            bodySpacing: 4,
+=======
+>>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
                             filter: ctx => ctx.dataset.label === 'Campo (MapFy)' || ctx.dataset.label === 'Modelo ERA5',
                             callbacks: {
                                 title: items => {
@@ -659,7 +665,7 @@ if (!state.map || !state.markersLayer) return;
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: createDonutLegendConfig(textColor, 'right'),
+                        legend: createDonutLegendConfig(textColor, 'bottom'),
                         tooltip: {
                             callbacks: {
                                 label: ctx => {
@@ -692,7 +698,7 @@ if (!state.map || !state.markersLayer) return;
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: createDonutLegendConfig(textColor, 'right'),
+                        legend: createDonutLegendConfig(textColor, 'bottom'),
                         tooltip: {
                             callbacks: {
                                 label: ctx => {
@@ -1121,13 +1127,25 @@ if (!state.map || !state.markersLayer) return;
                     : (tempC !== null && rhPct !== null ? stullDt(tempC, rhPct) : null);
                 const dtEra5 = (api && api.deltaT !== null && api.deltaT !== undefined) ? Number(api.deltaT) : null;
 
+<<<<<<< HEAD
+                const equipStr = (Array.isArray(r.equipamentos_nomes) && r.equipamentos_nomes.length > 0)
+                    ? r.equipamentos_nomes.join(', ')
+                    : (r.equipamento || r.Equipamento || r.trator || (r.obs && /equipamento|trator/i.test(r.obs) ? r.obs : '—'));
+=======
+>>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
                 const meta = {
                     id: r.id,
                     dtCampo: dtCampo !== null ? dtCampo.toFixed(2) : '—',
                     dtEra5: dtEra5 !== null ? dtEra5.toFixed(2) : '—',
+<<<<<<< HEAD
+                    frente: r.frente || r.Frente || (r.os ? `OS ${r.os}` : '—'),
+                    equip: equipStr,
+                    data: r.data || r.data_hora || r.Data || '—',
+=======
                     frente: r.frente || r.Frente || '—',
                     equip: r.equipamento || r.Equipamento || r.trator || '—',
                     data: r.data_hora || r.Data || '—',
+>>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
                     talhao: r.fazenda || r.Fazenda || r.talhao || '—'
                 };
 
@@ -1283,8 +1301,11 @@ if (!state.map || !state.markersLayer) return;
 
         // 8. Timeline
         if (state.charts.timeline) {
+            const evoRecords = (!state.syncWithGlobalFilter && typeof getRecordsForDateRange === 'function')
+                ? getRecordsForDateRange(records, state.evolutionRange)
+                : records;
             const timelineData = (typeof HerbicidaEngine.computeTemporalData === 'function')
-                ? HerbicidaEngine.computeTemporalData(records, state.timelineMode)
+                ? HerbicidaEngine.computeTemporalData(evoRecords, state.timelineMode)
                 : [];
             state.charts.timeline.data.labels = timelineData.map(t => t.label);
             if (!state.charts.timeline.data.datasets || state.charts.timeline.data.datasets.length < 2) {
@@ -1826,6 +1847,9 @@ if (!state.map || !state.markersLayer) return;
                 : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`;
             btn.title = isFs ? 'Restaurar Tamanho Original' : 'Visualizar Gráfico em Tela Cheia';
         }
+        if (card.querySelector('#mapContainer') && state.map && typeof state.map.invalidateSize === 'function') {
+            setTimeout(() => state.map.invalidateSize(), 150);
+        }
         if (canvas && typeof Chart !== 'undefined' && typeof Chart.getChart === 'function') {
             const chart = Chart.getChart(canvas);
             if (chart) {
@@ -1951,16 +1975,32 @@ if (!state.map || !state.markersLayer) return;
         const btnDia = document.getElementById('btnTimelineDia');
         const btnMes = document.getElementById('btnTimelineMes');
         if (btnDia && btnMes) {
+            const setTimelineBtnState = (mode) => {
+                const activeCls = 'active px-2.5 py-1 rounded-md text-xs font-bold shadow-sm transition-all cursor-pointer';
+                const idleCls = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer';
+                btnDia.className = mode === 'dia' ? activeCls : idleCls;
+                btnMes.className = mode === 'mes' ? activeCls : idleCls;
+                if (mode === 'dia') {
+                    btnDia.style.setProperty('background-color', '#059669', 'important');
+                    btnDia.style.setProperty('color', '#ffffff', 'important');
+                    btnMes.style.removeProperty('background-color');
+                    btnMes.style.removeProperty('color');
+                } else {
+                    btnMes.style.setProperty('background-color', '#059669', 'important');
+                    btnMes.style.setProperty('color', '#ffffff', 'important');
+                    btnDia.style.removeProperty('background-color');
+                    btnDia.style.removeProperty('color');
+                }
+            };
+            setTimelineBtnState(state.timelineMode || 'dia');
             btnDia.addEventListener('click', () => {
                 state.timelineMode = 'dia';
-                btnDia.className = 'px-2 py-0.5 rounded font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300';
-                btnMes.className = 'px-2 py-0.5 rounded font-semibold text-slate-500 hover:text-slate-800';
+                setTimelineBtnState('dia');
                 updateChartsData(state.filteredRecords, HerbicidaEngine.computeWeatherStats(state.filteredRecords), HerbicidaEngine.computeEquipmentCondition(state.filteredRecords), HerbicidaEngine.computeOperationBreakdown(state.filteredRecords), HerbicidaEngine.computePlantaSocaBreakdown(state.filteredRecords));
             });
             btnMes.addEventListener('click', () => {
                 state.timelineMode = 'mes';
-                btnMes.className = 'px-2 py-0.5 rounded font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300';
-                btnDia.className = 'px-2 py-0.5 rounded font-semibold text-slate-500 hover:text-slate-800';
+                setTimelineBtnState('mes');
                 updateChartsData(state.filteredRecords, HerbicidaEngine.computeWeatherStats(state.filteredRecords), HerbicidaEngine.computeEquipmentCondition(state.filteredRecords), HerbicidaEngine.computeOperationBreakdown(state.filteredRecords), HerbicidaEngine.computePlantaSocaBreakdown(state.filteredRecords));
             });
         }
@@ -2085,7 +2125,8 @@ if (!state.map || !state.markersLayer) return;
         if (!range || range === 'ALL' || !records || records.length === 0) return records;
         const daysSet = new Set();
         records.forEach(r => {
-            const d = r.dataBR || r.data_dia || (r.dataStr ? r.dataStr.split(' ')[0] : '') || (r.data ? String(r.data).split(' ')[0] : '');
+            const rawD = r.data || r.dataBR || r.data_dia || r.data_hora || r.Data || r.dataStr || '';
+            const d = String(rawD).split(' ')[0].trim();
             if (d && d.includes('/')) daysSet.add(d);
         });
 
@@ -2102,7 +2143,8 @@ if (!state.map || !state.markersLayer) return;
         const targetDays = new Set(sortedDays.slice(-count));
 
         return records.filter(r => {
-            const d = r.dataBR || r.data_dia || (r.dataStr ? r.dataStr.split(' ')[0] : '') || (r.data ? String(r.data).split(' ')[0] : '');
+            const rawD = r.dataBR || r.data_dia || r.data_hora || r.Data || r.dataStr || r.data || '';
+            const d = String(rawD).split(' ')[0].trim();
             return targetDays.has(d);
         });
     }
@@ -2149,12 +2191,22 @@ if (!state.map || !state.markersLayer) return;
             });
         }
 
+        const refreshEvoChart = () => {
+            updateChartsData(
+                state.filteredRecords,
+                HerbicidaEngine.computeWeatherStats(state.filteredRecords),
+                HerbicidaEngine.computeEquipmentCondition(state.filteredRecords),
+                HerbicidaEngine.computeOperationBreakdown(state.filteredRecords),
+                HerbicidaEngine.computePlantaSocaBreakdown(state.filteredRecords)
+            );
+        };
+
         if (btnSync && !btnSync._listenerAttached) {
             btnSync._listenerAttached = true;
             btnSync.addEventListener('click', () => {
                 state.syncWithGlobalFilter = !state.syncWithGlobalFilter;
                 updateEvoControlsUI();
-                if (typeof applyFilters === 'function') applyFilters();
+                refreshEvoChart();
             });
         }
 
@@ -2165,7 +2217,7 @@ if (!state.map || !state.markersLayer) return;
                     if (state.syncWithGlobalFilter) return;
                     state.evolutionRange = btn.getAttribute('data-evo-range') || '7D';
                     updateEvoControlsUI();
-                    if (typeof applyFilters === 'function') applyFilters();
+                    refreshEvoChart();
                 });
             }
         });
