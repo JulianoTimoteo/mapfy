@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
  * Total: 398 registros
- * Atualizado em: 05/12/2026 12:07
+ * Atualizado em: 05/12/2026 12:15
  */
 window.RAW_INSPECTIONS = [
   {
@@ -11195,36 +11195,6 @@ window.RAW_INSPECTIONS = [
     "Fazenda": "43101"
   },
   {
-    "ID": "4089105",
-    "Usuário": "frente4@usinapitangueiras.com.br",
-    "Data": "05/12/2026 11:28",
-    "Latitude": "-20.86196000000000",
-    "Longitude": "-48.46366000000000",
-    "Data início": "05/12/2026 11:17",
-    "Data Fim": "05/12/2026 11:28",
-    "Status": "Open",
-    "Score": "0.00",
-    "Score perc.": "0",
-    "Score desc.": "Baixo",
-    "Responsável": "Arthur marioto 272760",
-    "Turno": "A",
-    "Frente": "12 - FRENTE 12",
-    "Local (Fazenda - Talhão)": "37330",
-    "OBS": null,
-    "Água Potável em temperatura adequada ?": "SIM",
-    "Possui água para higienização ?": "SIM",
-    "Possui papel higiênico e suporte?": "SIM",
-    "Possui papel toalha e suporte ?": "SIM",
-    "Pia e descarga funcionando ?": "SIM",
-    "Limpeza": "BOM",
-    "Possui algum item quebrado ou em falta?": "SIM",
-    "Está utilizando fita de Isolamento": "SIM",
-    "Está utilizando  cone de Sinalização ?": "SIM",
-    "Bancos Fixos": "SIM",
-    "Extintor": "SIM",
-    "Fazenda": "37330"
-  },
-  {
     "ID": "4088567",
     "Usuário": "frente3@usinapitangueiras.com.br",
     "Data": "04/12/2026 19:05",
@@ -11943,5 +11913,35 @@ window.RAW_INSPECTIONS = [
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
     "Fazenda": "36001"
+  },
+  {
+    "ID": "4089105",
+    "Usuário": "frente4@usinapitangueiras.com.br",
+    "Data": "05/12/2026 11:28",
+    "Latitude": "-20.86196000000000",
+    "Longitude": "-48.46366000000000",
+    "Data início": "05/12/2026 11:17",
+    "Data Fim": "05/12/2026 11:28",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "Arthur marioto 272760",
+    "Turno": "A",
+    "Frente": "12 - FRENTE 12",
+    "Local (Fazenda - Talhão)": "37330",
+    "OBS": null,
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "SIM",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "37330"
   }
 ];
