@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - tpl_5s
  * Total: 90 registros
- * Atualizado em: 06/12/2026 01:15
+ * Atualizado em: 06/12/2026 01:45
  */
 window.TPL_5S_DATA = [
   {
