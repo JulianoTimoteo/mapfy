@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - sulcacao
  * Total: 2891 registros
- * Atualizado em: 07/12/2026 00:15
+ * Atualizado em: 07/12/2026 00:46
  */
 window.SULCACAO_RAW_DATA = [
   {
