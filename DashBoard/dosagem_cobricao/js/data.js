@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - dosagem_cobricao
  * Total: 945 registros
- * Atualizado em: 07/12/2026 01:46
+ * Atualizado em: 07/12/2026 02:15
  */
 window.DOSAGEM_COBRICAO_DATA = [
   {
