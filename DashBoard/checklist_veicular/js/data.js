@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - checklist_veicular
- * Total: 1376 registros
- * Atualizado em: 08/12/2026 16:46
+ * Total: 1378 registros
+ * Atualizado em: 08/12/2026 17:17
  */
 window.CHECKLIST_DATA = [
   {
@@ -31303,6 +31303,52 @@ window.CHECKLIST_DATA = [
     "Estado de Criticidade Veículo": "Leve(Liberado)",
     "Observacoes": "Sem avaria.",
     "ID COLABORADOR": "285190",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4092331",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "08/12/2026 16:46",
+    "Latitude": "-21.04690000000000",
+    "Longitude": "-48.26492000000000",
+    "Data início": "08/12/2026 14:13",
+    "Data Fim": "08/12/2026 15:58",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "461425 - CHEVROLET SPIN AT PREMIER - ALUGADO(SVA9F34)",
+    "GESTORES": "FABIO JUNIO FERREIRA BARBOZA",
+    "Condutor": "Ivone Lopes Faria",
+    "Data Hora": "08/12/2026 15:39",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": "24. Para-choque Traseiro ",
+    "Estado de Criticidade Veículo": "Moderado(Condutor notificado)",
+    "Observacoes": "Parachoque traseiro (está dentro do porta malas, aguardando fixação)\nLateral esquerda da tampa do porta malas (fazer funilaria)",
+    "ID COLABORADOR": "283080",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4092332",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "08/12/2026 16:38",
+    "Latitude": "-21.04704000000000",
+    "Longitude": "-48.26485000000000",
+    "Data início": "08/12/2026 15:58",
+    "Data Fim": "08/12/2026 16:38",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "463525 - FIAT MOBI TREKKING 1.0 - ALUGADO(TEL2A25)",
+    "GESTORES": "PAULO ANTONIO VIANA IESI",
+    "Condutor": "José Ricardo do Carmo ",
+    "Data Hora": "08/12/2026 16:37",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Moderado(Condutor notificado)",
+    "Observacoes": "Risco na porta do passageiro lateral direita.",
+    "ID COLABORADOR": "84165",
     "ID DO AVALIADOR(A)": "272640",
     "Abrir Os": "NÃO",
     "Os": null
