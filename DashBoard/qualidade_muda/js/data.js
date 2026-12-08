@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - qualidade_muda
  * Total: 2744 registros
- * Atualizado em: 08/12/2026 07:17
+ * Atualizado em: 08/12/2026 07:47
  */
 window.QUALIDADE_MUDA_DATA = [
   {
