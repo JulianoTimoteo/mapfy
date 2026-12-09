@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - qualidade_cana
  * Total: 2613 registros
- * Atualizado em: 09/12/2026 00:46
+ * Atualizado em: 09/12/2026 01:16
  */
 window.QUALIDADE_CANA_DATA = [
   {
