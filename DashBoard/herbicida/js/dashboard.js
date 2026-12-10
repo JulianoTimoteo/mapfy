@@ -620,12 +620,9 @@ if (!state.map || !state.markersLayer) return;
                             }
                         },
                         tooltip: {
-<<<<<<< HEAD
                             padding: 12,
                             titleMarginBottom: 6,
                             bodySpacing: 4,
-=======
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
                             filter: ctx => ctx.dataset.label === 'Campo (MapFy)' || ctx.dataset.label === 'Modelo ERA5',
                             callbacks: {
                                 title: items => {
@@ -1127,25 +1124,16 @@ if (!state.map || !state.markersLayer) return;
                     : (tempC !== null && rhPct !== null ? stullDt(tempC, rhPct) : null);
                 const dtEra5 = (api && api.deltaT !== null && api.deltaT !== undefined) ? Number(api.deltaT) : null;
 
-<<<<<<< HEAD
                 const equipStr = (Array.isArray(r.equipamentos_nomes) && r.equipamentos_nomes.length > 0)
                     ? r.equipamentos_nomes.join(', ')
                     : (r.equipamento || r.Equipamento || r.trator || (r.obs && /equipamento|trator/i.test(r.obs) ? r.obs : '—'));
-=======
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
                 const meta = {
                     id: r.id,
                     dtCampo: dtCampo !== null ? dtCampo.toFixed(2) : '—',
                     dtEra5: dtEra5 !== null ? dtEra5.toFixed(2) : '—',
-<<<<<<< HEAD
                     frente: r.frente || r.Frente || (r.os ? `OS ${r.os}` : '—'),
                     equip: equipStr,
                     data: r.data || r.data_hora || r.Data || '—',
-=======
-                    frente: r.frente || r.Frente || '—',
-                    equip: r.equipamento || r.Equipamento || r.trator || '—',
-                    data: r.data_hora || r.Data || '—',
->>>>>>> 3da48946d7440b742daf93e164254ce4473f597a
                     talhao: r.fazenda || r.Fazenda || r.talhao || '—'
                 };
 
