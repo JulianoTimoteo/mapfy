@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
  * Total: 402 registros
- * Atualizado em: 10/12/2026 20:13
+ * Atualizado em: 10/12/2026 20:36
  */
 window.RAW_INSPECTIONS = [
   {
