@@ -162,6 +162,7 @@
         }
 
         function showPwaToast() {
+            return; // Toast de instalação PWA desativado por solicitação do usuário
             if (document.getElementById('mapfy-pwa-install-toast')) return;
             if (localStorage.getItem('mapfy_pwa_installed') === 'true') return;
 
@@ -810,24 +811,33 @@
                     return;
                 }
 
-                // Se houver modal de Raio-X aberto sobre a tela cheia, fecha primeiro o modal
-                const openModal = document.querySelector('#recordModal:not(.hidden), #detailModal:not(.hidden), #detailsModal:not(.hidden), #recordDetailModal:not(.hidden)');
+                // Fecha qualquer modal aberto sobre a tela
+                const openModal = document.querySelector('#recordModal:not(.hidden), #detailModal:not(.hidden), #detailsModal:not(.hidden), #recordDetailModal:not(.hidden), #modalAuditoria:not(.hidden), #modalAreaParams:not(.hidden)');
                 if (openModal) {
                     openModal.classList.add('hidden');
+                    openModal.style.display = 'none';
                     return;
                 }
 
-                if (activeFullscreenEl) {
-                    if (activeFullscreenEl.classList.contains('map-fullscreen-active')) {
-                        const mapEl = activeFullscreenEl.querySelector('div[id^="map"], .leaflet-container');
-                        toggleMapFullscreen(activeFullscreenEl, mapEl);
-                    } else if (activeFullscreenEl.classList.contains('chart-fullscreen-active')) {
-                        const canvas = activeFullscreenEl.querySelector('canvas');
-                        toggleChartFullscreen(activeFullscreenEl, canvas);
+                const fsMapCard = document.querySelector('.map-fullscreen-active');
+                if (fsMapCard) {
+                    const mapEl = fsMapCard.querySelector('div[id^="map"], .leaflet-container');
+                    toggleMapFullscreen(fsMapCard, mapEl);
+                    return;
+                }
+
+                const fsChartCard = document.querySelector('.chart-fullscreen-active');
+                if (fsChartCard) {
+                    const canvas = fsChartCard.querySelector('canvas');
+                    if (typeof window.toggleCardFullscreen === 'function' && fsChartCard.querySelector('.btn-chart-fullscreen')) {
+                        window.toggleCardFullscreen(fsChartCard.querySelector('.btn-chart-fullscreen'));
+                    } else {
+                        toggleChartFullscreen(fsChartCard, canvas);
                     }
+                    return;
                 }
             }
-        });
+        }, true);
     }
 
     // =========================================================================
@@ -1941,14 +1951,14 @@
         if (clean.includes('geolocaliza') || clean.includes('mapa') || clean.includes('espacial') || clean.includes('campo')) {
             return INFO_KNOWLEDGE_BASE['geolocalizacao'];
         }
-        if (clean.includes('ordem de serviço') || clean.includes('os') || clean.includes('manutenção')) {
+        if (clean.includes('filtro')) {
+            return INFO_KNOWLEDGE_BASE['filtros'];
+        }
+        if (clean.includes('ordem de serviço') || clean.includes('ordem de servico') || /\bos\b/.test(clean) || clean.includes('manutenção')) {
             return INFO_KNOWLEDGE_BASE['ordem_servico'];
         }
         if (clean.includes('tabela') || clean.includes('auditoria') || clean.includes('lançamento') || clean.includes('prontuário')) {
             return INFO_KNOWLEDGE_BASE['registros'];
-        }
-        if (clean.includes('filtro')) {
-            return INFO_KNOWLEDGE_BASE['filtros'];
         }
         if (clean.includes('planta') || clean.includes('soca') || clean.includes('carreador')) {
             return INFO_KNOWLEDGE_BASE['planta_soca'];
@@ -2719,12 +2729,15 @@
     // =========================================================================
     function setupPinFilterBar() {
         const filterBody = document.getElementById('filterCollapsibleBody');
-        const filterContainer = filterBody
+        const rawContainer = filterBody
             ? (filterBody.closest('section, .app-card, .rounded-2xl, .rounded-xl') || filterBody.parentElement)
             : Array.from(document.querySelectorAll('section, div')).find(el => {
                 const h = el.querySelector('h2, h3, h4');
                 return h && /Filtros Dinâmicos|Filtros Operacionais|Filtros Globais/i.test(h.textContent) && el.querySelector('select, input');
             });
+        const filterContainer = (rawContainer && rawContainer.querySelector('.filters-card'))
+            ? rawContainer.querySelector('.filters-card')
+            : rawContainer;
 
         if (!filterContainer || filterContainer.dataset.pinFilterInit === '1') return;
         filterContainer.dataset.pinFilterInit = '1';
@@ -2798,7 +2811,7 @@
         btnPin.style.top = '10px';
         btnPin.style.right = '12px';
         btnPin.style.zIndex = '50';
-        const headerRow = filterContainer.firstElementChild;
+        const headerRow = Array.from(filterContainer.children).find(ch => getComputedStyle(ch).display !== 'none') || filterContainer.firstElementChild;
         if (headerRow) headerRow.style.paddingRight = '44px';
         filterContainer.appendChild(btnPin);
         applyPinState();
