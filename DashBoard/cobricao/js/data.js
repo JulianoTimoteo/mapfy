@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - cobricao
  * Total: 2051 registros
- * Atualizado em: 10/12/2026 16:35
+ * Atualizado em: 10/12/2026 16:47
  */
 window.COBRICAO_DATA = [
   {
