@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
- * Total: 402 registros
- * Atualizado em: 11/12/2026 06:00
+ * Total: 404 registros
+ * Atualizado em: 11/12/2026 07:24
  */
 window.RAW_INSPECTIONS = [
   {
@@ -12063,5 +12063,65 @@ window.RAW_INSPECTIONS = [
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
     "Fazenda": "33002"
+  },
+  {
+    "ID": "4095862",
+    "Usuário": "frente1@usinapitangueiras.com.br",
+    "Data": "11/12/2026 06:47",
+    "Latitude": "-21.15731000000000",
+    "Longitude": "-48.19001000000000",
+    "Data início": "11/12/2026 06:44",
+    "Data Fim": "11/12/2026 06:47",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "Luiz Paulo ",
+    "Turno": "A",
+    "Frente": "15 - FRENTE 15",
+    "Local (Fazenda - Talhão)": "33002",
+    "OBS": null,
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "NÃO",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "33002"
+  },
+  {
+    "ID": "4095850",
+    "Usuário": "anabinatto@usinapitangueiras.com.br",
+    "Data": "11/12/2026 06:39",
+    "Latitude": "-20.89556000000000",
+    "Longitude": "-48.43768000000000",
+    "Data início": "11/12/2026 06:31",
+    "Data Fim": "11/12/2026 06:39",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "Fernando Vieira ",
+    "Turno": "A",
+    "Frente": "14 - FRENTE 14",
+    "Local (Fazenda - Talhão)": "47101",
+    "OBS": null,
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "NÃO",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "47101"
   }
 ];
