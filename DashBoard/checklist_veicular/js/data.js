@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - checklist_veicular
- * Total: 1391 registros
- * Atualizado em: 11/12/2026 16:15
+ * Total: 1394 registros
+ * Atualizado em: 11/12/2026 16:18
  */
 window.CHECKLIST_DATA = [
   {
@@ -31924,6 +31924,75 @@ window.CHECKLIST_DATA = [
     "Estado de Criticidade Veículo": "Leve(Liberado)",
     "Observacoes": "Sem avaria.",
     "ID COLABORADOR": "269710",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4096675",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "11/12/2026 16:15",
+    "Latitude": "-21.04714000000000",
+    "Longitude": "-48.26502000000000",
+    "Data início": "11/12/2026 14:33",
+    "Data Fim": "11/12/2026 15:34",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "462525 - FIAT MOBI TREKKING 1.0 - ALUGADO(TEL2A28)",
+    "GESTORES": "REGINALDO FERNANDO MANTOVANI",
+    "Condutor": "Anderson Ricardo Ruaro ",
+    "Data Hora": "11/12/2026 15:26",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Checklist de férias: Sem avaria.",
+    "ID COLABORADOR": "168907",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4096676",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "11/12/2026 16:13",
+    "Latitude": "-21.04699000000000",
+    "Longitude": "-48.26499000000000",
+    "Data início": "11/12/2026 15:34",
+    "Data Fim": "11/12/2026 15:37",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "468025 - FIAT MOBI TREKKING 1.0 - ALUGADO(TEL2A05)",
+    "GESTORES": "RAFAEL AP. FARRA ROGRIGUES",
+    "Condutor": "Reginaldo da Silva Gomes ",
+    "Data Hora": "11/12/2026 15:36",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Sem avaria.",
+    "ID COLABORADOR": "249300",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4096677",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "11/12/2026 16:10",
+    "Latitude": "-21.04705000000000",
+    "Longitude": "-48.26503000000000",
+    "Data início": "11/12/2026 15:38",
+    "Data Fim": "11/12/2026 16:10",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "462625 - FIAT MOBI TREKKING 1.0 - ALUGADO(TEL2A06)",
+    "GESTORES": "RAFAEL AP. FARRA ROGRIGUES",
+    "Condutor": "Ronildo Barbosa ",
+    "Data Hora": "11/12/2026 16:08",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Sem avaria.",
+    "ID COLABORADOR": "81103",
     "ID DO AVALIADOR(A)": "272640",
     "Abrir Os": "NÃO",
     "Os": null
