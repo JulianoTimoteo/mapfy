@@ -476,9 +476,19 @@ window.MapfyAuth = {
     return result.data.users || [];
   },
   async listAllUsers() {
-    const listAllFn = httpsCallable(functions, "listAllUsers");
-    const result = await listAllFn({});
-    return result.data.users || [];
+    await ensureFirebaseReady();
+    try {
+      const listAllFn = httpsCallable(functions, "listAllUsers");
+      const result = await listAllFn({});
+      return result.data.users || [];
+    } catch (err) {
+      const code = String(err?.code || "");
+      if (code === "functions/unauthenticated" || code === "functions/permission-denied") {
+        throw err;
+      }
+      console.warn(`[MapfyAuth] Cloud Function listAllUsers indisponível (${code || "erro de rede/CORS"}), usando Firestore:`, err?.message || err);
+      return await this.listUsers();
+    }
   },
   async approveUser(targetUid, active = true) {
     const approveUserFn = httpsCallable(functions, "approveUser");
