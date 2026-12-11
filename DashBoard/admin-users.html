@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAPFY • Gestão de Usuários e Permissões (RBAC)</title>
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="css/tailwind-media.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    .status-badge { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .status-dot { width: 0.5rem; height: 0.5rem; border-radius: 9999px; }
+    .role-badge { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .screen-chip { display: inline-flex; align-items: center; gap: 0.25rem; }
+    .skeleton { background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 0.375rem; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .table-container { max-height: 52vh; overflow-y: auto; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 p-4 sm:p-6">
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- ============ CABEÇALHO ============ -->
+    <header class="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-500 hover:text-white text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-arrow-left mr-1.5"></i> COA 360°
+        </a>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Gestão de Usuários e Permissões (RBAC)</h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Controle de usuários, papéis, permissões por tela e auditoria de acessos
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto justify-end sm:justify-start">
+        <span id="currentUserBadge" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20"></span>
+        <button id="btnLogout" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-600 dark:text-rose-300 font-bold transition-all text-xs sm:text-sm">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ MÉTRICAS RESUMIDAS ============ -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total de usuários</p>
+            <p id="metricTotal" class="text-2xl font-bold text-slate-900 dark:text-white mt-1">—</p>
+          </div>
+          <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+            <i class="fa-solid fa-users"></i>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Usuários ativos</p>
+            <p id="metricActive" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">—</p>
+          </div>
+          <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pendentes de aprovação</p>
+            <p id="metricPending" class="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">—</p>
+          </div>
+          <div class="p-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Desativados / rejeitados</p>
+            <p id="metricBlocked" class="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">—</p>
+          </div>
+          <div class="p-2 rounded-lg bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400">
+            <i class="fa-solid fa-ban"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUSCA E FILTROS ============ -->
+    <section class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex flex-col lg:flex-row gap-4 items-start lg:items-center">
+        <div class="relative w-full sm:w-96">
+          <i class="fa-solid fa-search absolute left-3 top-3.5 text-slate-400 dark:text-slate-500"></i>
+          <input type="search" id="inputSearch" placeholder="Buscar por nome, e-mail ou UID…"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="relative w-full sm:w-64">
+          <select id="filterStatus" class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 appearance-none">
+            <option value="">Todos os status</option>
+            <option value="pending">Pendente</option>
+            <option value="approved">Aprovado</option>
+            <option value="rejected">Rejeitado</option>
+            <option value="disabled">Desativado</option>
+          </select>
+          <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-slate-400 dark:text-slate-500 pointer-events-none"></i>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <select id="filterRole" class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 appearance-none">
+            <option value="">Todos os papéis</option>
+            <option value="MASTER">MASTER</option>
+            <option value="ADMINISTRADOR">ADMINISTRADOR</option>
+            <option value="SUPERVISOR">SUPERVISOR</option>
+            <option value="USUÁRIO">USUÁRIO</option>
+            <option value="VISUALIZADOR">VISUALIZADOR</option>
+          </select>
+          <i class="fa-solid fa-chevron-down absolute right-3 top-3 text-slate-400 dark:text-slate-500 pointer-events-none"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOLICITAÇÕES PENDENTES (DESTAQUE) ============ -->
+    <section id="pendingSection" class="hidden">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-amber-200 dark:border-amber-900/40 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+            <h2 class="text-sm font-bold text-amber-800 dark:text-amber-200">Solicitações pendentes de aprovação</h2>
+          </div>
+          <span id="pendingCount" class="text-xs font-bold px-2 py-1 rounded bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">0</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-amber-100 dark:border-amber-900/30 text-[10px] uppercase text-slate-500 dark:text-slate-400">
+                <th class="py-2 px-3">Usuário</th>
+                <th class="py-2 px-3">E-mail</th>
+                <th class="py-2 px-3">Papel</th>
+                <th class="py-2 px-3">Solicitado em</th>
+                <th class="py-2 px-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTableBody" class="divide-y divide-amber-50 dark:divide-amber-900/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TABELA DE USUÁRIOS ============ -->
+    <section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 px-5 py-3">
+        <h2 class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i class="fa-solid fa-users-gear text-emerald-500"></i> Todos os usuários
+        </h2>
+      </div>
+
+      <div id="usersLoading" class="p-6 text-center">
+        <div class="flex flex-col items-center gap-3">
+          <div class="w-10 h-10 rounded-full skeleton"></div>
+          <div class="w-32 h-2 skeleton mx-auto"></div>
+          <div class="w-24 h-2 skeleton"></div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Carregando usuários…</p>
+        </div>
+      </div>
+
+      <div id="usersEmpty" class="hidden p-12 text-center">
+        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3">
+          <i class="fa-solid fa-users text-2xl text-slate-400 dark:text-slate-500"></i>
+        </div>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Nenhum usuário encontrado</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ajuste os filtros ou cadastre um novo usuário.</p>
+      </div>
+
+      <div id="usersError" class="hidden p-6 text-center">
+        <div class="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-900/40 text-rose-700 dark:text-rose-300 px-4 py-3 rounded-lg text-xs max-w-md mx-auto">
+          <i class="fa-solid fa-triangle-exclamation mr-2"></i>Não foi possível carregar os usuários. Tente novamente.
+        </div>
+        <button id="btnRetryUsers" class="mt-3 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Tentar novamente</button>
+      </div>
+
+      <div id="usersTableWrapper" class="hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase text-slate-500 dark:text-slate-400 sticky top-0 z-10">
+                <th class="py-3 px-3">Usuário</th>
+                <th class="py-3 px-3">E-mail</th>
+                <th class="py-3 px-3">Papel</th>
+                <th class="py-3 px-3">Status / Aprovação</th>
+                <th class="py-3 px-3">Telas autorizadas</th>
+                <th class="py-3 px-3">Última atividade</th>
+                <th class="py-3 px-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-3 flex items-center justify-between">
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            Exibindo <span id="pageStart">1</span> a <span id="pageEnd">10</span> de <span id="pageTotal">0</span> usuários
+          </div>
+          <div class="flex gap-1">
+            <button id="btnPrevPage" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+            <button id="btnNextPage" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Próximo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AUDITORIA ============ -->
+    <section class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Auditoria de acessos e ações administrativas</h2>
+        </div>
+        <a href="#" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Exportar log</a>
+      </div>
+
+      <div id="auditLoading" class="p-4 text-center">
+        <div class="w-8 h-8 rounded-full skeleton mx-auto mb-2"></div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Carregando auditoria…</p>
+      </div>
+
+      <div id="auditEmpty" class="hidden p-8 text-center">
+        <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3">
+          <i class="fa-solid fa-file-text text-2xl text-slate-400 dark:text-slate-500"></i>
+        </div>
+        <h3 class="text-sm font-bold text-slate-900 dark:text-white">Nenhum evento registrado</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Os eventos aparecerão aqui conforme ações forem realizadas.</p>
+      </div>
+
+      <div id="auditError" class="hidden p-4 text-center">
+        <div class="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-900/40 text-rose-700 dark:text-rose-300 px-3 py-2 rounded-lg text-xs max-w-md mx-auto">
+          <i class="fa-solid fa-triangle-exclamation mr-2"></i>Não foi possível carregar a auditoria.
+        </div>
+      </div>
+
+      <div id="auditTableWrapper" class="hidden">
+        <div class="overflow-x-auto max-h-80">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[10px] uppercase text-slate-500 dark:text-slate-400 sticky top-0 z-10 bg-white dark:bg-slate-900">
+                <th class="py-2 px-3">Ação</th>
+                <th class="py-2 px-3">Ator (UID)</th>
+                <th class="py-2 px-3">Alvo (UID)</th>
+                <th class="py-2 px-3">Resultado</th>
+                <th class="py-2 px-3">Detalhes</th>
+                <th class="py-2 px-3">Data/Hora (Brasília)</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ MODAL DE CONFIRMAÇÃO ============ -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeConfirm()"></div>
+    <div class="fixed inset-0 z-10 flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-md p-6">
+        <h3 id="confirmTitle" class="text-base font-bold text-slate-900 dark:text-white mb-2">Confirmar ação</h3>
+        <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-400 mb-6"></p>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btnConfirmCancel" class="px-4 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Cancelar</button>
+          <button type="button" id="btnConfirmOk" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/firebase-auth-core.js"></script>
+  <script type="module">
+    /* ============ CONFIGURAÇÃO ============ */
+    const SCREENS = [
+      { id: "mandala", label: "COA 360°" },
+      { id: "herbicida", label: "Herbicidas" },
+      { id: "subsolagem", label: "Subsolagem" },
+      { id: "broca", label: "Broca" },
+      { id: "checklist", label: "Checklist Veicular" },
+      { id: "asa", label: "Abertura da Asa" }
+    ];
+
+    const ROLES = [
+      { id: "MASTER", label: "MASTER", desc: "Acesso total ao sistema, incluindo aprovação de usuários" },
+      { id: "ADMINISTRADOR", label: "ADMINISTRADOR", desc: "Gerencia usuários e acessos, exceto conta MASTER" },
+      { id: "SUPERVISOR", label: "SUPERVISOR", desc: "Acompanha relatórios e operações" },
+      { id: "USUÁRIO", label: "USUÁRIO", desc: "Acesso a telas específicas liberadas" },
+      { id: "VISUALIZADOR", label: "VISUALIZADOR", desc: "Apenas visualização de relatórios" }
+    ];
+
+    const STATUS_LABELS = {
+      pending:   { label: "Pendente",   dot: "bg-amber-500",   bg: "bg-amber-50 dark:bg-amber-900/20", text: "text-amber-700 dark:text-amber-300" },
+      approved:  { label: "Aprovado",  dot: "bg-emerald-500",   bg: "bg-emerald-50 dark:bg-emerald-900/20", text: "text-emerald-700 dark:text-emerald-300" },
+      rejected:  { label: "Rejeitado", dot: "bg-rose-500",      bg: "bg-rose-50 dark:bg-rose-900/20", text: "text-rose-700 dark:text-rose-300" },
+      disabled:  { label: "Desativado",dot: "bg-slate-500",     bg: "bg-slate-50 dark:bg-slate-900/20", text: "text-slate-700 dark:text-slate-300" }
+    };
+
+    let currentProfile = null;
+    let allUsers = [];
+    let currentPage = 1;
+    const PAGE_SIZE = 10;
+    let confirmResolve = null;
+
+    /* ============ UTILITÁRIOS ============ */
+    const $ = (id) => document.getElementById(id);
+    const fmtDate = (ts) => {
+      if (!ts) return "—";
+      try {
+        const d = ts.toDate ? ts.toDate() : new Date(ts);
+        return d.toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+      } catch { return "—"; }
+    };
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function showToast(msg, type = "success") {
+      const el = document.createElement("div");
+      el.className = `fixed bottom-4 right-4 z-50 px-4 py-3 rounded-xl shadow-lg text-xs font-bold ${
+        type === "success" ? "bg-emerald-500 text-white" : "bg-rose-500 text-white"
+      }`;
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function openConfirm(title, message) {
+      return new Promise((resolve) => {
+        $("confirmTitle").textContent = title;
+        $("confirmMessage").textContent = message;
+        $("confirmModal").classList.remove("hidden");
+        confirmResolve = resolve;
+      });
+    }
+
+    function closeConfirm() {
+      $("confirmModal").classList.add("hidden");
+      if (confirmResolve) confirmResolve(false);
+      confirmResolve = null;
+    }
+
+    $("btnConfirmCancel").addEventListener("click", closeConfirm);
+    $("btnConfirmOk").addEventListener("click", () => { closeConfirm(); if (confirmResolve) confirmResolve(true); });
+
+    /* ============ LOGOUT ============ */
+    const btnLogoutAdmin = $("btnLogout");
+    btnLogoutAdmin.addEventListener("click", async () => {
+      if (btnLogoutAdmin.disabled) return;
+      const originalHtml = btnLogoutAdmin.innerHTML;
+      btnLogoutAdmin.disabled = true;
+      btnLogoutAdmin.setAttribute("aria-busy", "true");
+      btnLogoutAdmin.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saindo...';
+      try {
+        await window.MapfyAuth.logout();
+      } catch (err) {
+        console.error("Erro ao sair:", err);
+        btnLogoutAdmin.disabled = false;
+        btnLogoutAdmin.removeAttribute("aria-busy");
+        btnLogoutAdmin.innerHTML = originalHtml;
+        showToast("Não foi possível sair. Tente novamente.", "error");
+      }
+    });
+
+    /* ============ BUSCA E FILTROS ============ */
+    $("inputSearch").addEventListener("input", () => { currentPage = 1; renderUsers(); });
+    $("filterStatus").addEventListener("change", () => { currentPage = 1; renderUsers(); });
+    $("filterRole").addEventListener("change", () => { currentPage = 1; renderUsers(); });
+    $("btnRetryUsers").addEventListener("click", () => loadUsers());
+
+    /* ============ AUTENTICAÇÃO ============ */
+    window.MapfyAuth.onAuthReady(async (user, profile, profileError) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      if (profileError || !profile) {
+        showToast("Falha ao verificar permissões administrativas.", "error");
+        return;
+      }
+      if (!profile.active || profile.approvalStatus !== "approved") {
+        window.location.href = "awaiting-approval.html";
+        return;
+      }
+      if (!["MASTER", "ADMINISTRADOR"].includes(profile.role)) {
+        window.location.href = "index.html";
+        return;
+      }
+      currentProfile = profile;
+      $("currentUserBadge").textContent = `${esc(profile.email)} (${profile.role})`;
+      await loadDashboard();
+    });
+
+    /* ============ CARREGAMENTO PRINCIPAL ============ */
+    async function loadDashboard() {
+      try {
+        const [users, audit] = await Promise.all([
+          window.MapfyAuth.listAllUsers(),
+          window.MapfyAuth.listAuditLogs(60)
+        ]);
+        allUsers = users;
+        updateMetrics(users);
+        renderPending(users);
+        renderUsers();
+        renderAudit(audit);
+      } catch (e) {
+        console.error("Erro ao carregar painel:", e);
+        $("usersLoading").classList.add("hidden");
+        $("usersError").classList.remove("hidden");
+      }
+    }
+
+    function updateMetrics(users) {
+      $("metricTotal").textContent = users.length;
+      $("metricActive").textContent = users.filter(u => u.active === true && u.approvalStatus === "approved").length;
+      $("metricPending").textContent = users.filter(u => u.approvalStatus === "pending").length;
+      $("metricBlocked").textContent = users.filter(u => u.approvalStatus === "rejected" || u.approvalStatus === "disabled" || u.active === false).length;
+    }
+
+    function renderPending(users) {
+      const section = $("pendingSection");
+      const countEl = $("pendingCount");
+      const tbody = $("pendingTableBody");
+      const pending = users.filter(u => u.approvalStatus === "pending");
+
+      countEl.textContent = pending.length;
+      if (pending.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+      section.classList.remove("hidden");
+      tbody.innerHTML = pending.map(u => `
+        <tr class="hover:bg-amber-50 dark:hover:bg-amber-900/10">
+          <td class="py-3 px-3">
+            <div class="font-bold">${esc(u.displayName || "—")}</div>
+            <div class="text-[10px] text-slate-500">${esc(u.uid)}</div>
+          </td>
+          <td class="py-3 px-3">${esc(u.email)}</td>
+          <td class="py-3 px-3"><span class="role-badge ${escRoleClass(u.role)}">${esc(u.role)}</span></td>
+          <td class="py-3 px-3 text-[10px] text-slate-500">${fmtDate(u.createdAt)}</td>
+          <td class="py-3 px-3 text-right space-x-2">
+            <button class="btn-approve-pending px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold" data-uid="${esc(u.uid)}">Aprovar</button>
+            <button class="btn-reject-pending px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold" data-uid="${esc(u.uid)}">Rejeitar</button>
+          </td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll(".btn-approve-pending").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.uid;
+          btn.disabled = true; btn.textContent = "Aprovando…";
+          try {
+            await window.MapfyAuth.approveUser(uid, true);
+            showToast("Usuário aprovado com sucesso.");
+            await loadDashboard();
+          } catch (e) { showToast(e.message || "Erro ao aprovar.", "error"); }
+          btn.disabled = false; btn.textContent = "Aprovar";
+        });
+      });
+
+      tbody.querySelectorAll(".btn-reject-pending").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.uid;
+          const reason = prompt("Motivo da rejeição:");
+          if (reason === null || reason.trim() === "") return;
+          btn.disabled = true; btn.textContent = "Rejeitando…";
+          try {
+            await window.MapfyAuth.rejectUser(uid, reason.trim());
+            showToast("Usuário rejeitado.");
+            await loadDashboard();
+          } catch (e) { showToast(e.message || "Erro ao rejeitar.", "error"); }
+          btn.disabled = false; btn.textContent = "Rejeitar";
+        });
+      });
+    }
+
+    function escRoleClass(role) {
+      switch (role) {
+        case "MASTER": return "bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300";
+        case "ADMINISTRADOR": return "bg-blue-100 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300";
+        case "SUPERVISOR": return "bg-indigo-100 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300";
+        case "USUÁRIO": return "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+        case "VISUALIZADOR": return "bg-emerald-100 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300";
+        default: return "bg-slate-100 text-slate-600";
+      }
+    }
+
+    /* ============ TABELA DE USUÁRIOS ============ */
+    function renderUsers() {
+      const q = $("inputSearch").value.trim().toLowerCase();
+      const fStatus = $("filterStatus").value;
+      const fRole = $("filterRole").value;
+
+      let filtered = allUsers.filter(u => {
+        const matchSearch = !q ||
+          (u.email && u.email.toLowerCase().includes(q)) ||
+          (u.displayName && u.displayName.toLowerCase().includes(q)) ||
+          (u.uid && u.uid.toLowerCase().includes(q));
+        const matchStatus = !fStatus || u.approvalStatus === fStatus;
+        const matchRole = !fRole || u.role === fRole;
+        return matchSearch && matchStatus && matchRole;
+      });
+
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PAGE_SIZE;
+      const page = filtered.slice(start, start + PAGE_SIZE);
+
+      $("pageStart").textContent = total > 0 ? start + 1 : 0;
+      $("pageEnd").textContent = total > 0 ? Math.min(start + PAGE_SIZE, total) : 0;
+      $("pageTotal").textContent = total;
+
+      const tbody = $("usersTableBody");
+      const isMaster = currentProfile.role === "MASTER";
+      const masterEmail = window.MapfyAuth.MASTER_EMAIL;
+
+      if (total === 0) {
+        $("usersTableWrapper").classList.add("hidden");
+        $("usersEmpty").classList.remove("hidden");
+        $("btnPrevPage").disabled = true;
+        $("btnNextPage").disabled = true;
+        return;
+      }
+
+      $("usersEmpty").classList.add("hidden");
+      $("usersTableWrapper").classList.remove("hidden");
+      $("btnPrevPage").disabled = currentPage <= 1;
+      $("btnNextPage").disabled = currentPage >= totalPages;
+
+      tbody.innerHTML = page.map(u => {
+        const isPermMaster = u.email === masterEmail || u.role === "MASTER";
+        const isCurrentUser = u.uid === currentProfile.uid;
+        const status = STATUS_LABELS[u.approvalStatus || "pending"] || STATUS_LABELS.pending;
+        const activeText = u.active === false ? "Inativo" : (u.approvalStatus === "approved" ? "Ativo" : "Bloqueado");
+        const activeClass = u.active === false ? "bg-rose-50 dark:bg-rose-900/20 text-rose-700 dark:text-rose-300" : "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300";
+        const enabledScreens = Array.isArray(u.allowedScreens) ? u.allowedScreens.filter(s => s !== "*").length : 0;
+        const totalScreens = SCREENS.length;
+        const screensHtml = SCREENS.map(s => {
+          const checked = isPermMaster || (Array.isArray(u.allowedScreens) && (u.allowedScreens.includes("*") || u.allowedScreens.includes(s.id)));
+          return `<span class="screen-chip inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] ${
+            checked ? "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900/40" :
+            "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500"
+          }" title="${esc(s.label)}">${esc(s.label)}</span>`;
+        }).join("");
+        const screensSummary = `${enabledScreens}/${totalScreens}`;
+
+        return `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 group">
+          <td class="py-3 px-3">
+            <div class="font-bold">${esc(u.displayName || "—")}</div>
+            <div class="text-[10px] text-slate-500">${esc(u.uid)}</div>
+          </td>
+          <td class="py-3 px-3">${esc(u.email)}</td>
+          <td class="py-3 px-3"><span class="role-badge ${escRoleClass(u.role)} text-[10px]">${esc(u.role)}</span></td>
+          <td class="py-3 px-3">
+            <span class="status-badge ${status.bg}">
+              <span class="status-dot ${status.dot}"></span>
+              <span class="text-[10px] font-bold ${status.text}">${status.label}</span>
+            </span>
+            <br><span class="text-[10px] ${activeClass}">${activeText}</span>
+          </td>
+          <td class="py-3 px-3 max-w-[200px]">${screensHtml}
+            <div class="text-[10px] text-slate-500 mt-1">${screensSummary} telas</div>
+          </td>
+          <td class="py-3 px-3 text-[10px] text-slate-500">${fmtDate(u.lastLoginAt)}</td>
+          <td class="py-3 px-3 text-right space-x-1">
+            ${isPermMaster ? `
+              <span class="text-[10px] font-bold px-2 py-1 rounded bg-amber-500/15 text-amber-600">MASTER PROTEGIDO</span>
+            ` : isCurrentUser ? `
+              <span class="text-[10px] font-bold px-2 py-1 rounded bg-slate-500/15 text-slate-600">SEU PRÓPRIO PERFIL</span>
+            ` : `
+              <div class="flex flex-col gap-1">
+                <button class="btn-edit-user w-full py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/40" data-uid="${esc(u.uid)}">Editar permissões</button>
+                ${u.approvalStatus === "pending" || u.active === false ? `
+                  <button class="btn-toggle-user w-full py-1.5 rounded-lg bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-900/40 text-rose-700 dark:text-rose-300 text-[10px] font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40" data-uid="${esc(u.uid)}">${u.active === false ? "Reativar" : "Desativar"}</button>
+                ` : `
+                  <button class="btn-disable-user w-full py-1.5 rounded-lg bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-900/40 text-rose-700 dark:text-rose-300 text-[10px] font-bold hover:bg-rose-100 dark:hover:bg-rose-900/40" data-uid="${esc(u.uid)}">Desativar</button>
+                `}
+              </div>
+            `}
+          </td>
+        </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".btn-edit-user").forEach(btn => {
+        btn.addEventListener("click", () => openEditUserModal(btn.dataset.uid));
+      });
+
+      tbody.querySelectorAll(".btn-toggle-user").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.uid;
+          const u = allUsers.find(x => x.uid === uid);
+          const action = u.active === false ? "reativar" : "desativar";
+          const ok = await openConfirm(
+            `${action.charAt(0).toUpperCase() + action.slice(1)} usuário`,
+            `Tem certeza que deseja ${action} "${esc(u.email)}"? Isso afetará o acesso do usuário aos dados protegidos.`
+          );
+          if (!ok) return;
+          btn.disabled = true;
+          try {
+            await window.MapfyAuth.disableUser(uid, u.active === false ? "Reativado por administrador" : "Desativado por administrador");
+            showToast(`Usuário ${action} com sucesso.`);
+            await loadDashboard();
+          } catch (e) { showToast(e.message || `Erro ao ${action} usuário.`, "error"); }
+          btn.disabled = false;
+        });
+      });
+    }
+
+    $("btnPrevPage").addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderUsers(); } });
+    $("btnNextPage").addEventListener("click", () => { currentPage++; renderUsers(); });
+
+    /* ============ EDIÇÃO DE USUÁRIO (MODAL SIMPLES VIA PROMPT ESTILIZADO) ============ */
+    async function openEditUserModal(uid) {
+      const u = allUsers.find(x => x.uid === uid);
+      if (!u) return;
+
+      const roleSelect = ROLES.map(r => `<option value="${r.id}" ${u.role === r.id ? "selected" : ""}>${r.label}</option>`).join("");
+      const screensHtml = SCREENS.map(s => {
+        const checked = Array.isArray(u.allowedScreens) && (u.allowedScreens.includes("*") || u.allowedScreens.includes(s.id));
+        return `<label class="block text-[10px] mb-1"><input type="checkbox" class="screen-chk" value="${s.id}" ${checked ? "checked" : ""} /> ${esc(s.label)}</label>`;
+      }).join("");
+
+      const html = `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">Papel</label>
+            <select id="editRole" class="w-full pl-3 pr-10 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:ring-2 focus:ring-emerald-500 appearance-none">
+              ${roleSelect}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-1">Telas autorizadas</label>
+            <div class="max-h-32 overflow-y-auto p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 space-y-1">
+              ${screensHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const ok = await openConfirm(
+        `Editar permissões — ${esc(u.email)}`,
+        html
+      );
+      if (!ok) return;
+
+      const roleSel = document.getElementById("editRole");
+      const checkedScreens = Array.from(document.querySelectorAll(".screen-chk:checked")).map(c => c.value);
+      const payload = { role: roleSel.value, allowedScreens: checkedScreens };
+
+      try {
+        await window.MapfyAuth.updateUserPermissions(uid, payload);
+        showToast("Permissões atualizadas.");
+        await loadDashboard();
+      } catch (e) { showToast(e.message || "Erro ao atualizar permissões.", "error"); }
+    }
+
+    /* ============ AUDITORIA ============ */
+    function renderAudit(logs) {
+      const wrapper = $("auditTableWrapper");
+      const empty = $("auditEmpty");
+      const error = $("auditError");
+      const loading = $("auditLoading");
+      const tbody = $("auditTableBody");
+
+      loading.classList.add("hidden");
+      if (!logs || logs.length === 0) {
+        empty.classList.remove("hidden");
+        wrapper.classList.add("hidden");
+        error.classList.add("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+      error.classList.add("hidden");
+      wrapper.classList.remove("hidden");
+
+      tbody.innerHTML = logs.map(l => {
+        const dt = fmtDate(l.timestamp);
+        const detailsText = l.details ? JSON.stringify(l.details).slice(0, 140) : "—";
+        const resultColor = l.action.includes("ERRO") || l.action.includes("FAILED") || l.action.includes("REJECTED") || l.action.includes("DISABLED")
+          ? "text-rose-600 dark:text-rose-400"
+          : l.action.includes("APPROVED") || l.action.includes("CREATED")
+            ? "text-emerald-600 dark:text-emerald-400"
+            : "text-slate-600 dark:text-slate-300";
+        return `
+          <tr>
+            <td class="py-2 px-3 font-bold text-[10px]">${esc(l.action)}</td>
+            <td class="py-2 px-3 text-[10px] text-slate-500">${esc(l.actorEmail || l.userId || "—")}</td>
+            <td class="py-2 px-3 text-[10px] text-slate-500">${esc(l.targetUid || "—")}</td>
+            <td class="py-2 px-3 text-[10px] font-medium ${resultColor}">${esc(l.action)}</td>
+            <td class="py-2 px-3 text-[10px] text-slate-500 font-mono">${esc(detailsText)}</td>
+            <td class="py-2 px-3 text-[10px] text-slate-500">${dt}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+  </script>
+</body>
+</html>

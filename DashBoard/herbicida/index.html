@@ -12,20 +12,7 @@
     <title>Central de Inteligência — Aplicação de Herbicidas | Usina Pitangueiras</title>
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        emerald: { 50: '#ECFDF5', 500: '#10B981', 600: '#059669', 700: '#047857' },
-                        teal: { 500: '#0D9488', 600: '#0F766E' }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="../css/tailwind-class.css">
     
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -45,7 +32,7 @@
     <link rel="stylesheet" href="css/styles.css">
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.1201.3">
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1210.2">
     <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.1201.3">
     <!-- PWA e Metatags Mobile Executivas -->
     <link rel="manifest" href="../manifest.json">
@@ -238,7 +225,7 @@
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
 
-    <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO MANDALA HUB) -->
+    <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO COA 360° - Central de Operações Agrícolas) -->
     <header class="header-glass sticky top-0 z-40 px-3 sm:px-4 md:px-6 lg:px-8 py-3.5 shadow-sm">
         <div class="w-full max-w-[1920px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
 
@@ -258,10 +245,10 @@
                     <span class="badge-247-label">24/7</span>
                 </div>
 
-                <!-- Retorno Exclusivo ao Mandala Hub Central -->
-                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à Mandala Hub Principal">
+                <!-- Retorno Exclusivo ao COA 360° - Central de Operações Agrícolas Central -->
+                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à COA 360° - Central de Operações Agrícolas Principal">
                     <i class="fa-solid fa-arrow-left"></i>
-                    <span>Mandala Hub</span>
+                    <span>COA 360°</span>
                 </a>
 
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full md:w-auto mt-1 md:mt-0">
@@ -295,8 +282,8 @@
         </div>
     </header>
 
-    <!-- NOTIFICAÇÃO EXECUTIVA E DIRETRIZES TÉCNICAS -->
-    <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
+    <!-- NOTIFICAÇÃO EXECUTIVA E DIRETRIZES TÉCNICAS (Toast 5s) -->
+    <div id="noticeHerbicidaBanner" class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5 transition-all duration-500">
         <div class="p-4 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-gradient-to-r from-emerald-50/80 via-white to-teal-50/60 dark:from-slate-800 dark:via-slate-800 dark:to-emerald-950/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
             <div class="flex items-start gap-3">
                 <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
@@ -316,34 +303,45 @@
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     <!-- PAINEL DE FILTROS GLOBAIS REATIVOS -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
         <div class="app-card p-4 lg:p-5" id="filterSection">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-filter text-emerald-600 dark:text-emerald-400"></i>
                     <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">Filtros Dinâmicos Globais</h3>
                 </div>
-                <div class="flex items-center gap-2">
-
+                <div class="flex flex-wrap items-center gap-2">
                     <button id="btnToggleFilterMobile" type="button"
-                            class="md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all active:scale-95 cursor-pointer"
+                            class="md:hidden h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2"
                             title="Alternar visibilidade dos filtros">
                         <i class="fa-solid fa-sliders text-[11px]"></i>
                         <span id="toggleFilterMobileText">Ajustar Filtros</span>
                         <i id="toggleFilterChevron" class="fa-solid fa-chevron-down chevron text-[10px] transition-transform duration-300"></i>
                     </button>
-                    <button id="btnResetFilters" type="button" class="px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-md transition">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> Limpar Filtros
+                    <button id="btnExportExcel" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> <span>Excel (.xlsx)</span>
                     </button>
-                    <button id="btnExportExcel" type="button" class="px-3 py-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition shadow-sm">
-                        <i class="fa-solid fa-file-excel mr-1"></i> Excel (.xlsx)
+                    <button id="btnExportCSV" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> <span>CSV</span>
                     </button>
-                    <button id="btnExportCSV" type="button" class="px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 rounded-md transition">
-                        <i class="fa-solid fa-file-csv mr-1"></i> CSV
+                    <button id="btnResetFilters" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> <span>Limpar</span>
                     </button>
                 </div>
+            </div>
 
             <!-- Barra de Resumo Compacta para Mobile (<= 768px) -->
             <div id="mobileFilterSummaryBar" class="mobile-filter-summary-bar md:hidden">
@@ -358,9 +356,8 @@
 
             <!-- Container Colapsável dos Filtros para Mobile -->
             <div id="filterCollapsibleBody" class="filter-collapsible-body is-expanded">
-            </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="grid gap-3 [&>div]:min-w-0" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
                 <!-- Data Início (Apenas datas com relatórios) -->
                 <div>
                     <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Data Início</label>
@@ -500,6 +497,17 @@
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     <!-- Botão Flutuante de Filtros no Celular -->
     <button id="mobileFloatingFilterBtn" class="mobile-floating-filter-btn hidden-floating md:hidden" type="button" title="Ajustar filtros">
@@ -787,16 +795,16 @@
                         <p class="text-[11px] opacity-80 mt-1">Os registros filtrados não possuem Temperatura (°C) e Umidade Relativa (%) para plotar as curvas científicas de Delta T.</p>
                     </div>
 
-                    <div id="confrontoChartContainer" class="h-56 chart-container-inner">
+                    <div id="confrontoChartContainer" class="h-44 chart-container-inner">
                         <canvas id="chartAuditComparison"></canvas>
                     </div>
 
                     <!-- Tabela de Referência: Delta T para Pulverização Agrícola -->
-                    <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">
-                        <div class="text-[11px] font-bold text-slate-700 dark:text-slate-200 mb-1 flex items-center justify-between">
+                    <details class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+                        <summary class="text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer flex items-center justify-between select-none">
                             <span><i class="fa-solid fa-table-list text-emerald-500 mr-1"></i> Tabela de Delta T para Pulverização Agrícola</span>
-                            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Referência Agronômica</span>
-                        </div>
+                            <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Ver referência ▾</span>
+                        </summary>
                         <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-700">
                             <table class="w-full text-[10px] text-left border-collapse">
                                 <thead>
@@ -843,7 +851,7 @@
                         <p class="text-[10px] text-slate-600 dark:text-slate-300 mt-1 font-medium">
                             Faixa ideal: Delta T 2–8 °C; Umidade &gt;55%; Temperatura &lt;30 °C; Vento 3–10 km/h.
                         </p>
-                    </div>
+                    </details>
                 </div>
 
                 <!-- Gráfico B: Distribuição da Auditoria Climática (Donut) -->
@@ -859,7 +867,7 @@
                             </button>
                         </div>
                     </div>
-                    <div class="flex-1 flex items-center justify-center min-h-[15rem] chart-container-inner">
+                    <div class="flex items-center justify-center h-64 chart-container-inner">
                         <canvas id="chartAuditDistribution"></canvas>
                     </div>
                 </div>
@@ -877,13 +885,24 @@
                             </button>
                         </div>
                     </div>
-                    <div class="flex-1 flex items-center justify-center min-h-[15rem] chart-container-inner">
+                    <div class="flex items-center justify-center h-64 chart-container-inner">
                         <canvas id="chartDeltaTClasses"></canvas>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     
     <!-- SEÇÃO: GUIA PEDAGÓGICO DE DELTA T & MATRIZ DECISÓRIA DE HERBICIDAS -->
@@ -1004,6 +1023,17 @@
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     <!-- SEÇÃO: REGULAGEM DO PULVERIZADOR & CONDIÇÕES DE MANUTENÇÃO -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
@@ -1402,6 +1432,17 @@
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     <!-- SEÇÃO: AUDITORIA E CONFIABILIDADE DA BASE DE DADOS -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5 mb-10">
@@ -1442,6 +1483,17 @@
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     <!-- MODAL DE DETALHES DA INSPEÇÃO -->
     <!-- MODAL DE DOSSIÊ METEOROLÓGICO INDIVIDUAL & AUDITORIA DE CAMPO -->
@@ -1486,6 +1538,17 @@
             </div>
         </div>
     </div>
+    <script>
+        (function () {
+            const banner = document.getElementById('noticeHerbicidaBanner');
+            if (!banner) return;
+            setTimeout(() => {
+                banner.style.opacity = '0';
+                banner.style.transform = 'translateY(-8px)';
+                setTimeout(() => { banner.style.display = 'none'; }, 500);
+            }, 5000);
+        })();
+    </script>
 
     <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -1498,11 +1561,89 @@
     <script src="js/weather_service.js"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <script src="../Maps/pitangueiras_map_core.js?v=2026.1201.3"></script>
-    <style>.chart-fullscreen-active #confrontoChartContainer{flex:1 1 0%;height:auto!important;min-height:0;}</style>
-<script src="js/dashboard.js?v=20261202_dtzones7"></script>
+    <style id="mapfy-filter-perfection">
+  #filterSection {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+  #filterSection > div:first-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  #filterSection > div:first-child > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  #filterSection button#btnExportExcel,
+  #filterSection button#btnExportCSV,
+  #filterSection button#btnResetFilters,
+  #filterSection button[id*="PDF"],
+  #filterSection button[id*="pdf"],
+  #filterSection button[title*="PDF"] {
+    height: 40px !important;
+    min-width: 110px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+  }
+  #filterSection > div:has(#filterDataInicio) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  #filterSection > div:has(#filterDataInicio) select,
+  #filterSection > div:has(#filterDataInicio) input {
+    width: 100% !important;
+    min-width: 0 !important;
+    text-overflow: ellipsis !important;
+  }
+  #filterSection > div:has(#filterDataInicio) label {
+    white-space: nowrap !important;
+    overflow: visible !important;
+  }
+</style>
+<style>
+  .chart-fullscreen-active #confrontoChartContainer,
+  .chart-fullscreen-active .h-60,
+  .chart-fullscreen-active .h-72 {
+    flex: 1 1 0% !important;
+    height: calc(100vh - 140px) !important;
+    min-height: 0 !important;
+  }
+  .map-fullscreen-active #mapContainer,
+  .chart-fullscreen-active #mapContainer {
+    height: calc(100vh - 90px) !important;
+    width: 100% !important;
+  }
+  #btnTimelineDia.active,
+  #btnTimelineMes.active {
+    background-color: #059669 !important;
+    color: #ffffff !important;
+    border-color: #059669 !important;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+  }
+</style>
+<script src="js/dashboard.js?v=20261202_dtzones11"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
     <script src="../common/js/map_shapes_layer.js?v=2026.1201.3"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1210.2"></script>
+<script type="module" src="../common/js/auth-guard.js?v=2026.1210.1"></script>
 </body>
 </html>
+
 

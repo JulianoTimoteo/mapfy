@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAPFY • Aguardando Aprovação</title>
+  <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="css/tailwind-media.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    .mapfy-pending-card {
+      position: relative;
+      border-radius: 1.5rem;
+      transition: box-shadow 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-4">
+  <main class="w-full max-w-md">
+    <div class="mapfy-pending-card bg-white dark:bg-slate-900 shadow-2xl shadow-slate-200/70 dark:shadow-black/60 p-7 sm:p-8">
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 shadow-lg mb-4">
+          <i class="fa-solid fa-clock text-3xl"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2">Acesso Aguardando Aprovação</h1>
+        <p class="text-slate-600 dark:text-slate-400 text-sm">
+          Sua identidade foi confirmada, mas seu acesso ainda não foi liberado por um administrador do MAPFY.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/40">
+          <i class="fa-solid fa-info-circle text-amber-500 mt-0.5"></i>
+          <div>
+            <p class="font-semibold text-slate-900 dark:text-white">O que acontece agora?</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              Um administrador da Usina Pitangueiras analisará sua solicitação e poderá aprovar ou rejeitar seu acesso.
+              Você será notificado quando houver uma decisão.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-shield-halved text-slate-500 mt-0.5"></i>
+          <div>
+            <p class="font-semibold text-slate-900 dark:text-white">Por que esse bloqueio?</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+              A autenticação confirma sua identidade, mas a autorização para usar os recursos do MAPFY
+              depende de aprovação explícita de um administrador autorizado.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <button id="btnRefresh" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm transition-all">
+          <i class="fa-solid fa-rotate-right mr-2"></i> Verificar novamente
+        </button>
+        <button id="btnLogout" type="button" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-lg shadow-rose-500/25 transition-all">
+          <i class="fa-solid fa-right-from-bracket mr-2"></i> Sair
+        </button>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center gap-6">
+        <img src="assets/logo_pitangueiras_transparent.png" alt="Usina Pitangueiras" class="h-11 object-contain" />
+        <div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+        <span class="text-sm font-extrabold tracking-widest text-emerald-700 dark:text-emerald-300">51 ANOS</span>
+      </div>
+    </div>
+
+    <footer class="text-center mt-5 text-[11px] text-slate-500 dark:text-slate-400">
+      <p>© 2026 Usina Pitangueiras Açúcar e Álcool Ltda. Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="js/firebase-auth-core.js"></script>
+  <script type="module">
+    const btnRefresh = document.getElementById("btnRefresh");
+    const btnLogout = document.getElementById("btnLogout");
+
+    btnLogout.addEventListener("click", () => window.MapfyAuth.logout());
+
+    async function checkStatus() {
+      try {
+        await window.MapfyAuth.ensureFirebaseReady();
+        const user = window.MapfyAuth.auth.currentUser;
+        if (!user) {
+          window.location.href = "login.html";
+          return;
+        }
+        const profile = await window.MapfyAuth.getUserApprovalStatus(user.uid);
+        if (profile.exists && profile.approvalStatus === "approved" && profile.active) {
+          window.location.href = "index.html";
+        } else if (profile.exists && profile.approvalStatus === "rejected") {
+          await window.MapfyAuth.logout();
+          window.location.href = "login.html";
+        } else if (profile.exists && (profile.approvalStatus === "disabled" || !profile.active)) {
+          await window.MapfyAuth.logout();
+          window.location.href = "login.html";
+        } else {
+          btnRefresh.disabled = false;
+          btnRefresh.innerHTML = '<i class="fa-solid fa-rotate-right mr-2"></i> Verificar novamente';
+        }
+      } catch (e) {
+        btnRefresh.disabled = false;
+        btnRefresh.innerHTML = '<i class="fa-solid fa-rotate-right mr-2"></i> Verificar novamente';
+      }
+    }
+
+    btnRefresh.addEventListener("click", async () => {
+      btnRefresh.disabled = true;
+      btnRefresh.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Verificando...';
+      await checkStatus();
+    });
+
+    // Verifica o status automaticamente ao carregar
+    checkStatus();
+  </script>
+</body>
+</html>

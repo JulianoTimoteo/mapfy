@@ -24,7 +24,7 @@
 
     <!-- Tailwind CSS CDN -->
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/tailwind-class.css">
 
     <!-- Google Fonts -->
 
@@ -52,7 +52,7 @@
 
     <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.11.16">
 
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1210.2">
 
     <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.13_v7">
 
@@ -444,7 +444,7 @@
 
     <!-- 1. CABEÇALHO EXECUTIVO CORPORATIVO -->
 
-        <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO MANDALA HUB) -->
+        <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO COA 360° - Central de Operações Agrícolas) -->
 
     <header class="header-glass sticky top-0 z-40 px-3 sm:px-4 md:px-6 lg:px-8 py-3.5 shadow-sm">
 
@@ -484,13 +484,13 @@
 
 
 
-                <!-- Retorno Exclusivo ao Mandala Hub Central -->
+                <!-- Retorno Exclusivo ao COA 360° - Central de Operações Agrícolas Central -->
 
-                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à Mandala Hub Principal">
+                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à COA 360° - Central de Operações Agrícolas Principal">
 
                     <i class="fa-solid fa-arrow-left"></i>
 
-                    <span>Mandala Hub</span>
+                    <span>COA 360°</span>
 
                 </a>
 
@@ -674,7 +674,11 @@
 
             <!-- Linha 2: Todos os 5 Filtros + Busca em 1 Grade Compacta -->
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 text-[11px]">
+                <div>
+                    <label class="block text-[10px] font-semibold mb-0.5 text-[var(--text-muted)]">Data Específica</label>
+                    <input type="date" id="filterDate" class="w-full px-2 py-1.5 rounded-lg border text-[11px] focus:outline-none focus:border-emerald-500 bg-transparent cursor-pointer" title="Filtrar por data específica" />
+                </div>
 
                 <div>
 
@@ -1824,11 +1828,13 @@
 
     <script src="../common/js/map_shapes_layer.js?v=2026.11.30"></script>
 
-    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1210.2"></script>
 
+<script type="module" src="../common/js/auth-guard.js?v=2026.1210.1"></script>
 </body>
 
 </html>
+
 
 
 

@@ -12,20 +12,7 @@
     <title>Central de Inteligência — Infestação de Broca (Armadilha) | Usina Pitangueiras</title>
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        emerald: { 50: '#ECFDF5', 500: '#10B981', 600: '#059669', 700: '#047857' },
-                        amber: { 50: '#FFFBEB', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="../css/tailwind-class.css">
     
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -45,7 +32,7 @@
     <link rel="stylesheet" href="css/styles.css?v=2026.11.14_v2">
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <link rel="stylesheet" href="../Maps/pitangueiras_map_core.css?v=2026.11.16">
-    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1202.1">
+    <link rel="stylesheet" href="../common/css/fullscreen_inspector.css?v=2026.1210.2">
     <link rel="stylesheet" href="../common/css/design_guardian.css?v=2026.11.14_v2">
     <!-- PWA e Metatags Mobile Executivas -->
     <link rel="manifest" href="../manifest.json">
@@ -238,7 +225,7 @@
 </head>
 <body class="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 antialiased selection:bg-amber-500 selection:text-white">
 
-    <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO MANDALA HUB) -->
+    <!-- CABEÇALHO CORPORATIVO (REGRA DE NAVEGAÇÃO ESTRITA: APENAS RETORNO AO COA 360° - Central de Operações Agrícolas) -->
     <header class="header-glass sticky top-0 z-40 px-3 sm:px-4 md:px-6 lg:px-8 py-3.5 shadow-sm">
         <div class="w-full max-w-[1920px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
 
@@ -258,10 +245,10 @@
                     <span class="badge-247-label">24/7</span>
                 </div>
 
-                <!-- Retorno Exclusivo ao Mandala Hub Central -->
-                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à Mandala Hub Principal">
+                <!-- Retorno Exclusivo ao COA 360° - Central de Operações Agrícolas Central -->
+                <a href="../index.html" class="btn-mandala inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 transition shadow-sm" title="Retornar à COA 360° - Central de Operações Agrícolas Principal">
                     <i class="fa-solid fa-arrow-left"></i>
-                    <span>Mandala Hub</span>
+                    <span>COA 360°</span>
                 </a>
 
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full md:w-auto mt-1 md:mt-0">
@@ -328,33 +315,33 @@
     <!-- PAINEL DE FILTROS GLOBAIS REATIVOS -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
         <div class="app-card p-4 lg:p-5" id="filterSection">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-filter text-amber-600 dark:text-amber-400"></i>
                     <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">Filtros Dinâmicos Globais</h3>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="location.reload()" class="px-2.5 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 rounded-md transition" title="Reexibir aviso de diretriz">
-                        Diretriz
-                    </button>
-
+                <div class="flex flex-wrap items-center gap-2">
                     <button id="btnToggleFilterMobile" type="button"
-                            class="md:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all active:scale-95 cursor-pointer"
+                            class="md:hidden h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2"
                             title="Alternar visibilidade dos filtros">
                         <i class="fa-solid fa-sliders text-[11px]"></i>
                         <span id="toggleFilterMobileText">Ajustar Filtros</span>
                         <i id="toggleFilterChevron" class="fa-solid fa-chevron-down chevron text-[10px] transition-transform duration-300"></i>
                     </button>
-                    <button id="btnResetFilters" type="button" class="px-3 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-md transition">
-                        <i class="fa-solid fa-rotate-left mr-1"></i> Limpar Filtros
+                    <button id="btnExportExcel" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> <span>Excel (.xlsx)</span>
                     </button>
-                    <button id="btnExportExcel" type="button" class="px-3 py-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition shadow-sm">
-                        <i class="fa-solid fa-file-excel mr-1"></i> Excel (.xlsx)
+                    <button id="btnExportCSV" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> <span>CSV</span>
                     </button>
-                    <button id="btnExportCSV" type="button" class="px-3 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 rounded-md transition">
-                        <i class="fa-solid fa-file-csv mr-1"></i> CSV
+                    <button type="button" onclick="location.reload()" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 transition-all shadow-sm inline-flex items-center justify-center gap-2" title="Reexibir aviso de diretriz">
+                        <i class="fa-solid fa-compass"></i> <span>Diretriz</span>
+                    </button>
+                    <button id="btnResetFilters" type="button" class="h-10 min-w-[110px] px-3.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all shadow-sm inline-flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> <span>Limpar</span>
                     </button>
                 </div>
+            </div>
 
             <!-- Barra de Resumo Compacta para Mobile (<= 768px) -->
             <div id="mobileFilterSummaryBar" class="mobile-filter-summary-bar md:hidden">
@@ -371,7 +358,7 @@
             <div id="filterCollapsibleBody" class="filter-collapsible-body is-expanded">
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div class="grid gap-3" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
                 <!-- Data Início -->
                 <div>
                     <label class="block text-xs font-bold text-slate-900 dark:text-slate-100 mb-1">Data Início</label>
@@ -475,7 +462,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
-                    <div id="agroStatusBadge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800 shadow-xs">
+                    <div id="agroStatusBadge" onclick="window.openAuditoriaModal && window.openAuditoriaModal()" title="Clique para abrir a Memória de Cálculo e Auditoria" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-100 dark:bg-rose-950/80 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800 shadow-xs cursor-pointer hover:opacity-90 transition">
                         <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
                         <span id="agroStatusText">CRITÉRIO ATINGIDO (≥ 30%) — MANEJO RECOMENDADO</span>
                     </div>
@@ -696,7 +683,18 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             
             <!-- Bloco 1: Ranking por Fazenda -->
-            <div class="app-card p-5">
+            <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
                 <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-tree text-emerald-500"></i>
@@ -716,10 +714,11 @@
                         <thead class="sticky top-0 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-500">
                             <tr>
                                 <th class="pb-2">Fazenda</th>
-                                <th class="pb-2 text-center">Talhões</th>
-                                <th class="pb-2 text-center">Lançamentos</th>
-                                <th class="pb-2 text-center">Capturas</th>
-                                <th class="pb-2 text-right">Partic. %</th>
+                                <th class="pb-2 text-center" title="Armadilhas Soltas (Instalações)">Soltas</th>
+                                <th class="pb-2 text-center" title="Armadilhas Amostradas (Recolhimentos Válidos)">Amostr.</th>
+                                <th class="pb-2 text-center" title="Armadilhas com 6 ou mais adultos">≥6 Ad.</th>
+                                <th class="pb-2 text-right" title="% de armadilhas com ≥ 6 adultos">% Crit.</th>
+                                <th class="pb-2 text-right">Regra 30%</th>
                             </tr>
                         </thead>
                         <tbody id="rankingFazendasBody" class="divide-y divide-slate-100 dark:divide-slate-800">
@@ -730,7 +729,18 @@
             </div>
 
             <!-- Bloco 2: Ranking por Talhão (Identificação de Focos) -->
-            <div class="app-card p-5">
+            <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
                 <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-crosshairs text-rose-500"></i>
@@ -806,7 +816,18 @@
             </div>
 
             <!-- Distribuição por Faixa de Gravidade -->
-            <div class="app-card p-5">
+            <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
                 <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-3">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-chart-pie text-purple-500"></i>
@@ -825,7 +846,18 @@
 
     <!-- SEÇÃO: MAPA GEOESPACIAL DE INFESTAÇÃO (ZERO CARTO, ZERO WATERMARKS) -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
-        <div class="app-card p-5">
+        <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
                 <div>
                     <div class="flex items-center gap-2">
@@ -923,7 +955,18 @@
 
     <!-- SEÇÃO: ANÁLISE POR RESPONSÁVEL TÉCNICO -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
-        <div class="app-card p-5">
+        <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
             <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-users-viewfinder text-indigo-500"></i>
@@ -941,13 +984,32 @@
 
     <!-- SEÇÃO: TABELA ANALÍTICA DE ARMADILHAS -->
     <div class="w-full max-w-[1920px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 2xl:px-12 mt-4 sm:mt-5">
-        <div class="app-card p-5">
+        <div id="brocaMapCard" class="app-card p-5">
+            <style>
+                #brocaMapCard .btn-chart-fullscreen { display: none !important; }
+                #brocaMapCard .btn-map-filter.active,
+                #brocaMapCard button.active,
+                #brocaMapCard button[aria-pressed="true"] {
+                    background-color: #059669 !important;
+                    color: #ffffff !important;
+                    border-color: #059669 !important;
+                    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35) !important;
+                }
+            </style>
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700 mb-4">
                 <div>
                     <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100 uppercase tracking-wide">
                         Histórico Analítico de Inspeções de Armadilha
                     </h3>
                     <p class="text-xs text-slate-500 mt-0.5" id="tableRecordCount">Mostrando 116 de 116 registros</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="document.getElementById('btnExportExcel')?.click()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-excel"></i> <span>Exportar Excel</span>
+                    </button>
+                    <button type="button" onclick="document.getElementById('btnExportCSV')?.click()" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition shadow-sm inline-flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-file-csv"></i> <span>CSV</span>
+                    </button>
                 </div>
             </div>
 
@@ -961,6 +1023,8 @@
                             <th>Etapa</th>
                             <th>Fazenda</th>
                             <th>Talhão</th>
+                            <th>Área Fazenda (ha)</th>
+                            <th>Densidade (b/ha)</th>
                             <th>Local Completo</th>
                             <th>Qtd. Brocas</th>
                             <th>Faixa Gravidade</th>
@@ -1005,10 +1069,10 @@
 
                 <div class="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                     <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">
-                        <i class="fa-solid fa-calculator text-amber-500 mr-1"></i> Investigação do Score = 0,00
+                        <i class="fa-solid fa-scale-balanced text-amber-500 mr-1"></i> Correlação Instalações × Recolhimentos
                     </span>
                     <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                        100% dos 116 registros apresentam <code>Score = 0,00</code>. A pontuação automática não se aplica a monitoramento entomológico por armadilha, que opera com valores contínuos de brocas capturadas.
+                        Pareamento automático entre armadilhas instaladas e recolhimentos por talhão, combinado à densidade por hectare da Fazenda (<code>0 = Excelente</code>, <code>1–6 = Baixo</code>, <code>7–14 = Médio</code>, <code>≥15 = Altíssimo</code>).
                     </p>
                 </div>
 
@@ -1082,7 +1146,7 @@
                         <i class="fa-solid fa-square-root-variable text-emerald-500 mr-1.5"></i> Fórmula Oficial do Manual (Cana-Soca)
                     </span>
                     <div class="p-3 rounded-lg bg-white dark:bg-slate-900 font-mono text-center text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/60">
-                        Percentual de Infestação = ( Armadilhas com ≥ 6 adultos / Total de Armadilhas Válidas Amostradas ) Ã— 100
+                        Percentual de Infestação = ( Armadilhas com ≥ 6 adultos / Total de Armadilhas Válidas Amostradas ) × 100
                     </div>
                     <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed" id="auditoriaExplicacao">
                         <!-- Preenchido dinamicamente -->
@@ -1116,13 +1180,13 @@
                 <!-- Abas da Tabela de Auditoria -->
                 <div>
                     <div class="flex items-center gap-2 border-b border-slate-200 dark:border-slate-700 pb-2 mb-3">
-                        <button id="tabBtnNum" type="button" class="px-3 py-1.5 rounded-lg font-bold text-xs bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 transition">
+                        <button id="tabBtnNum" type="button" onclick="window.switchAuditTab && window.switchAuditTab('numerador')" class="px-3 py-1.5 rounded-lg font-bold text-xs bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 transition cursor-pointer">
                             Armadilhas no Critério (<span id="auditTabNumCount">34</span>)
                         </button>
-                        <button id="tabBtnDen" type="button" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <button id="tabBtnDen" type="button" onclick="window.switchAuditTab && window.switchAuditTab('denominador')" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
                             Denominador Completo (<span id="auditTabDenCount">57</span>)
                         </button>
-                        <button id="tabBtnExc" type="button" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <button id="tabBtnExc" type="button" onclick="window.switchAuditTab && window.switchAuditTab('excluidos')" class="px-3 py-1.5 rounded-lg font-semibold text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
                             Excluídos e Justificativas (<span id="auditTabExcCount">59</span>)
                         </button>
                     </div>
@@ -1459,13 +1523,70 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="js/data.js?v=2026.11.14_v2"></script>
     <script src="../common/js/agronomic_territory.js?v=2026.11.14_v2"></script>
-    <script src="js/broca_engine.js?v=2026.11.14_v2"></script>
+    <script src="js/broca_engine.js?v=2026.1203.1"></script>
     <!-- Motor Central Unificado de Mapas Pitangueiras -->
     <script src="../Maps/pitangueiras_map_core.js?v=2026.11.16"></script>
-    <script src="js/dashboard.js?v=2026.1201.4"></script>
+    <script src="js/dashboard.js?v=2026.1203.1"></script>
     <script src="../Maps/pitangueiras_shapes_data.js"></script>
-    <script src="../common/js/map_shapes_layer.js?v=2026.11.30"></script>
-    <script src="../common/js/fullscreen_inspector.js?v=2026.1202.1"></script>
+    <script src="../common/js/map_shapes_layer.js?v=2026.1202.3"></script>
+    <script src="../common/js/fullscreen_inspector.js?v=2026.1210.2"></script>
+    <style>
+      @keyframes brocaPulseBorder {
+        0%, 100% { box-shadow: inset 0 0 0 1.5px rgba(239, 68, 68, 0.75), 0 0 8px rgba(239, 68, 68, 0.25); background-color: rgba(239, 68, 68, 0.06); }
+        50% { box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.25), 0 0 2px rgba(239, 68, 68, 0.08); background-color: rgba(239, 68, 68, 0.02); }
+      }
+      tr.broca-row-alert-pulse {
+        animation: brocaPulseBorder 2.2s ease-in-out infinite;
+      }
+      .dark .leaflet-popup-content-wrapper,
+      .dark .leaflet-popup-content-wrapper > div,
+      .dark .leaflet-popup-content-wrapper .leaflet-popup-content { color: #ffffff !important; }
+      .dark .leaflet-popup-content-wrapper div[style*="background"] *,
+      .dark .leaflet-popup-content-wrapper div[style*="background"] {
+        color: #0f172a !important;
+      }
+      .dark .leaflet-popup-content-wrapper > div > div:first-child,
+      .dark .leaflet-popup-content-wrapper > div > div:first-child * {
+        color: #ffffff !important;
+      }
+    </style>
+    <style id="mapfy-filter-perfection">
+      #filterSection { display: flex !important; flex-direction: column !important; gap: 14px !important; }
+      #filterSection > div:first-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; width: 100% !important; }
+      #filterSection > div:first-child > div:last-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important; }
+      #filterSection button#btnExportExcel,
+      #filterSection button#btnExportCSV,
+      #filterSection button#btnResetFilters,
+      #filterSection button[id*="PDF"],
+      #filterSection button[id*="pdf"],
+      #filterSection button[onclick*="reload"] {
+        height: 40px !important;
+        min-width: 110px !important;
+        padding: 0 14px !important;
+        border-radius: 10px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        white-space: nowrap !important;
+        line-height: 1 !important;
+      }
+      #filterSection > div:has(#filterDataInicio) {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+        gap: 12px !important;
+        width: 100% !important;
+      }
+      #filterSection > div:has(#filterDataInicio) select,
+      #filterSection > div:has(#filterDataInicio) input {
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+    </style>
+<script type="module" src="../common/js/auth-guard.js?v=2026.1210.1"></script>
 </body>
 </html>
+
 
