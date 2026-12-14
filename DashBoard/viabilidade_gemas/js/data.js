@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - viabilidade_gemas
  * Total: 2742 registros
- * Atualizado em: 14/12/2026 12:47
+ * Atualizado em: 14/12/2026 13:17
  */
 window.VIABILIDADE_GEMAS_DATA = [
   {
