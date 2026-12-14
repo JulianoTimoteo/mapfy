@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - arremate_acabamento
  * Total: 817 registros
- * Atualizado em: 14/12/2026 08:16
+ * Atualizado em: 14/12/2026 08:47
  */
 window.ARREMATE_DATA = [
   {
