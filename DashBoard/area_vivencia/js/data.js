@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - area_vivencia
  * Total: 405 registros
- * Atualizado em: 14/12/2026 07:46
+ * Atualizado em: 14/12/2026 08:16
  */
 window.RAW_INSPECTIONS = [
   {
@@ -12065,36 +12065,6 @@ window.RAW_INSPECTIONS = [
     "Fazenda": "33002"
   },
   {
-    "ID": "4098948",
-    "Usuário": "frente1@usinapitangueiras.com.br",
-    "Data": "14/12/2026 07:28",
-    "Latitude": "-20.93947000000000",
-    "Longitude": "-48.41366000000000",
-    "Data início": "14/12/2026 07:26",
-    "Data Fim": "14/12/2026 07:28",
-    "Status": "Open",
-    "Score": "0.00",
-    "Score perc.": "0",
-    "Score desc.": "Baixo",
-    "Responsável": "Luiz Paulo Rodrigues Cassiano ",
-    "Turno": "A",
-    "Frente": "15 - FRENTE 15",
-    "Local (Fazenda - Talhão)": "147002",
-    "OBS": null,
-    "Água Potável em temperatura adequada ?": "SIM",
-    "Possui água para higienização ?": "SIM",
-    "Possui papel higiênico e suporte?": "SIM",
-    "Possui papel toalha e suporte ?": "SIM",
-    "Pia e descarga funcionando ?": "SIM",
-    "Limpeza": "BOM",
-    "Possui algum item quebrado ou em falta?": "NÃO",
-    "Está utilizando fita de Isolamento": "SIM",
-    "Está utilizando  cone de Sinalização ?": "SIM",
-    "Bancos Fixos": "SIM",
-    "Extintor": "SIM",
-    "Fazenda": "147002"
-  },
-  {
     "ID": "4095862",
     "Usuário": "frente1@usinapitangueiras.com.br",
     "Data": "11/12/2026 06:47",
@@ -12153,5 +12123,35 @@ window.RAW_INSPECTIONS = [
     "Bancos Fixos": "SIM",
     "Extintor": "SIM",
     "Fazenda": "47101"
+  },
+  {
+    "ID": "4098948",
+    "Usuário": "frente1@usinapitangueiras.com.br",
+    "Data": "14/12/2026 07:28",
+    "Latitude": "-20.93947000000000",
+    "Longitude": "-48.41366000000000",
+    "Data início": "14/12/2026 07:26",
+    "Data Fim": "14/12/2026 07:28",
+    "Status": "Open",
+    "Score": "0.00",
+    "Score perc.": "0",
+    "Score desc.": "Baixo",
+    "Responsável": "Luiz Paulo Rodrigues Cassiano ",
+    "Turno": "A",
+    "Frente": "15 - FRENTE 15",
+    "Local (Fazenda - Talhão)": "147002",
+    "OBS": null,
+    "Água Potável em temperatura adequada ?": "SIM",
+    "Possui água para higienização ?": "SIM",
+    "Possui papel higiênico e suporte?": "SIM",
+    "Possui papel toalha e suporte ?": "SIM",
+    "Pia e descarga funcionando ?": "SIM",
+    "Limpeza": "BOM",
+    "Possui algum item quebrado ou em falta?": "NÃO",
+    "Está utilizando fita de Isolamento": "SIM",
+    "Está utilizando  cone de Sinalização ?": "SIM",
+    "Bancos Fixos": "SIM",
+    "Extintor": "SIM",
+    "Fazenda": "147002"
   }
 ];
