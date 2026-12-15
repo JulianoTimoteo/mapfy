@@ -1,7 +1,7 @@
 /**
  * Dados Consolidados - checklist_veicular
- * Total: 1401 registros
- * Atualizado em: 14/12/2026 16:17
+ * Total: 1404 registros
+ * Atualizado em: 15/12/2026 07:19
  */
 window.CHECKLIST_DATA = [
   {
@@ -32062,6 +32062,75 @@ window.CHECKLIST_DATA = [
     "Estado de Criticidade Veículo": "Leve(Liberado)",
     "Observacoes": "Sem avaria.",
     "ID COLABORADOR": "96520",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4099965",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "14/12/2026 16:39",
+    "Latitude": "-21.04693000000000",
+    "Longitude": "-48.26505000000000",
+    "Data início": "14/12/2026 14:56",
+    "Data Fim": "14/12/2026 15:40",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "460625 - FIAT STRADA ENDURENCE CP 1.4 - ALUGADA(REB4C06)",
+    "GESTORES": "CASSIO ADRIANO COSTA",
+    "Condutor": "Cláudio Luiz Viana de Moura",
+    "Data Hora": "14/12/2026 15:40",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Sem avaria.",
+    "ID COLABORADOR": "283300",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4099966",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "14/12/2026 16:38",
+    "Latitude": "-21.04693000000000",
+    "Longitude": "-48.26500000000000",
+    "Data início": "14/12/2026 15:41",
+    "Data Fim": "14/12/2026 16:13",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "461925 - CHEVROLET SPIN AT PREMIER - ALUGADO(EQK5I01)",
+    "GESTORES": "FABIO JUNIO FERREIRA BARBOZA",
+    "Condutor": "Lorraine Carla Santos de Moraes ",
+    "Data Hora": "14/12/2026 16:13",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": "12. Lanterna ",
+    "Estado de Criticidade Veículo": "Moderado(Condutor notificado)",
+    "Observacoes": "Lanterna esquerda e direita (queimada)",
+    "ID COLABORADOR": "283510",
+    "ID DO AVALIADOR(A)": "272640",
+    "Abrir Os": "NÃO",
+    "Os": null
+  },
+  {
+    "ID": "4099967",
+    "Usuário": "RASTREAMENTO@usinapitangueiras.com.br",
+    "Data": "14/12/2026 16:36",
+    "Latitude": "-21.04705000000000",
+    "Longitude": "-48.26487000000000",
+    "Data início": "14/12/2026 16:13",
+    "Data Fim": "14/12/2026 16:36",
+    "Status": "Open",
+    "Score": "0.00",
+    "Frota": "460225 - FIAT STRADA ENDURENCE CP 1.4 - ALUGADA(TEB4C09)",
+    "GESTORES": "REGINALDO FERNANDO MANTOVANI",
+    "Condutor": "Weslley Rodrigo Corrente ",
+    "Data Hora": "14/12/2026 16:34",
+    "VIDEOTELEMTRIA": "SIM",
+    "Itens Danificados": null,
+    "Estado de Criticidade Veículo": "Leve(Liberado)",
+    "Observacoes": "Sem avaria.",
+    "ID COLABORADOR": "271510",
     "ID DO AVALIADOR(A)": "272640",
     "Abrir Os": "NÃO",
     "Os": null
